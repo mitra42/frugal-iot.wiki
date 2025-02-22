@@ -4,7 +4,9 @@ This is an experiment, to see if its a better way to document the project than t
 
 
 ## Documentation for developers of applications
-https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code
+
+[How & where to add your own code](https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code)
+[Pin usage for the D1 series](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-for-D1-compatible-boards-and-shields)
 
 ## Documentation for developers of Frugal IoT
 
