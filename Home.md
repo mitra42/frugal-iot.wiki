@@ -9,6 +9,7 @@ This is an experiment, to see if its a better way to document the project than t
 * [Pin usage for the D1 series](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-for-D1-compatible-boards-and-shields)
 
 ## Documentation for developers of Frugal IoT
+* [How nodes/logger/server/broker/client find each other](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 
 ## Other sources of information
 
