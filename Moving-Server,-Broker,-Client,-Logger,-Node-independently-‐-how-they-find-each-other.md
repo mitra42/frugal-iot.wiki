@@ -4,9 +4,9 @@ Since each component is intended to be run, and developed, independently, they w
 |---|------|--------|--------|--------|------------|-------|-------|
 | Node |xxx| `SYSTEM_MQTT_SERVER` | `SYSTEM_OTA_SERVERPORTPATH` | n/a | n/a | n/a | Configure in `_locals.h`
 | Broker | n/a |xxx| n/a | n/a | n/a | n/a | |
-| Logger | `config.organizations.<org>...`| `config.server.broker` |xxx| n/a | n/a | n/a | |
-| Server | n/a | config.d/mqtt.yaml | (1) |xxx| ./ota (2) | hard path (3) | |
-| Client | discovery messages | `config.server.broker` | `/data` (4) | `/` | n/a | xxx | |
+| Logger | `config .organizations .<org> ...`| `config .server .broker` |xxx| n/a | n/a | n/a | |
+| Server | n/a | `config .mqtt` | (1) |xxx| ./ota (2) | hard path (3) | |
+| Client | discovery messages | `config .server .broker` | `/data` (4) | `/` | n/a | xxx | |
 
 Actions.
 - [ ] 1: the server currently runs the logger code, however it should be possible for a server to run without the logger, and direct clients to an existing logger.  This should be in `config.logger`.
