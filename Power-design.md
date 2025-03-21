@@ -34,7 +34,7 @@ My initial idea is ...
 where: 
 * Solar panel is off the shelf low voltage 4-6V - lots of suppliers, 1W costs about €2 and 4W cost about €4 
 * Board A is a solar panel to battery charger, for example [this one](https://www.aliexpress.com/item/1005006140602839.html?), based on the CN3163 is €0.93, or [this one](https://www.aliexpress.com/item/1005006628444685.html) based on the CN3065 for €1.33
-* Board B is a battery to USBC e.g. [this one](https://www.aliexpress.com/item/1005006581658684.html) for €0.93 
+* Board B is a battery to USBA e.g. [this one](https://www.aliexpress.com/item/1005006581658684.html) for €0.93 
 * Batter is 18750 which in quantity 10 are about €0.73
 * The battery would potentially be in a holder such [as this](https://www.aliexpress.com/item/1005005084346241.html) for €0.34
  
