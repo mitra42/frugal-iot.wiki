@@ -33,4 +33,17 @@ My initial idea is ...
 
 where: 
 * Solar panel is off the shelf low voltage 4-6V - lots of suppliers, 1W costs about €2 and 4W cost about €4 
-* Board A is a solar panel to battery charger, for example [this one](https://www.aliexpress.com/item/1005006140602839.html?), based on the CN3163 is €0.93, or [this one](https://www.aliexpress.com/item/1005006628444685.html)
+* Board A is a solar panel to battery charger, for example [this one](https://www.aliexpress.com/item/1005006140602839.html?), based on the CN3163 is €0.93, or [this one](https://www.aliexpress.com/item/1005006628444685.html) based on the CN3065 for €1.33
+* Board B is a battery to USBC e.g. [this one](https://www.aliexpress.com/item/1005006581658684.html) for €0.93 
+* Batter is 18750 which in quantity 10 are about €0.73
+* The battery would potentially be in a holder such [as this](https://www.aliexpress.com/item/1005005084346241.html) for €0.34
+ 
+So total cost around €2+€0.93+€0.93+€0.73+€0.34 = €4.93
+
+**Note I still need to do the power calculations - one or more of these items could easily be under-specified ! **
+
+#### Alternatives
+* There are boards that combine A + B, but they don't appear to work with the range of voltage to be expected from a solar panel over a day. For example [this](https://www.aliexpress.com/item/1005006581658684.html) at €0.93 has a specified input voltage of 3-5V so will not work well with typical solar panels at 4-6V, but may be appropriate for scenarios where its expected to use some other form of intermittent 5V power.  
+* For larger power needs, there are boards that charge multiple 187550's like [this](https://www.aliexpress.com/item/1005006839092478.html?) for €1.09 but but its unlikely it would work well with solar. 
+
+** Critique of the above is welcome **
