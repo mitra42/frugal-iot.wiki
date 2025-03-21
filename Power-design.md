@@ -24,3 +24,4 @@ For this project to succeed we need affordable solutions for a variety of scenar
 * Separate sensor from power, so for the simple scenario a sensor+dev board with a USB socket/cable is sufficient and incurs no extra costs.
 * Build a unit that can be powered by a solar panel, and power the sensor via its USB.
 
+![197D49E5-DCAD-4465-B694-A370249F0973_1_102_a](https://github.com/user-attachments/assets/93cd6cdb-f9af-4007-abe8-3deea43ffd03)
