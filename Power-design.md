@@ -29,7 +29,7 @@ For this project to succeed we need affordable solutions for a variety of scenar
 
 My initial idea is ...
 
-![197D49E5-DCAD-4465-B694-A370249F0973_1_102_a](https://github.com/user-attachments/assets/93cd6cdb-f9af-4007-abe8-3deea43ffd03)
+<img width="465" alt="Screenshot 2025-03-22 at 12 02 20 PM" src="https://github.com/user-attachments/assets/6d228a22-10a1-4e63-894c-a4332f8ef7c4" />
 
 where: 
 * Solar panel is off the shelf low voltage 4-6V - lots of suppliers, 1W costs about €2 and 4W cost about €4 
