@@ -11,6 +11,42 @@ are not programmable.
 
 Before I describe how to program them, I want to thank Jonathan Semple for suggesting them, and porting Frugal IoT to them - it only took a few lines of code, and was a good test of the system. 
 
+For any questions or problems see (Issue 108)[https://github.com/mitra42/frugal-iot/issues/108]
+
+## Sonoff compatible build
+
+I use the following lines in my `_locals.h` file
+
+```
+#define SONOFF_R2 "Sonoff basic R2"
+...
+#ifdef SONOFF_R2
+  #ifndef ESP8266
+    #error should be using ITEAD_SONOFF in the IDE which defines ESP8266 even though the Sonoff R2 is ESP8285
+  #endif
+  #define ITEAD_SONOFF
+  #define SYSTEM_DISCOVERY_DEVICE_DESCRIPTION SONOFF_R2
+  #define ACTUATOR_RELAY_WANT
+  #define SYSTEM_WIFI_PROJECT "lotus"
+  #define ACTUATOR_LED_WANT
+  #define SYSTEM_WIFI_DEVICE "Sonoff switch"
+#endif
+```
+If using platformio (instead of Arduino IDE), instead of the `#define SONOFF_R2` I added the following to `platformio.ini` 
+```
+[env:sonoff]
+platform = espressif8266
+; Note that `board=sonoff_basic` did not work, it complained about a Wire library which we aren't using
+board = esp01_1m
+; The monitor port is as discovered when I plugged my FTDI programmer in, I don't know if this is unique for each programmer. 
+monitor_port = /dev/cu.usbserial-A5069RR4
+; This flash_mode is crucial, it will report problems reading flash and fail to run without it.  
+board_build.flash_mode = dout
+build_flags = 
+    -D ESP8266
+    '-D SONOFF_R2="Sonoff R2 switch"'
+```
+
 ## Programming Sonoff Basic R2
 
 ### Prerequisites
@@ -45,4 +81,33 @@ The programming pins can be seen at the top right.  Some people recommend solder
 
 ## Step x: Programming
 
-![5FE864EE-1DE0-40DD-9148-0CD2DBB9FADA_1_106_c](https://github.com/user-attachments/assets/b7bcd740-8ac5-4f49-85c2-0bc5ec5ef1cf)
+
+https://github.com/user-attachments/assets/5d1b7e59-9709-4349-acb8-ff0cc3228974
+
+Programming is a little tricky - you have to, in order:
+* Make sure it is disconnected from mains power ! 
+* Press the Sonoff button
+* Insert the cable - making sure its the correct orientation, use slight pressure to keep the pins in contact with the holes. 
+* Release the Sonoff button 
+* Upload from Arduino IDE or PlatformIO
+
+## Step x: Wiring for mains
+![IMG_1723](https://github.com/user-attachments/assets/a624d260-cae7-497f-b881-aa68edae0946)
+
+I cut a standard extension cord in the middle and wired the live and neutral to the input and output connectors of the Sonoff. 
+In Australia we have a ground wire which I left intact and running behind the Sonoff (green and yellow cable, not easily visible in the picture above).
+
+## Step x: Test it
+<img width="587" alt="image" src="https://github.com/user-attachments/assets/368e6252-d3d5-4b99-9bda-db9fde18e3fa" />
+
+Connect a light, or similar to the extension cord. 
+
+The Sonoff should connect to your WiFi the same as any other device (i.e. either preprogrammed in `_locals.h` or via the captive portal). Once connected, you'll see a box in the UX. 
+
+Clicking that `Relay` box should turn the light on or off. 
+
+It should work with the standard controls (included on any device - including the Sonoff - with for example `CONTROL_HYSTERISIS_WANT`). 
+
+The control infrastructure works, i.e. it is perfectly possible to have a fan that turns on when for example temperature exceeds 30°, but is still one of the less developed parts of the Frugal-IoT project.
+
+
