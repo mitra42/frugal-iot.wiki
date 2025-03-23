@@ -61,7 +61,7 @@ This gives us a system that - even before power is optimized on the sensor - sho
 
   |   | Volts | mAmps | mW | Capacity Factor | mAh | mWH/day |  
 -- | -- | -- | -- | -- | -- | -- | -- | --
-Solar panel | Out | 6 | 550 | 3300 | 0.17 |   | 550 |  
+Solar panel | Out | 6 | 550 | 3300 | 0.17 |   | 13200 |  
 Charger | In | 5 | 1000 | 5000 |   |   |   | Input 4.4-6
   | Out | 4.2 | 1000 | 4200 |   |   |   |  
 Battery | In | 4.2 | 1079 | 4533 |   | 2158 | 9065 | Presume charging at 1/2C
