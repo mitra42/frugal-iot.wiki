@@ -46,4 +46,29 @@ So total cost around €2+€0.93+€0.93+€0.73+€0.34 = €4.93
 * There are boards that combine A + B, but they don't appear to work with the range of voltage to be expected from a solar panel over a day. For example [this](https://www.aliexpress.com/item/1005006581658684.html) at €0.93 has a specified input voltage of 3-5V so will not work well with typical solar panels at 4-6V, but may be appropriate for scenarios where its expected to use some other form of intermittent 5V power.  
 * For larger power needs, there are boards that charge multiple 187550's like [this](https://www.aliexpress.com/item/1005006839092478.html?) for €1.09 but but its unlikely it would work well with solar. 
 
+### Power Calculations
+
+The following table suggests that:
+* Device tested required of order of 2880 mWH/day 
+* This is without doing any power minimization which from experience can drop this by as much as a factor of 10.
+* A single 18650 battery holding 9065mWH would hold approx 3 days charge, sufficient for some, but not all, bad weather. 
+* These batteries are reputedly often over-specified (i.e. hold a lot less than advertised). 
+* Boost is way over specified at > 600mA, but its < €1 so probably not worth hunting something cheaper.
+* Solar panel output at 550mA is well within capacity of charger (1000mA) and battery (1079mA at 1/2C). 
+* Solar panel at 17 capacity factor (equivalent to 4 hours at peak power) is 13Wh/day that is 50% more than needed to charge battery in one day. 
+
+This gives us a system that - even before power is optimized on the sensor - should take one day's sun, and give 3 days power. 
+
+  |   | Volts | mAmps | mW | Capacity Factor | mAh | mWH/day |  
+-- | -- | -- | -- | -- | -- | -- | -- | --
+Solar panel | Out | 6 | 550 | 3300 | 0.17 |   | 550 |  
+Charger | In | 5 | 1000 | 5000 |   |   |   | Input 4.4-6
+  | Out | 4.2 | 1000 | 4200 |   |   |   |  
+Battery | In | 4.2 | 1079 | 4533 |   | 2158 | 9065 | Presume charging at 1/2C
+  | Out | 3.7 | 7000 | 25900 |   | 2450 | 9065 |  
+Boost | In | 3.7 | 811 | 3000 |   |   |   | Vin=0.9-5V
+  |   | 5 | 600 | 3000 |   |   |   | Output current isn't specified on page
+Device |   | 5 | 24 | 120 | 1 |   | 2880 | Might not be good test
+
+
 ** Critique of the above is welcome **
