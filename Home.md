@@ -15,4 +15,6 @@ This is an experiment, to see if its a better way to document the project than t
 
 ## Other sources of information
 
+There is a [Google Drive](https://drive.google.com/drive/folders/1VRrBSEATjN9i-Fx3X48nKeh_lJCg1sto) which is an older repository for information about this project that is gradually getting moved here, and being updated in the process.
+
 TODO - fill these in
