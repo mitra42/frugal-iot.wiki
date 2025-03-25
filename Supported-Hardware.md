@@ -14,7 +14,7 @@ WVroom | ? | ESP32 |   |   |   | Tested on their board at Kopernik - no detai
 ### Sensors 
 
 
-Measures  | Device  | USD | Interface
+Measures  | Device  | Const | Interface
 -- | -- | -- | --
 Temperature & Humidity | SHT30 | €0.94 | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
@@ -27,4 +27,21 @@ Buttons | switches |   | Digital debounced
 Next up: Not necessarily in this order:
 
 Some packaged SHT30’s for easier use; **Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?); [ENS160+AHT21](https://www.aliexpress.com/item/1005007487109675.html);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
+
+### Actuators
+
+   | Cost |  
+-- | -- | --
+Relay shield | 2.67 |
+Monochrome LED | built in |
+
+Next Up (not necessarily this order); RGB LEDs
+
+### Reprogrammed complete devices 
+
+   | Cost |  
+-- | -- | --
+Sonoff | [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic-r2.html) | Simple mains relay, easily wired into lights, fans etc |
+LilyGo Higrow | [€10 (€16 with case)](https://www.aliexpress.com/item/32815782900.html) | Plant control - including BH1750; DHT11; Switches; Capacitive Soil; Motor/pump Control |
+
 
