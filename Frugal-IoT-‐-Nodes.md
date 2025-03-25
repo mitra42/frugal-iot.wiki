@@ -17,6 +17,14 @@ So overall cost about €6
 
 ![7A74BC3B-C3BF-4955-83CE-E6EDC4C1730E_1_105_c](https://github.com/user-attachments/assets/92bc7dd0-e85b-4184-8957-c24cfc3ab3d5)
 
+## Supported Hardware 
+
+A more detailed list of supported hardware has its [own page](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware); but in summary.
+
+## Development boards
+
+We have focused on two processors - ESP32 for power; or ESP8266 for price. Both come in a range of options, and our preference so far has been those in the D1 format as it makes development of sensors cheaper.  The code is also running on a Wvroom at Kopernik, and is expected to port fairly easily to any board with built in WiFi. 
+
 ## Sensors 
 
 Sensors are added, typically these either use one of the encoded interfaces (I2C or OneWire) or are attached to an Analog or Digital pin. We currently support several Temperature & Humidity sensors (SHT30; DHT11; DHT22); Capacitive Soil Sensors; Light Sensor (BH17550); and generalized analog or digital devices or buttons.  These sensors are sending results via MQTT to other devices via the cloud.
