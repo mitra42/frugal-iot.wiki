@@ -17,6 +17,14 @@ So overall cost about €6
 
 ![7A74BC3B-C3BF-4955-83CE-E6EDC4C1730E_1_105_c](https://github.com/user-attachments/assets/92bc7dd0-e85b-4184-8957-c24cfc3ab3d5)
 
+## Sensors 
+
+Sensors are added, typically these either use one of the encoded interfaces (I2C or OneWire) or are attached to an Analog or Digital pin. We currently support several Temperature & Humidity sensors (SHT30; DHT11; DHT22); Capacitive Soil Sensors; Light Sensor (BH17550); and generalized analog or digital devices or buttons.  These sensors are sending results via MQTT to other devices via the cloud.
+
+## Actuators
+
+Actuators do something - they may or may not be required in any system, but the most common is a relay which is supported. Monochrome LEDs are currently supported with RGB LEDs to come soon.  
+
 ## Hardware conversions
 
 Some off the shelf consumer hardware is easily re-programmable, and so the devices can easily be included in the Frugal IoT system, and appear on dashboards etc.  A couple of examples are:
@@ -27,3 +35,28 @@ The Sonoff is a simple relay for mains power, and is easily [reprogrammed](https
 #### Lilygo Higrow
 
 A combination temperature / humidity / light / soil sensor with a couple of buttons, and a motor control. We can program it, and replace most of the functionality. More details to come. 
+
+## Control
+
+Any node can also run control software, or this can be on a separate node. There is currently basic support for a control, which incorporates hysterisis to avoid lamps etc flashing on and off near the set-point. 
+
+## Enclosures
+
+The trick with getting cost down, is always to use an existing enclosure - one can see, for example with the LilyGo Higrow where a small 3D printed case costs €7.  At the moment we are using any of a range of ABS boxes, ABS is in the middle in terms of UV stability, so alternatives may be preferable for exposed situations with a long lifetime expectancy.  These boxes typically run under €0.50 so can be replaced if required. The goal is to minimize work needed to them - our favorite design just cuts a couple of notches with a sharp knife for cable in/out, and (if required) drills a hole for the antenna. 
+
+## Communications
+
+There are four likely communications modes for nodes. 
+
+* WiFi - either to an existing network, or bridged to the cloud via a WiFi/GSM Modem.
+* LoRaWan - via a Lora/GSM gateway
+* GSM 
+* Offline - data transfer via SD card 
+
+WiFi is build into many dev boards and has been used for early tests. 
+
+LoRa is more reliable, uses less power, and has longer range, however the gateways are expensive - from €200-600 so can only be justified for projects over a wide range with lots of sensors. 
+
+GSM may be appropriate for remote single sensors, but has not been tested yet.
+
+SD card storage is under development, but not complete yet. 
