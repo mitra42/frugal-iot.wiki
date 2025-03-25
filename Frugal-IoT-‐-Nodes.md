@@ -32,11 +32,17 @@ A combination temperature / humidity / light / soil sensor with a couple of butt
 
 ### Development boards 
 
-#### Which dev boards and sensors have been tested ? 
+  | EURO | Processor | I2C socket | Antennasocket | Battery |  
+-- | -- | -- | -- | -- | -- | --
+D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | N | N | N | Also tested older V0 and V3.1.0
+C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | Y | N | Y |  
+D1 pro V4 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | (blue) Add antenna for €0.53
+D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | Y | (green) Add antenna for €0.53
+WVroom | ? | ESP32 |   |   |   | Tested on their board at Kopernik - no details
+
+### Sensors 
 
 The list of sensors and dev-boards tested is expanded frequently - coming soon to the Wiki, but in brief 
-Dev boards: ESP32:  Lolin C3 Pico; Wvroom; 
-Dev boards: ESP8266: Lolin D1 mini; mini pro v3; mini pro v4; 
 Sensors: Temperature & Humidity (DHT11, DHT22, or SHT30); Capacative Soil Sensors; General Analog reading; Battery level; 
 Actuators: LED; Relay; General digital output
 
