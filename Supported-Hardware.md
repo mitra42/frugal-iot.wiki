@@ -7,7 +7,7 @@
 -- | -- | -- | -- | -- | -- | --
 D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | N | N | N | Also tested older V0 and V3.1.0
 C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | Y | N | Y |  
-D1 pro V4 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | (blue) Add antenna for €0.53
+D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | Y | (green) Add antenna for €0.53
 WVroom | ? | ESP32 |   |   |   | Tested on their board at Kopernik - no details
 
