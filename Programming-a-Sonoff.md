@@ -70,7 +70,7 @@ The Sonoff pinout is not the same as the common FTDIs so a matching cable is req
 
 You can make up a cable in many ways, I used a ribbon cable I already had, prized the per-cable sockets out of the header, and rearranged them. This sounds tough, but was a 10 minute task. 
 
-** IMAGE NEEDED **
+<img width="293" alt="image" src="https://github.com/user-attachments/assets/c5353ce6-b932-44e3-87fe-8d810895b097" />
 
 #### Step x: Dismantle the switch
 Easy to do, the base just pops off. 
