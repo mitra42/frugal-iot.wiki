@@ -1,5 +1,7 @@
 # Frugal IoT  - building a temperature / humidity sensor
 
+These instructions are fresh - if they are not clear, feel free to open an issue and ask questions, this will help me refine the instructions.
+
 #### Contents
 
 
