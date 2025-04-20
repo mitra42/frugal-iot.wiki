@@ -1,0 +1,148 @@
+# Frugal IoT  - building a temperature / humidity sensor
+
+#### Contents
+
+
+This is a, hopefully, simple guide to building, configuring, and using, a simple sensor. 
+
+With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
+
+* Parts needed
+* Construction  (antenna hole, notch for USB & sensor
+* Programming
+* Setting up
+
+## Parts needed
+
+* Dev board
+* SHT30 sensor
+* Enclosure
+* USB cable
+* USB Power supply
+
+#### Dev board
+
+I’ve built these with a variety of boards. 
+
+My current favourite is the D1 mini Pro v4, there are a number of boards calling themselves D1 mini Pro other than the one from Lolin, and I like [this clone for €4.07](https://www.aliexpress.com/item/1005006291119196.html) because of the external antenna (note the genuine Lolin D1 mini Pro V4 does not have external antenna). 
+
+I have built almost identical sensors using [D1 mini V4 - €1.76](https://www.aliexpress.com/item/1005004541279992.html) and [Lolin D1 pro V3 - €3.64](https://www.aliexpress.com/item/1005006291119196.html) though note that the latter needs a bigger enclosure.
+
+#### SHT30 Sensor
+
+The SHT30 is ubiquitous and comes in a lot of different forms. I have been using sensors clipped off shields but am about to switch to this [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html). I’m also going to try out some ones in protective housing, and will report back. 
+
+#### Enclosure
+
+Any box should work - depending on the physical situation of the sensor. I’ve been using Vange Moulding’s ABS boxes because ABS has some (though not perfect) UV resistance. For this project I use either [61x36x22mm at €0.31](https://www.aliexpress.com/item/1005008685113834.html) which has a mounting hole; or the same size box [without the mounting](https://www.aliexpress.com/item/1005006279556501.html). 
+
+#### USB cable 
+
+I leave a USB cable plugged into the device. You’ll want one that is data+power for programming, but a simpler power-only one is sufficient once it has been flashed. 
+
+#### USB power supply
+
+For the simplest project plug into a wall-mounted USB charger, any you have handy should work fine 
+
+## Construction
+
+#### Enclosure preparation
+
+The box needs three cutouts.
+* A notch for the USB cable to exit through, I cut a small notch in the box, and then cut back the lip of the lid.  I use a box-cutter heated over a gas burner, but it can also be done cold. 
+* A tiny notch in the opposite end for the SHT30 cable, again cut back the lip of the lid. 
+* A hole for the antenna - select a drill just slightly larger than the screw shaft.
+
+![IMG_1910](https://github.com/user-attachments/assets/706865f1-fe3a-40e1-9a98-259d917ba061)
+![IMG_1913](https://github.com/user-attachments/assets/47f72104-c954-49a9-b471-55ad0b55fb84)
+
+#### Wiring
+
+The SHT has to be connected by 4 wires to the dev board as in the following table.
+
+| D1 Mini Pro | SHT30 |
+|-------------|-------|
+| 3V3.        | 3.3 V |
+| GND.        | GND   |
+| D1          | SCL   |
+| D2          | SDA   |
+
+
+It may not be necessary but notice how I use adjacent holes for strain relief. 
+
+The USB cord is just plugged in, it’s half in place by the walls of the box. Use blob from hot glue gun to seal the hole if you like, but I haven’t found it necessary. 
+
+![IMG_1912](https://github.com/user-attachments/assets/5f0ab9c4-862f-4efb-bafd-7eb560365ec8)
+
+
+#### Mount parts
+
+The parts fit together as in the photo. Note the SHT30 needs to be mounted externally. This can be affixed however convenient, I find that tying a knot in the wiring just inside the enclosure can be sufficient, but I haven’t done this in a location exposed to moisture.. 
+
+![IMG_1914](https://github.com/user-attachments/assets/ce41bfc4-4d5b-4eec-a0cc-ab3037c7a24a)
+
+### Programming. 
+
+The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
+
+Clone the frugal-iot code from [GitHub](https://www.github.com/mitra42/frugal-iot). 
+
+(TODO provide step by step instructions for installing IDE and cloning)
+
+Copy `src/_locals_template.h` to `_locals.h` 
+
+Pick a short name for your project.  For example mine is “lotus” (named after my house.)
+
+At the moment, we need to add this to the server, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
+
+Edit the line to be your project name.
+```
+#define SYSTEM_WIFI_PROJECT "lotus"
+```
+
+Also edit up to 9 possible Wifi networks it might connect to e.g.
+```
+  #define SYSTEM_WIFI_SSID_1 "myhomewifi"
+  #define SYSTEM_WIFI_PASSWORD_1 "blahblah"
+  #define SYSTEM_WIFI_SSID_2 "cafe"
+  #define SYSTEM_WIFI_PASSWORD_2 "12345678"
+```
+Uncomment the line 
+```
+#define SHT30 “SHT30 sensor”
+```
+Below you should see it define what this board is 
+```
+#ifdef SHT30
+  #ifndef ESP8266
+    #error should be using Lolin(Wemos) D1 Pico in the IDE, and looks like you are using a ESP32 board
+  #endif
+  #define ESP8266_D1_PRO_CLONE // Board level - define - will only support boards devs are actually using, but intended to support board specific fixes
+  #define SYSTEM_WIFI_DEVICE "ESP8266-SHT" // This is default for a short name that appears in the UX. e.g. could be "main pump" - wifi portal can override
+  #define SYSTEM_DISCOVERY_DEVICE_DESCRIPTION SHT30 // override automatically generated description for this device 
+  #define SENSOR_SHT_WANT
+  #define SYSTEM_OTA_WANT
+  #define SYSTEM_OTA_KEY "esp8266-sht"
+#endif //SHT30
+```
+
+If using platformio (instead of Arduino IDE), instead of uncommenting `#define SHT30` I added the following to platformio.ini
+
+```
+[env:sht30]
+platform = espressif8266
+board = d1_mini_pro
+build_flags = 
+    -D ESP8266
+    -D SHT30
+lib_deps=
+    ${common.lib_deps_external}
+    robtillaart/SHT85
+```
+
+You should now be able to Flash your device in the standard way. 
+
+TODO - flashing instructions for both IDE and PlatformIO
+
+Once it’s programmed you should be able to open the [dashboard](https://frugaliot.naturalinnovation.org) in your browser (desktop or phone). Select `dev` for the organization and `lotus` for the project. 
+
