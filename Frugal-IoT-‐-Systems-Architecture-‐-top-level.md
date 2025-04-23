@@ -18,6 +18,7 @@ b: A reprogrammed device - currently supporting Sonoff switches and Lilygo Higro
 
 More on Wiki: "[Frugal IoT - nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes)" 
 
+The code is on [github:mitra42/frugal-iot](https://github.com/mitra42/frugal-iot)
 
 #### Optional local hub
 
@@ -51,4 +52,13 @@ There is an instance on naturalinnovation.org.
 
 The code is on [github:mitra42/frugal-iot-server](https://github.com/mitra42/frugal-iot-server) and also works well on laptops for development. 
 
-#### 
+#### HTML / CSS / Javascript client for browsers and mobiles
+
+A user interface has been developed. 
+
+It uses a discovery interface for the nodes, to reduce configuration requirements - e.g. a node tells the MQTT broker what sensors it has, and the client delivers an appropriate UI.
+
+It runs in phone or desktop browsers. It uses static files and connects to the MQTT Broker for current data, and MQTT Logger for past data, so should be light on peoples cellphone data plans.   It is very much a work in progress, to test capabilities,  but can already display a graphical UI of current sensor readings and control variables on the nodes.
+
+The code is on [github:mitra42/frugal-iot-client](https://github.com/mitra42/frugal-iot-client) and also works well on laptops for development. 
+
