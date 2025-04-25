@@ -23,6 +23,7 @@ Soil moisture (capacative) |   | €0.74 | Analog
 Light | BH1750 |   | I2C
 Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
+Load Cell | HX711 | [€1.80](https://www.aliexpress.com/item/1005007818014643.html) | Custom
 
 Next up: Not necessarily in this order:
 
