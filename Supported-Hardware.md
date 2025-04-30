@@ -10,7 +10,7 @@ C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP
 D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | N | Y | (green) Add antenna for €0.53
 WVroom | ? | ESP32 |   |   |  |  | Tested on their board at Kopernik - no details
-S2 Mini V1| [€2.4](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | Lots of GPIO (including A2D and D2A)
+S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | Lots of GPIO (including A2D and D2A)
 
 ### Sensors 
 
