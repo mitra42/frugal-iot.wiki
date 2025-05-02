@@ -9,18 +9,6 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 TO be written or ported from Google Drive - some may be obsolete
 * Other parts of the architecture - server; logger; local node etc
 * Google Drive: [Communications Architecture](https://docs.google.com/document/d/1wDgM1iaDhdXgV7b9FA1oksiGzazXhUDrUy1J63-ZeIM)
-* Google Drive: [Development plan for the Se# Welcome to the frugal-iot wiki!
-
-Documentation is gradually being moved here from the [Google Drive](https://drive.google.com/drive/folders/1VRrBSEATjN9i-Fx3X48nKeh_lJCg1sto)
-
-## High level documentation - read these first 
-* [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level)
-* [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
-* [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
-TO be written or ported from Google Drive - some may be obsolete
-* Other parts of the architecture - server; logger; local node etc
-* Google Drive: [Communications Architecture](https://docs.google.com/document/d/1wDgM1iaDhdXgV7b9FA1oksiGzazXhUDrUy1J63-ZeIM)
-* Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
 * Google Drive: [Technology Stack](https://docs.google.com/document/d/14FOHuUMZuHnf1PeE9sVBv15mh5fos6r5PXVZBBVu26o)
 
 ## Documentation for developers of applications and devices
@@ -53,7 +41,7 @@ TO come ....
 * [File structure for nodes](https://github.com/mitra42/frugal-iot/wiki/File-structure)
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 To be written or ported from Google Drive 
-* Google Drive [Development Plan Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
+* Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
 
 ## Stories, articles, updates etc 
 * Google Drive: [Enabling low cost sensor networks](https://docs.google.com/document/d/1hOeTFgbbRpiKB_TN9R2a2KtBemCyeMDopw9q_b0-m2I) - the original white paper.
