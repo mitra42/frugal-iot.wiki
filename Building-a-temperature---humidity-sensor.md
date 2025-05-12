@@ -32,7 +32,19 @@ I have built almost identical sensors using [D1 mini V4 - €1.76](https://www.a
 
 #### SHT30 Sensor
 
-The SHT30 is ubiquitous and comes in a lot of different forms. I have been using sensors clipped off shields but am about to switch to this [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html). I’m also going to try out some ones in protective housing, and will report back. 
+The SHT30 is ubiquitous and comes in a lot of different forms.
+
+Most sensors come with a default address, and a way to change that to something different. 0x44 and 0x45 are both common.
+
+So far I've tested and like - for different reasons - 3 SHT30 sensors.
+
+| Sensor | Purchase | Connection | I2C Addr | Protected | Notes |
+|--------|----------|------------|----------|-----------|-------|
+| [Lolin shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
+| SZHJW  | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
+| Deeley | [~€2.67 at 10x](https://www.aliexpress.com/item/1005008100316660.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall |
+
+I’m also going to try out some other ones in protective housing, and will report back.
 
 #### Enclosure
 
@@ -95,7 +107,7 @@ Copy `src/_locals_template.h` to `_locals.h`
 
 Pick a short name for your project.  For example mine is “lotus” (named after my house.)
 
-At the moment, we need to add this to the server, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
+At the moment, we need to add new projects to the server manually, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
 
 Edit the line to be your project name.
 ```
@@ -114,6 +126,9 @@ Uncomment the line
 #define SHT30 “SHT30 sensor”
 ```
 Below you should see it define what this board is 
+
+You'll need to specify the address of the sensor. See the table above for default addresses 
+
 ```
 #ifdef SHT30
   #ifndef ESP8266
@@ -123,8 +138,9 @@ Below you should see it define what this board is
   #define SYSTEM_WIFI_DEVICE "ESP8266-SHT" // This is default for a short name that appears in the UX. e.g. could be "main pump" - wifi portal can override
   #define SYSTEM_DISCOVERY_DEVICE_DESCRIPTION SHT30 // override automatically generated description for this device 
   #define SENSOR_SHT_WANT
+  #define SENSOR_SHT_ADDRESS 0x45   
   #define SYSTEM_OTA_WANT
-  #define SYSTEM_OTA_KEY "esp8266-sht"
+  #define SYSTEM_OTA_KEY "esp8266-sht" // Note this will change, probably to esp8266-sht-44 and esp8266-sht-45
 #endif //SHT30
 ```
 
@@ -136,7 +152,7 @@ platform = espressif8266
 board = d1_mini_pro
 build_flags = 
     -D ESP8266
-    -D SHT30
+    -D SHT
 lib_deps=
     ${common.lib_deps_external}
     robtillaart/SHT85
