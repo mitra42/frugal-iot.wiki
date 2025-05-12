@@ -26,9 +26,21 @@ Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
 Load Cell | HX711 | [€1.80](https://www.aliexpress.com/item/1005007818014643.html) | Custom
 
-Next up: Not necessarily in this order:
+#### SHT - Temperature and Humidity Sensors
 
-Some packaged SHT30’s for easier use; **Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?); [ENS160+AHT21](https://www.aliexpress.com/item/1005007487109675.html);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
+So far I've tested and like - for different reasons - 3 SHT30 sensors.
+
+| Sensor | Purchase | Connection | I2C Addr | Protected | Notes |
+|--------|----------|------------|----------|-----------|-------|
+| [Lolin shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
+| SZHJW  | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
+| Deeley | [~€2.67 at 10x](https://www.aliexpress.com/item/1005008100316660.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall |
+
+I’m also going to try out some other ones in protective housing, and will report back.
+
+#### Next up: Not necessarily in this order:
+
+**Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?); [ENS160+AHT21](https://www.aliexpress.com/item/1005007487109675.html);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
 
 ### Actuators
 
