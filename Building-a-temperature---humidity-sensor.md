@@ -10,17 +10,28 @@ This is a, hopefully, simple guide to building, configuring, and using, a simple
 With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 * Parts needed
+* Tools needed
 * Construction  (antenna hole, notch for USB & sensor
 * Programming
 * Setting up
 
-## Parts needed
+## Parts needed (details below)
 
-* Dev board
-* SHT30 sensor
-* Enclosure
-* USB cable
-* USB Power supply
+| Part             |Typical cost|
+|------------------|------------|
+| Dev board        | €1.76-4.07 |
+| SHT30 sensor     | €0.90-2.67 |
+| Enclosure        | €0.31      |
+| USB cable        | €0.80      |
+| USB Power supply | €0.50      |
+| ================ | ========== |
+| Total.           | €4.27-8.34 | 
+
+## Tools needed 
+
+* Soldering iron - to solder the sensor cables to the dev board
+* Drill if want a hole for an antenna
+* Sharp knife to cut notch in enclosure
 
 #### Dev board
 
