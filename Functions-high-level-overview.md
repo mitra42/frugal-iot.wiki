@@ -12,16 +12,16 @@ INxxx or OUTxxx | An INuint16 INbool INcolor etc
 
 Function |  |
 ---------|---------|
-mqtt.dispatch(path, payload)|calls Actuator.dispatchTwigAll
+mqtt.dispatch(path, payload)|if isSet calls Actuator.dispatchTwigAll
 A.dispatchTwigAll(twig,payload,isSet)|calls all A.dispatchTwig 
-A.dispatchTwig(id, leaf, payload, isSet)| Calls each INxxx.dispatchLeaf then A.act if any change
+A.dispatchTwig(id, leaf, payload, isSet=true)| Calls each INxxx.dispatchLeaf then A.act if any change
 A.act()| Reads from INxxx.value etc and takes action (such as changing outputs)
 
 #### Incoming to Sensors - 
 
 As for Actuators:
 
-mqtt.dispatch => Sensor.dispatchTwigAll -> s.dispatchTwig -> IOxxx.dispatchLeaf but doesnt call act
+mqtt.dispatch => (if isSet) Sensor.dispatchTwigAll -> s.dispatchTwig -> OUTxxx.dispatchLeaf but doesnt call act
 
 #### Outgoing sensor readings
 
