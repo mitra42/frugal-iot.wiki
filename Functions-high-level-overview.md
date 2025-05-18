@@ -23,7 +23,7 @@ As for Actuators:
 
 mqtt.dispatch => Sensor.dispatchTwigAll -> s.dispatchTwig -> IOxxx.dispatchLeaf but doesnt call act
 
-### Outgoing sensor readings
+#### Outgoing sensor readings
 
 Function |  |
 ---------|---------|
