@@ -20,6 +20,7 @@ Measures  | Device  | Const | Interface
 Temperature & Humidity | SHT30 | €0.94 | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
 Temperature & Humidity | DHT22 | €1.55 | OneWire
+Air Quality (TVOC, eCO2, AQI, Temp, Humidity) | ENS160+AHT21 | [€3.04](https://www.aliexpress.com/item/1005007487109675.html) | I2C
 Soil moisture (capacative) |   | €0.74 | Analog
 Light | BH1750 |   | I2C
 Battery |   |   | Analog
@@ -40,7 +41,7 @@ I’m also going to try out some other ones in protective housing, and will repo
 
 #### Next up: Not necessarily in this order:
 
-**Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?); [ENS160+AHT21](https://www.aliexpress.com/item/1005007487109675.html);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
+**Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
 
 ### Actuators
 
