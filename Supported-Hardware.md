@@ -5,12 +5,19 @@
 
   | EURO | Processor | I2C socket | Antenna socket | Color LED | Battery |  
 -- | -- | -- | -- | -- | -- | -- | --
-D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | N | N | N | N | Also tested older V0 and V3.1.0
+D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | N | N | N | N |
 C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | Y | N | Y | Y |  
 D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | N | Y | (green) Add antenna for €0.53
 WVroom | ? | ESP32 |   |   |  |  | Tested on their board at Kopernik - no details
 S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | Lots of GPIO (including A2D and D2A)
+
+Which to choose ....
+
+* For absolute budget, go with the D1 Mini V4; 
+* If WiFi range is the concern then the D1 pro V3 clone
+* If you need lots of ports then the S2 Mini V1
+* If you want the plug and play of a I2C port (for developing) I prefer the C3 Pico.
 
 ### Sensors 
 
