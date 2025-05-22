@@ -147,8 +147,6 @@ Uncomment the line
 ```
 Below you should see it define what this board is 
 
-<< TODO this isn't done yet! >>
-
 
 ```
 TODO add to Arduino IDE _local.h and edit this ....
@@ -178,7 +176,7 @@ build_flags =
 
 You should see it setup the sensors, connect to the WiFi; connect to MQTT; start sending data (possibly with errors); settle into a pattern of periodically sending updates. 
 
-<<TODO capture example>>
+TODO capture example
 
 ### Monitoring on browser or mobile
 
