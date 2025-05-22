@@ -32,10 +32,12 @@ To come or be ported from Google Drive:
 * Google Drive: [Comparison of different WiFi Dev boards](https://docs.google.com/document/d/1BBYlQzoJsdN-7Aoq3CWlZzeZnPgU0pUHzIIBZUQ8MP8)
 * Frugal-IoT Repo: [docs/developer faq.md](https://github.com/mitra42/frugal-iot/blob/main/docs/developer%20faq.md)
 * Frugal-IoT Repo: [docs/ota.md](
+
 ## How-to's for building particular projects or programming specific devices.
 
 * [Programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
 * [Building a temperature humidity sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor) 
+* [Building an Air Quality sensor](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor)
 
 TO come ....
 * Programming Lilygo Higrow
