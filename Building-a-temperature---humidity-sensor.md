@@ -37,9 +37,9 @@ With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 I’ve built these with a variety of boards. 
 
-My current favourite is the D1 mini Pro v4, there are a number of boards calling themselves D1 mini Pro other than the one from Lolin, and I like [this clone for €4.07](https://www.aliexpress.com/item/1005006291119196.html) because of the external antenna (note the genuine Lolin D1 mini Pro V4 does not have external antenna). 
+My current favourite is the D1 mini Pro v4, there are a number of boards calling themselves D1 mini Pro other than the one from Lolin, and I like [this clone for €4.07](https://www.aliexpress.com/item/1005006291119196.html) because of the external antenna (note the newer [Lolin D1 mini Pro V4 €3.35](https://www.aliexpress.com/item/1005006646556156.html?) does not have external antenna). 
 
-I have built almost identical sensors using [D1 mini V4 - €1.76](https://www.aliexpress.com/item/1005004541279992.html) and [Lolin D1 pro V3 - €3.64](https://www.aliexpress.com/item/1005006291119196.html) though note that the latter needs a bigger enclosure.
+See the full list in [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware), which also has suggestions on which board to choose for which use. I have built almost identical sensors using the D1 mini V0 and V4 boards; and the C3 pico and S2 mini and the D1 pro V2 (which needs a larger box).
 
 #### SHT30 Sensor
 
@@ -83,14 +83,14 @@ The box needs three cutouts.
 
 #### Wiring
 
-The SHT has to be connected by 4 wires to the dev board as in the following table.
+The SHT has to be connected by 4 wires to the dev board as in the following table. The actual pins on the SHT30 varies depending on which you use, but are always labeled. 
 
-| D1 Mini Pro | SHT30 |
-|-------------|-------|
-| 3V3.        | 3.3 V |
-| GND.        | GND   |
-| D1          | SCL   |
-| D2          | SDA   |
+| SHT30 | D1 Mini Pro | 
+|--------|-------------|
+| 3V3.   | 3.3V | 
+| GND    | GND  |
+| SCL    | D1   |
+| SDA    | D2   |
 
 
 It may not be necessary but notice how I use adjacent holes for strain relief. 
@@ -102,7 +102,13 @@ The USB cord is just plugged in, it’s half in place by the walls of the box. U
 
 #### Mount parts
 
-The parts fit together as in the photo. Note the SHT30 needs to be mounted externally. This can be affixed however convenient, I find that tying a knot in the wiring just inside the enclosure can be sufficient, but I haven’t done this in a location exposed to moisture.. 
+The parts fit together as in the photo. 
+
+* If you use the Deeley SHT30 then its cord runs through the enclosure and extends to the sensing point. 
+
+<< Picture needed >> 
+
+* With the board mounted snesors, they need to be mounted externally. This can be affixed however convenient, I find that tying a knot in the wiring just inside the enclosure can be sufficient, but I haven’t done this in a location exposed to moisture.. 
 
 ![IMG_1914](https://github.com/user-attachments/assets/ce41bfc4-4d5b-4eec-a0cc-ab3037c7a24a)
 
@@ -173,5 +179,10 @@ You should now be able to Flash your device in the standard way.
 
 TODO - flashing instructions for both IDE and PlatformIO
 
+### Monitoring on browser or mobile
+
 Once it’s programmed you should be able to open the [dashboard](https://frugaliot.naturalinnovation.org) in your browser (desktop or phone). Select `dev` for the organization and `lotus` for the project. 
 
+### Getting help
+
+If you get stuck - please [open an issue on Github](https://www.github.com/mitra42/frugal-iot/issues/new). you will need an account, but its free. 
