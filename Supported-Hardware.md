@@ -1,6 +1,8 @@
 
 ## List of Development Boards; Sensors and Actuators tested
 
+Note that for most parts, we have listed a supplier - usually the one for the unit tested, and restricted to AliExpress "Choice" so it includes shipping. Prices fluctuate, so a search on aliexpress or elsewhere may turn up cheaper parts - especially if buying in quantity. 
+
 ### Development boards 
 
   | EURO | Processor | I2C socket | Antenna socket | Color LED | Battery |  
