@@ -23,16 +23,6 @@ To come or be ported from Google Drive:
 * Frugal-IoT Repo: [docs/ota](https://github.com/mitra42/frugal-iot/blob/main/docs/ota.md)
 * Google Drive: [Technology Stack](https://docs.google.com/document/d/14FOHuUMZuHnf1PeE9sVBv15mh5fos6r5PXVZBBVu26o)
 
-## Documentation for developers of applications and devices
-
-* [How & where to add your own code](https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code)
-* [Pin usage for the D1 series](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-for-D1-compatible-boards-and-shields)
-
-To come or be ported from Google Drive:
-* Google Drive: [Comparison of different WiFi Dev boards](https://docs.google.com/document/d/1BBYlQzoJsdN-7Aoq3CWlZzeZnPgU0pUHzIIBZUQ8MP8)
-* Frugal-IoT Repo: [docs/developer faq.md](https://github.com/mitra42/frugal-iot/blob/main/docs/developer%20faq.md)
-* Frugal-IoT Repo: [docs/ota.md](
-
 ## How-to's for building particular projects or programming specific devices.
 
 * [Programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
