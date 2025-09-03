@@ -61,25 +61,74 @@ You can also write your own driver - in which case there is some functionality t
 
 Most of the work is in sensor.cpp so we'll start there.
 
-### sensor.cpp
+## sensor_xyz.cpp
 
-#### read
+### Initialization
 
-Read is overridden for almost all sensors, it should (usually) read the sensor and return a value of the same type (`float` or `uint16_t`) as your sensor will return.  Here's an example from `sensor_bh1750`
+#### The constructor - e.g. `Sensor_Xyz::Sensor_Xyz(const char* const id, const char * const name, const uint8_t addr ...)` 
+By convention the first two parameters are the id (which should always stay the same and be a short, lowercase version of your sensor e.g. `xyz`) and the name, which can be more descriptive, and be edited in the UX. 
+
+#### Sensor_Xyz::setup() 
+
+Typically this calls any initialization functions of the library, and the superclass e.g. 
 ```
-float Sensor_BH1750::read() {
-  float v;
-  v = lightmeter.readLightLevel();
-  if (isnan(v)) {
-      v = 0.0;
+void Sensor_BH1750::setup() {
+  Sensor_Float::setup(); // Call the superclass - this will also read any persistent configuration
+  wire->begin(I2C_SDA, I2C_SCL); // initialize I2C 
+  if (!lightmeter.begin(BH1750::Mode::CONTINUOUS_HIGH_RES_MODE, addr, wire)) {  // Initialize the library, and pass it the I2C
+    Serial.println(F("Warning: Failed to initialize BH1750 light sensor!")); delay(5000);
   }
-  #ifdef SENSOR_BH1750_DEBUG
-    Serial.print(F("BH1750:")); Serial.println(v);
-  #endif
-  return v;
+}
+```
+
+### reading the sensor and setting variables
+
+There is a function`readValidateCalibrateSet()` which follows the typical pattern, and if your sensor is simple you can override just the things unique to it - specifically 
+
+#### float Sensor_Xyz::readFloat() or int Sensor_Xyz::readInt() or uint16_t Sensor_Xyz::readUint16()
+
+Read is overridden for almost all sensors, it should (usually) read the sensor and return a value of the same type (`float` or `uint16_t`) as your sensor will return.  Here's an example from `sensor_bh1750`.
+```
+float Sensor_BH1750::readFloat() {
+  return lightmeter.readLightLevel(); // Actual level (in Lux I think)
 }
 ```
 Here we are calling a function `readlightLevel` provided by the `BH1750` library. Typically the function includes some a debugging statement. 
+
+#### `bool Sensor_Xyz::validate(float v)` or `(int v)` or `(uint16_t v)`
+
+This should return false if the value should be ignored, for example the BH1750 library returns NaN for an invalid value and we can test for this. 
+```
+// actual value, so convert() not needed
+bool Sensor_BH1750::validate(float v) {
+  return (!isnan(v));
+}
+```
+#### `float Sensor_Xyz::convert(float v)`  .... or `float Sensor_Xyz::convert(int v)` (for analog reads)  or `uint16_t Sensor_Xyz::convert(uint16_t)`
+
+Some sensors return the result you want, others need a scaling, offseting etc function - `Sensor_Analog`, and its subclasses, for example do a transformation and return `(v - offset) * scale`
+
+Its not always as simple as that .... here are some of the functions typically overridden.
+
+#### `void Sensor_Xyz::set(float v)` or `void Sensor_Xyz::set(uint16_t v)` or `void Sensor_Xyz::set(int v)` 
+
+Rarely needs changing - as the default just sets the `output`'s value and sends to the MQTT broker. 
+
+#### `void Sensor_Xyz::readValidateConvertSet()` for more complex cases
+
+If your sensor is more complex, for example if it reads multiple values from a library then you'll need to override `readValidateConvertSet` there are examples of this in `Sensor_HT` or `Sensor_MS5803`. 
+
+### Miscellaneous
+
+* MORE TO BE WRITEN ON *
+captiveLines
+tare, calibrate
+dispatchTwig
+discover
+
+## sensor_xyz.h 
+
+Most of sensor_xyz.h is just the signatures of the functions in the `.cpp` file, and can be filled in when you know what functions you want to overrid, but importantly this is also where you define any local variables, and the outputs - the variables sent to the cloud. 
 
 
 
