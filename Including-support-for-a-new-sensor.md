@@ -120,15 +120,69 @@ If your sensor is more complex, for example if it reads multiple values from a l
 
 ### Miscellaneous
 
-* MORE TO BE WRITEN ON *
-captiveLines
-tare, calibrate
-dispatchTwig
-discover
+#### Captive Portal  void Sensor_Xyz::captiveLines(AsyncResponseStream* response)
+
+The sensors can add a small amount of information to the captive portal, so that local users can get a reading by connecting to the device's WiFi.  For example Sensors which subclass Sensor_HT (e.g. Sensor_SHT and Sensor_DHT) add the temperature and humidity to the screen. 
+
+```
+void Sensor_HT::captiveLines(AsyncResponseStream* response) {
+  response->print(String(F("<p><label>")) + name
+     + "<br>Temperature: " + temperature->StringValue() 
+     + " C<br>Humidity: " + humidity->StringValue() 
+     + " %</label>");
+}
+```
+There are set of functions in sensor_captive.cpp that can be used for this. 
+
+#### Tare and Calibrate
+Analog sensors need calibrating - two functions are provided for this: 
+`tare()` and `calibrate(float)`. By default:
+`tare()` presumes the output should be zero, so it takes a reading and saves the value as an offset.  
+`calibrate(float)` presumes the output should be a certain value, and calculates a scale to apply againt future readings. 
+
+This functionality is activated by `set/xyz/output=0` and `set/xyz/output=nn.nn`, and it is important that they are called in this order, or the scale will be set wrongly. 
+
+As a sensor developer, you can provide alternatives to the default `tare` and `calibrate`, for example `sensor_loadcell.cpp` uses the builtin tare and calibrate functions in the `HX711` library. 
+
+#### `void Sensor_Xyz::dispatchTwig(const String &topicSensorId, const String &topicTwig, const String &payload, bool isSet)
+
+Almost all sensors neeed to implement `dispatchTwig`. This function will be called for each incoming message, and it is the sensor's job to decide if it is going to handle the message. 
+
+At its simplest `dispatchTwig` passes the message on to its input's and outputs which will typically handle it correctly e.g. 
+```
+void Sensor_ms5803::dispatchTwig(const String &topicSensorId, const String &topicTwig, const String &payload, bool isSet) {
+  if (topicSensorId == id) {
+    if (
+      pressure->dispatchLeaf(topicTwig, payload, isSet) ||
+      temperature->dispatchLeaf(topicTwig, payload, isSet)
+    ) { // True if changed 
+      // Nothing to do on Sensor
+    }
+    System_Base::dispatchTwig(topicSensorId, topicTwig, payload, isSet);
+  }
+}
+```
+Passes the message to the pressure and temperature outputs, and then calls the superclass which will catch messages like `set/xyz/name`
+
+Sometimes this has to be more complicated, in particular for any sensor doing calibration (`tare` and `calibrate`) look at `sensor_analog.cpp` for an example. 
+
+#### void Sensor_Xyz::discover() 
+
+At startup each sensor sends messages that describe its state in enough detail for the UX to render it. Implementing this is usually simple and just involves passing the message on e.g. 
+```
+void Sensor_HT::discover() {
+  temperature->discover();
+  humidity->discover();
+}
+```
+
 
 ## sensor_xyz.h 
 
 Most of sensor_xyz.h is just the signatures of the functions in the `.cpp` file, and can be filled in when you know what functions you want to overrid, but importantly this is also where you define any local variables, and the outputs - the variables sent to the cloud. 
 
 
+* MORE TO BE WRITEN ON *
+TO-ADD-SENSOR
+UX
 
