@@ -10,17 +10,24 @@ I'm going to assume
 * You've used FrugalIoT in some form 
 * You can code in C++, and Javascript - at least at beginner level
 * You know how to use an IDE - preferably PlatformIO plugin on Visual Studio, but the repositories work with Arduino IDE as well.
+* You have a Github account
 
-#### 
+#### Setup your development environment 
+
 This needs expanding
 
-* Clone the Frugal-IoT Repo 
-* Create a new example
-* Open that example
-* Edit the library files and example
-* Add support
-* Add support to frugal-iot-client
-* Add PRs for both 
+* Fork the Frugal-IoT Repo 
+  * On `https://github.com/mitra42/frugal-iot` 
+    * in the top right click on `Fork`
+    * The owner should be your account
+  * On the page of the fork e.g. `https://github.com/yourname123/frugal-iot`
+    * Click the `Code`
+    * Copy the `https` URL
+  * Your personal workflow for editing this might vary. 
+    * In PlatformIO
+      * New Window
+      * Clone Git Repository
+      * Paste the URL copied above. 
 
 ## Steps to add support
 
@@ -32,6 +39,11 @@ The main support is added in two files
   - sensor_xyz.cpp
   - sensor_xyz.h
 ```
+Knowledge of your sensor is added to a few places
+- src
+  - _settings.h
+  - frugal_iot.h
+
 An example gets built that is just your sensor, talking to the cloud
 ```
 - examples
@@ -39,10 +51,6 @@ An example gets built that is just your sensor, talking to the cloud
     - xyz.ino - simple top level 
     - platformio.ini - construction instructions and constants
 ```
-Knowledge of your sensor is added to a few places
-- src
-  - _settings.h
-  - frugal_iot.h
 
 And then its added to the UX - more to come here
 
@@ -222,9 +230,56 @@ class Sensor_BH1750 : public Sensor_Float {
 };
 #endif // SENSOR_BH1750_H
 ```
+## _settings.h
 
+The only part of `_settings.ht` that needs editing, is where it `#define`s the debugging on the superclasses. e.g.
+```
+#if defined(SENSOR_BATTERY_DEBUG) || defined(SENSOR_SOIL_DEBUG)
+  #define SENSOR_ANALOG_DEBUG
+#endif
+```
+This makes sure that when you are testing, it will also output relevant debugging from superclasses. 
 
-* MORE TO BE WRITEN ON *
-TO-ADD-SENSOR
-UX
+## frugal_iot.h
+Add a line that includes your `.h` file e.g.
+```
+#include sensor_xyz.h
+```
+## example
+Finally you should build a simple example, look at `examples/sht30` for a template.  
 
+### example/xyz/xyz.ino
+In most cases you'll just swap out the line that adds an SHT sensor with one that adds your sensor by calling its constructor, and the line that gives your sensor a name. 
+
+### example/xyz/platform.ini
+In the `[platformio] section, change the `name:` and `description:` 
+In `[common]` change `build_flags_library = ` to include any specific defines you need, for example your sensor address or pin if it can change. Typically you will also add `-D SENSOR_XYZ_DEBUG` to get debugging info for your sensor. 
+
+The lower part of this file is specific to each board, usually you'll just change the name of each section e.g. from `env:sht30_lolin_c3_pico` to `env:xyz_lolin_c3_pico` and the `'-D SYSTEM_OTA_KEY="sht30_c3_pico"'` to `'-D SYSTEM_OTA_KEY="xyz_c3_pico"'`
+
+## Library files
+### library.json
+Add a line like `{ "name": "HX711", "owner": "robtillaart"},` for any external library you call
+### library.properties
+Edit `depends` to add the libraries you use. 
+
+## Documentation
+In `README.md` note any libraries you use (search for `TO_ADD_SENSOR`) 
+
+## Submitting a PR
+
+(This specific part is untested, please contact us if you have difficulties).
+
+This will be different in Arduino IDE. 
+
+* Push it back to Github 
+  * On PlatformIO this is the `ꜛ` on the bottom row 
+  * In the terminal on most systems it will just be `git push`
+* In your repo page on github (e.g. `https://github.com/yourname123/frugal-iot`)
+  * Click `Sync fork` to make sure your branch includes any new changes since it was forked.
+  * Click contribute to submit a `PR` ("Pull Request") 
+  * which should notify me that there is code to incorporate.
+
+## More to add on editing the UX (then move PR to after UX is tested) 
+
+## More to add on testing 
