@@ -1,17 +1,10 @@
 # Adding your own code to FrugalIoT
 
-At its simplest FrugalIoT can be configured by creating a `_local.h` file. 
-TODO DOCUMENT HOW TO CREATE IT AND LINK
+How you go about adding code to FrugalIoT depends on what you want to do. 
 
-But ... for many cases it will want custom code. 
+- If you just want to build a new device, you can create a new example based on one of the ones in the library, 
+- If you want to add functionality - for example a sensor, actuator, control or something else, then you'll need to edit the library. 
 
-The next level of complexity is to creating a pair of files that will be included if you `#define LOCAL_DEV_WANT` in your `_local.h` configuration.
-
-There are templates `local_dev.template_cpp` and `local_dev.template_h` which should be copied to `local_dev.cpp` and `local_dev.h`.
-
-These files include a fairly complex example of creating a control object. 
+There is a detailed document for [adding a sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor), and more will be added - for actuators and controls. 
 
 Feel free to start a [new issue](https://github.com/mitra42/frugal-iot/issues/new) if these processes are not clear.
-
-For more complex cases - it will require forking the repository and adding to it.
-TODO DOCUMENT THIS AND HOW TO KEEP IT UP TO DATE. 
