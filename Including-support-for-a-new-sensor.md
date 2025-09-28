@@ -154,36 +154,9 @@ As a sensor developer, you can provide alternatives to the default `tare` and `c
 
 #### `void Sensor_Xyz::dispatchTwig(const String &topicSensorId, const String &topicTwig, const String &payload, bool isSet)
 
-Almost all sensors neeed to implement `dispatchTwig`. This function will be called for each incoming message, and it is the sensor's job to decide if it is going to handle the message. 
+Some sensors neeed to implement `dispatchTwig`. This function will be called for each incoming message, and it is the sensor's job to decide if it is going to handle the message or pass it to the superclass. 
 
-At its simplest `dispatchTwig` passes the message on to its input's and outputs which will typically handle it correctly e.g. 
-```
-void Sensor_ms5803::dispatchTwig(const String &topicSensorId, const String &topicTwig, const String &payload, bool isSet) {
-  if (topicSensorId == id) {
-    if (
-      pressure->dispatchLeaf(topicTwig, payload, isSet) ||
-      temperature->dispatchLeaf(topicTwig, payload, isSet)
-    ) { // True if changed 
-      // Nothing to do on Sensor
-    }
-    System_Base::dispatchTwig(topicSensorId, topicTwig, payload, isSet);
-  }
-}
-```
-Passes the message to the pressure and temperature outputs, and then calls the superclass which will catch messages like `set/xyz/name`
-
-Sometimes this has to be more complicated, in particular for any sensor doing calibration (`tare` and `calibrate`) look at `sensor_analog.cpp` for an example. 
-
-#### void Sensor_Xyz::discover() 
-
-At startup each sensor sends messages that describe its state in enough detail for the UX to render it. Implementing this is usually simple and just involves passing the message on e.g. 
-```
-void Sensor_HT::discover() {
-  temperature->discover();
-  humidity->discover();
-}
-```
-
+See the example in sensor_analog.cpp for a sensor which catches an "output=xx" message to do calibration
 
 ## sensor_xyz.h 
 
@@ -203,7 +176,7 @@ The example below is illustrative, here you'll see it include the superclass (Se
 // Include the library we are building on
 #include <BH1750.h>
 
-// Define a defauly for the sensor address that can be used in the main.cpp or *.ino file
+// Define a default for the sensor address that can be used in the main.cpp or *.ino file
 #ifndef SENSOR_BH1750_ADDRESS
   #ifdef LILYGOHIGROW
     #define SENSOR_BH1750_ADDRESS (0x23)  // This may be a generally useful default ?
@@ -232,7 +205,7 @@ class Sensor_BH1750 : public Sensor_Float {
 ```
 ## _settings.h
 
-The only part of `_settings.ht` that needs editing, is where it `#define`s the debugging on the superclasses. e.g.
+The only part of `_settings.h` that needs editing, is where it `#define`s the debugging on the superclasses. e.g.
 ```
 #if defined(SENSOR_BATTERY_DEBUG) || defined(SENSOR_SOIL_DEBUG)
   #define SENSOR_ANALOG_DEBUG
