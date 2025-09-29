@@ -253,6 +253,34 @@ This will be different in Arduino IDE.
   * Click contribute to submit a `PR` ("Pull Request") 
   * which should notify me that there is code to incorporate.
 
-## More to add on editing the UX (then move PR to after UX is tested) 
+## Adding to the UX
+
+The UX will sometimes, but not always, do a good job of displaying a new sensor, but much better results will come from configuring it to recognize the sensor. 
+
+The UI is defined in the `[frugal-iot-client](https://github.com/mitra42/frugal-iot-client)` repository in `webcomponents.js`. Follow the same process as above to clone the repo onto your machine, or you can edit it in place on `github` (where it will prompt you to fork it to your own workspace)
+
+Look for the definition of `discover_mod` and you'll see each sensor and its topics. The simplest way is to define each topic here, e.g. 
+```
+lux:
+ name: Light meter
+ topics:
+  - leaf:     lux
+    name:     Lux
+    type:     exponential
+    display:  bar
+    min:      0
+    max:      65000
+    color:    yellow
+    rw:       r
+```
+or a slightly more complex but abbreviated form can be found below, where for example
+```
+discover_mod["sht"] = { name: "SHT", topics: [ d_io_v("temperature"), d_io_v("humidity")]};
+```
+the SHT sensor is defined as having two topics `temperature` and `humidity` which are define in `discover_io`.
+
+Once this is working you can submit a PR in a similar manner as for `frugal-iot`
 
 ## More to add on testing 
+
+I need to write up how to setup a full test environment. Its a little non-trivial and partly depends on the software and system you are running.
