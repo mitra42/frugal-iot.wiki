@@ -8,7 +8,7 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
   * Including pointers to the github repos for each component. 
 * [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
 * [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
-
+* [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
@@ -53,3 +53,4 @@ TO be written or ported from Google Drive - some may be obsolete
 * [How & where to add your own code](https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code)
 * [Pin usage for the D1 series](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-for-D1-compatible-boards-and-shields)
 * Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
+* [Functions high level overview](https://github.com/mitra42/frugal-iot/wiki/Functions-high-level-overview)
