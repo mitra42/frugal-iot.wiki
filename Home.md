@@ -23,6 +23,8 @@ TO come ....
 
 ## Device Developer - you want to add a sensor, or an actuator or build a custom device
 
+* [Including support for a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor)
+
 ## Frugal-IoT Developer - you want to contribute to the project at a core level
 
 * [How nodes/logger/server/broker/client find each other](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
