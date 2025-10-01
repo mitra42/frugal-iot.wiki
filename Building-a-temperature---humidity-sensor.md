@@ -116,72 +116,40 @@ The parts fit together as in the photo.
 
 The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
 
-Clone the frugal-iot code from [GitHub](https://www.github.com/mitra42/frugal-iot). 
+#### On PlatformIO 
+* If anyone wants to create a page on how to install PlatformIO please feel free to!
+* Home 🛖 icon at bottom left
+* New Project  - select board - and framework=arduino
+* Replace contents of sht30.ino with https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/sht30.ino
+* Delete src/main.cpp
+* Replace contents of platformio with https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/platformio.ini
+* When you save it, expect it to take a while to install libraries, it should finish with “Project has been successfully updated!”
+* Select which board you want to use - if your dev board is not listed, you’ll need to edit platformio.ini to add it
+  * If you add a new board, please open an issue https://github.com/mitra42/frugal-iot/issues/new and post your board defs.
+* Plug in your device and select the "plug" icon in the middle of the bottom bar (NOT the one on the left) 
+* It should pop up a dialog to choose the port you are connected to 
+* Click build ✔︎ (bottom left) and it should compile (takes a few minutes, especially the first time) and report “SUCCESS”
+* Click flash → (bottom left) and it should flash to your device and tell you it is reseting it. 
+* Click the other, left-most, plug icon and you should see the debugging output from your board. 
 
-(TODO provide step by step instructions for installing IDE and cloning)
+#### Or on Arduino IDE
+*TO BE WRITTEN*
 
-Copy `src/_locals_template.h` to `_locals.h` 
+Your device is now live. 
 
-Pick a short name for your project.  For example mine is “lotus” (named after my house.)
-
-At the moment, we need to add new projects to the server manually, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
-
-Edit the line to be your project name.
-```
-#define SYSTEM_WIFI_PROJECT "lotus"
-```
-
-Also edit up to 9 possible Wifi networks it might connect to e.g.
-```
-  #define SYSTEM_WIFI_SSID_1 "myhomewifi"
-  #define SYSTEM_WIFI_PASSWORD_1 "blahblah"
-  #define SYSTEM_WIFI_SSID_2 "cafe"
-  #define SYSTEM_WIFI_PASSWORD_2 "12345678"
-```
-Uncomment the line 
-```
-#define SHT30 “SHT30 sensor”
-```
-Below you should see it define what this board is 
-
-You'll need to specify the address of the sensor. See the table above for default addresses 
-
-```
-#ifdef SHT30
-  #ifndef ESP8266
-    #error should be using Lolin(Wemos) D1 Pico in the IDE, and looks like you are using a ESP32 board
-  #endif
-  #define ESP8266_D1_PRO_CLONE // Board level - define - will only support boards devs are actually using, but intended to support board specific fixes
-  #define SYSTEM_WIFI_DEVICE "ESP8266-SHT" // This is default for a short name that appears in the UX. e.g. could be "main pump" - wifi portal can override
-  #define SYSTEM_DISCOVERY_DEVICE_DESCRIPTION SHT30 // override automatically generated description for this device 
-  #define SENSOR_SHT_WANT
-  #define SENSOR_SHT_ADDRESS 0x45   
-  #define SYSTEM_OTA_WANT
-  #define SYSTEM_OTA_KEY "esp8266-sht" // Note this will change, probably to esp8266-sht-44 and esp8266-sht-45
-#endif //SHT30
-```
-
-If using platformio (instead of Arduino IDE), instead of uncommenting `#define SHT30` I added the following to platformio.ini
-
-```
-[env:sht30]
-platform = espressif8266
-board = d1_mini_pro
-build_flags = 
-    -D ESP8266
-    -D SHT
-lib_deps=
-    ${common.lib_deps_external}
-    robtillaart/SHT85
-```
-
-You should now be able to Flash your device in the standard way. 
-
-TODO - flashing instructions for both IDE and PlatformIO
-
-### Monitoring on browser or mobile
-
-Once it’s programmed you should be able to open the [dashboard](https://frugaliot.naturalinnovation.org) in your browser (desktop or phone). Select `dev` for the organization and `lotus` for the project. 
+* On your phone or laptop - open WiFi Settings, 
+* Look for a new network like esp8266-abcdef or esp32-abcdef connect to it
+* Your phone should put up a captive portal
+* Pick your WiFi from the dropdown and enter the password 
+* Enter the name of your project, pick “dev” for now unless you’ve arranged for a different project name.  
+* At the moment, if you want your own project, then we need to add it to the server manually, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
+* Give your device a short name, and a longer description
+* Hit “SAVE” - the portal should setting "Settings Updated" 
+* Connect your phone|laptop to your regular WiFi
+* Navigate to https://frugaliot/naturalinnovation.org/ and choose “dashboard”
+* "Register” if you haven’t already done so, and then 
+* "Login”
+* Select organization “dev” and project “dev” and your device should show up. 
 
 ### Getting help
 
