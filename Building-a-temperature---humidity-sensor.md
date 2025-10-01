@@ -7,6 +7,8 @@ These instructions are fresh - if they are not clear, feel free to open an issue
 
 This is a, hopefully, simple guide to building, configuring, and using, a simple sensor. 
 
+Its primary limitations is that it requires WiFi and USB power, there will be other solutions without those constraints. 
+
 With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 * Parts needed
