@@ -30,7 +30,7 @@ Temperature & Humidity | SHT30 | €0.94 | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
 Temperature & Humidity | DHT22 | €1.55 | OneWire
 Air Quality (TVOC, eCO2, AQI, Temp, Humidity) | ENS160+AHT21 | [€3.04](https://www.aliexpress.com/item/1005007487109675.html) | I2C
-Soil moisture (capacative) |   | €0.74 | Analog
+Soil moisture (capacative) |   | [€0.74](https://www.aliexpress.com/item/1005007353966390.html) | Analog
 Light | BH1750 |   | I2C
 Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
