@@ -13,6 +13,8 @@ D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | E
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | N | Y | (green) Add antenna for €0.53
 WVroom | ? | ESP32 |   |   |  |  | Tested on their board at Kopernik - no details
 S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | Lots of GPIO (including A2D and D2A)
+Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| Y | Y | N | Y | 
+Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 S3| Y | Y | N | Y | 
 
 Which to choose ....
 
