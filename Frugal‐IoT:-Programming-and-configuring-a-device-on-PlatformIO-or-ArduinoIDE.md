@@ -75,3 +75,7 @@ Your device should be live now, and you'll be watching it initialize and try (an
 
 * Once its been operating for a day, you can click `⬅︎` to get older data (one click per day).
 <img width="506" height="224" alt="image" src="https://github.com/user-attachments/assets/ea0107cc-e182-42e6-8801-d09264850ed2" />
+
+### Getting help
+
+If you get stuck - please [open an issue on Github](https://www.github.com/mitra42/frugal-iot/issues/new). you will need an account, but its free. 
