@@ -1,0 +1,77 @@
+If you want to program and configure a device .... 
+
+The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
+
+The instructions for using them are quite different.  We recommend PlatformIO for most developers, but Arduino IDE is simpler, especially if you just want to flash an existing example to a device.   
+
+I have *not* had time to document installation instructions for these two programming tools (due to lack of time) though if anyone else wants to add a Wiki page I'll be happy to link it here. 
+
+Start with choosing what example you want to install.
+
+Notes below assume you picked the SHT temperature and humidity sensor, but instructions are the same for other sensors. 
+
+#### Flash an app on PlatformIO 
+* If anyone wants to create, or link to, a page on how to install PlatformIO please feel free to!
+* Home 🛖 icon at bottom left
+* `New Project`, when prompted select board - and `framework`=`arduino` though we'll override them later.
+  * Lets assume you call it `xyz`
+* Replace contents of `xyz.ino` with `https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/sht30.ino`
+* Delete `src/main.cpp`
+* Replace contents of `platformio.ini` with `https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/platformio.ini`
+* When you save it, expect it to take a while to install libraries, it should finish with `Project has been successfully updated!`
+* In the dropdown in the middle of the bottom-bar, select which board you want to use 
+  * If your dev board is not listed, you’ll need to edit platformio.ini to add it
+  * If you add a new board, please open a [new issue](https://github.com/mitra42/frugal-iot/issues/new) and post your board definitions.
+* Plug in your device and select the plug icon in the middle of the bottom bar (NOT the similar one on the left) 
+* It should pop up a dialog to choose the port you are connected to 
+  * if its not clear which it is, then unplug / replug your device and you should see it appear / disappear from the options. 
+* Click build ✔︎ (bottom left) and it should compile (takes a few minutes, especially the first time) and report `SUCCESS`
+* Click flash → (bottom left) and it should flash to your device and tell you it is resetting it. 
+* Click the other, left-most, plug icon and you should see the debugging output from your board. 
+
+#### Flash an app on Arduino IDE
+* If anyone wants to create, or link to, a page on how to install Arduino IDE (or edit this) please feel free to!
+* If you haven't already done so, go to `Settings` > `Additional Board Manager`
+  * Add `http://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+* `Library Manager` (from sidebar)  
+  * search for `Frugal-IoT` - `Install`
+  * it will prompt to install dependencies - agree
+  * It should now show up in the list of libraries
+  * Click the `...` -> `Examples` -> `Sht30` and you should see a simple, but complete, sketch for the sensor.
+* `✔︎` (top left) and it should compile
+* Plug in your device, select the board and port
+* Under `Tools`
+  * `Board` and select your board. 
+  * `Port` choose the serial port 
+  * `Upload Speed` 460800 
+* `→`(top left) and it should flash
+* Click the "O-" Serial Monitor icon to see the debugging
+
+#### Configuring your device
+
+Your device should be live now, and you'll be watching it initialize and try (and fail) to connect to WiFi. 
+
+* On your phone or laptop - open the WiFi Settings,
+* Look for a new network like esp8266-abcdef or esp32-abcdef and connect to it
+* Your phone should put up a captive portal - this can take a minute (especially on iPhone) 
+![Captive Portal](https://github.com/user-attachments/assets/1061b7d7-7eec-4e78-9fc1-082c86a308f9)
+* Pick your WiFi from the drop-down and enter its password
+* Enter the name of your project, pick `dev` for now unless you’ve arranged for a different project name.  
+* At the moment, if you want your own project, then we need to add it to the server manually, so please [open a new issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
+* Give your device a short name, and a longer description
+* Hit “SAVE” - the portal should say "Settings Updated" 
+
+#### Accessing the User Interface
+
+* Connect your phone|laptop to your regular WiFi
+* Navigate to https://frugaliot/naturalinnovation.org/ and choose “dashboard”
+<img width="513" height="450" alt="image" src="https://github.com/user-attachments/assets/0c7778d9-8cdf-47dd-a81f-0731e9eff9de" />
+* "Register” if you haven’t already done so, and then 
+* "Login”
+* Select organization “dev” and project “dev” and your device should show up. 
+<img width="489" height="669" alt="image" src="https://github.com/user-attachments/assets/890cde04-83c7-4810-8211-ee2d1da99624" />
+* Click the graph icons and you'll see a graph
+<img width="501" height="209" alt="image" src="https://github.com/user-attachments/assets/d4215aef-7187-4f5a-8edd-f588c2238e1e" />
+
+* Once its been operating for a day, you can click `⬅︎` to get older data (one click per day).
+<img width="506" height="224" alt="image" src="https://github.com/user-attachments/assets/ea0107cc-e182-42e6-8801-d09264850ed2" />
