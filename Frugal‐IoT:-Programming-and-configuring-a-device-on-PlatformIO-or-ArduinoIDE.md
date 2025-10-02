@@ -59,15 +59,15 @@ Your device should be live now, and you'll be watching it initialize and try (an
 * Enter the name of your project, pick `dev` for now unless you’ve arranged for a different project name.  
 * At the moment, if you want your own project, then we need to add it to the server manually, so please [open a new issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
 * Give your device a short name, and a longer description
-* Hit “SAVE” - the portal should say "Settings Updated" 
+* Hit `SAVE` - the portal should say `Settings Updated`
 
 #### Accessing the User Interface
 
 * Connect your phone|laptop to your regular WiFi
-* Navigate to https://frugaliot/naturalinnovation.org/ and choose “dashboard”
+* Navigate to [text](https://frugaliot.naturalinnovation.org/)](https://frugaliot.naturalinnovation.org/)and choose `dashboard`
 <img width="513" height="450" alt="image" src="https://github.com/user-attachments/assets/0c7778d9-8cdf-47dd-a81f-0731e9eff9de" />
-* "Register” if you haven’t already done so, and then 
-* "Login”
+* `Register` if you haven’t already done so, and then 
+* `Login`
 * Select organization “dev” and project “dev” and your device should show up. 
 <img width="489" height="669" alt="image" src="https://github.com/user-attachments/assets/890cde04-83c7-4810-8211-ee2d1da99624" />
 * Click the graph icons and you'll see a graph
