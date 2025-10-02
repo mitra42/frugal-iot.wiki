@@ -135,7 +135,21 @@ The board can be programmed using either the Arduino IDE or Visual Studio with P
 * Click the other, left-most, plug icon and you should see the debugging output from your board. 
 
 #### Or on Arduino IDE
-*TO BE WRITTEN*
+* If you haven't already done so, go to `Settings` > `Additional Board Manager`
+  * Add `http://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+* `Library Manager` (from sidebar)  
+  * search for `Frugal-IoT` - `Install`
+  * it will prompt to install dependencies - agree
+  * It should now show up in the list of libraries
+  * Click the `...` -> `Examples` -> `Sht30` and you should see a simple, but complete, sketch for the sensor.
+* `✔︎` (top left) and it should compile
+* Plug in your device, select the board and port
+* Under `Tools`
+  * `Board` and select your board. 
+  * `Port` choose the serial port 
+  * `Upload Speed` 460800 
+* `→`(top left) and it should flash
+* Click the "O-" Serial Monitor icon to see the debugging
 
 Your device is now live. 
 
