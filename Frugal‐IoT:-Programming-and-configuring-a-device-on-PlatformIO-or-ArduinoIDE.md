@@ -25,8 +25,8 @@ Notes below assume you picked the SHT temperature and humidity sensor, but instr
 * Plug in your device and select the plug icon in the middle of the bottom bar (NOT the similar one on the left) 
 * It should pop up a dialog to choose the port you are connected to 
   * if its not clear which it is, then unplug / replug your device and you should see it appear / disappear from the options. 
-* Click build ✔︎ (bottom left) and it should compile (takes a few minutes, especially the first time) and report `SUCCESS`
-* Click flash → (bottom left) and it should flash to your device and tell you it is resetting it. 
+* Click build `✔︎` (bottom left) and it should compile (takes a few minutes, especially the first time) and report `SUCCESS`
+* Click flash `→` (bottom left) and it should flash to your device and tell you it is resetting it. 
 * Click the other, left-most, plug icon and you should see the debugging output from your board. 
 
 #### Flash an app on Arduino IDE
@@ -66,10 +66,12 @@ Your device should be live now, and you'll be watching it initialize and try (an
 * Connect your phone|laptop to your regular WiFi
 * Navigate to [text](https://frugaliot.naturalinnovation.org/)](https://frugaliot.naturalinnovation.org/)and choose `dashboard`
 <img width="513" height="450" alt="image" src="https://github.com/user-attachments/assets/0c7778d9-8cdf-47dd-a81f-0731e9eff9de" />
+
 * `Register` if you haven’t already done so, and then 
 * `Login`
 * Select organization “dev” and project “dev” and your device should show up. 
 <img width="489" height="669" alt="image" src="https://github.com/user-attachments/assets/890cde04-83c7-4810-8211-ee2d1da99624" />
+
 * Click the graph icons and you'll see a graph
 <img width="501" height="209" alt="image" src="https://github.com/user-attachments/assets/d4215aef-7187-4f5a-8edd-f588c2238e1e" />
 
