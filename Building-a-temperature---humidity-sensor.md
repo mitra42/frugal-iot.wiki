@@ -115,57 +115,7 @@ The parts fit together as in the photo.
 ![IMG_1914](https://github.com/user-attachments/assets/ce41bfc4-4d5b-4eec-a0cc-ab3037c7a24a)
 
 ### Programming. 
-
-The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
-
-#### On PlatformIO 
-* If anyone wants to create a page on how to install PlatformIO please feel free to!
-* Home 🛖 icon at bottom left
-* New Project  - select board - and framework=arduino
-* Replace contents of sht30.ino with https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/sht30.ino
-* Delete src/main.cpp
-* Replace contents of platformio with https://github.com/mitra42/frugal-iot/blob/main/examples/sht30/platformio.ini
-* When you save it, expect it to take a while to install libraries, it should finish with “Project has been successfully updated!”
-* Select which board you want to use - if your dev board is not listed, you’ll need to edit platformio.ini to add it
-  * If you add a new board, please open an issue https://github.com/mitra42/frugal-iot/issues/new and post your board defs.
-* Plug in your device and select the "plug" icon in the middle of the bottom bar (NOT the one on the left) 
-* It should pop up a dialog to choose the port you are connected to 
-* Click build ✔︎ (bottom left) and it should compile (takes a few minutes, especially the first time) and report “SUCCESS”
-* Click flash → (bottom left) and it should flash to your device and tell you it is reseting it. 
-* Click the other, left-most, plug icon and you should see the debugging output from your board. 
-
-#### Or on Arduino IDE
-* If you haven't already done so, go to `Settings` > `Additional Board Manager`
-  * Add `http://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-* `Library Manager` (from sidebar)  
-  * search for `Frugal-IoT` - `Install`
-  * it will prompt to install dependencies - agree
-  * It should now show up in the list of libraries
-  * Click the `...` -> `Examples` -> `Sht30` and you should see a simple, but complete, sketch for the sensor.
-* `✔︎` (top left) and it should compile
-* Plug in your device, select the board and port
-* Under `Tools`
-  * `Board` and select your board. 
-  * `Port` choose the serial port 
-  * `Upload Speed` 460800 
-* `→`(top left) and it should flash
-* Click the "O-" Serial Monitor icon to see the debugging
-
-Your device is now live. 
-
-* On your phone or laptop - open WiFi Settings, 
-* Look for a new network like esp8266-abcdef or esp32-abcdef connect to it
-* Your phone should put up a captive portal
-* Pick your WiFi from the dropdown and enter the password 
-* Enter the name of your project, pick “dev” for now unless you’ve arranged for a different project name.  
-* At the moment, if you want your own project, then we need to add it to the server manually, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
-* Give your device a short name, and a longer description
-* Hit “SAVE” - the portal should setting "Settings Updated" 
-* Connect your phone|laptop to your regular WiFi
-* Navigate to https://frugaliot/naturalinnovation.org/ and choose “dashboard”
-* "Register” if you haven’t already done so, and then 
-* "Login”
-* Select organization “dev” and project “dev” and your device should show up. 
+Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
 
 ### Getting help
 
