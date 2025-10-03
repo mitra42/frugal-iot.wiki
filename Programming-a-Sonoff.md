@@ -13,41 +13,13 @@ Before I describe how to program them, I want to thank Jonathan Semple for sugge
 
 For any questions or problems see (Issue 108)[https://github.com/mitra42/frugal-iot/issues/108]
 
-## Sonoff compatible build
-
-I use the following lines in my `_locals.h` file
-
-```
-#define SONOFF_R2 "Sonoff basic R2"
-...
-#ifdef SONOFF_R2
-  #ifndef ESP8266
-    #error should be using ITEAD_SONOFF in the IDE which defines ESP8266 even though the Sonoff R2 is ESP8285
-  #endif
-  #define ITEAD_SONOFF
-  #define SYSTEM_DISCOVERY_DEVICE_DESCRIPTION SONOFF_R2
-  #define ACTUATOR_RELAY_WANT
-  #define SYSTEM_WIFI_PROJECT "lotus"
-  #define ACTUATOR_LED_WANT
-  #define SYSTEM_WIFI_DEVICE "Sonoff switch"
-#endif
-```
-If using platformio (instead of Arduino IDE), instead of the `#define SONOFF_R2` I added the following to `platformio.ini` 
-```
-[env:sonoff]
-platform = espressif8266
-; Note that `board=sonoff_basic` did not work, it complained about a Wire library which we aren't using
-board = esp01_1m
-; The monitor port is as discovered when I plugged my FTDI programmer in, I don't know if this is unique for each programmer. 
-monitor_port = /dev/cu.usbserial-A5069RR4
-; This flash_mode is crucial, it will report problems reading flash and fail to run without it.  
-board_build.flash_mode = dout
-build_flags = 
-    -D ESP8266
-    '-D SONOFF_R2="Sonoff R2 switch"'
-```
-
 ## Programming Sonoff Basic R2
+
+Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up. 
+
+The example to clone for this sensor is examples/sonoff
+
+But ... its not as simple as plugging a cable in. 
 
 ### Prerequisites
 
@@ -72,14 +44,14 @@ You can make up a cable in many ways, I used a ribbon cable I already had, prize
 
 <img width="293" alt="image" src="https://github.com/user-attachments/assets/c5353ce6-b932-44e3-87fe-8d810895b097" />
 
-#### Step x: Dismantle the switch
+#### Step 1: Dismantle the switch
 Easy to do, the base just pops off. 
 
 ![sonoff dismantled](https://github.com/user-attachments/assets/385c22fb-a22c-4478-a6c5-fe6cea2642dd)
 
 The programming pins can be seen at the top right.  Some people recommend soldering a socket there, but unless you plan ongoing development on one device it really isn't necessary. 
 
-## Step x: Programming
+## Step 2: Programming
 
 
 https://github.com/user-attachments/assets/5d1b7e59-9709-4349-acb8-ff0cc3228974
@@ -91,13 +63,13 @@ Programming is a little tricky - you have to, in order:
 * Release the Sonoff button 
 * Upload from Arduino IDE or PlatformIO
 
-## Step x: Wiring for mains
+## Step 3: Wiring for mains
 ![IMG_1723](https://github.com/user-attachments/assets/a624d260-cae7-497f-b881-aa68edae0946)
 
 I cut a standard extension cord in the middle and wired the live and neutral to the input and output connectors of the Sonoff. 
 In Australia we have a ground wire which I left intact and running behind the Sonoff (green and yellow cable, not easily visible in the picture above).
 
-## Step x: Test it
+## Step 4: Test it
 <img width="587" alt="image" src="https://github.com/user-attachments/assets/368e6252-d3d5-4b99-9bda-db9fde18e3fa" />
 
 Connect a light, or similar to the extension cord. 
