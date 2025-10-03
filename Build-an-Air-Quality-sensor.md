@@ -109,78 +109,11 @@ The parts fit together as in the photo.
 
 Sorry this picture is of an SHT! But, looks the same with the ENS160+AHT21
 
+
 ### Programming. 
+Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up. 
 
-The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
-
-#### Either Arduino IDE or PlatformIO
-
-Clone the frugal-iot code from [GitHub](https://www.github.com/mitra42/frugal-iot). 
-
-(TODO provide step by step instructions for installing IDE and cloning)
-
-Copy `src/_locals_template.h` to `_locals.h` 
-
-Pick a short name for your project.  For example mine is “lotus” (named after my house.)
-
-At the moment, we need to add new projects to the server manually, so please [open an issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
-
-Edit the line to be your project name.
-```
-#define SYSTEM_WIFI_PROJECT "lotus"
-```
-
-Also edit up to 9 possible Wifi networks it might connect to e.g.
-```
-  #define SYSTEM_WIFI_SSID_1 "myhomewifi"
-  #define SYSTEM_WIFI_PASSWORD_1 "blahblah"
-  #define SYSTEM_WIFI_SSID_2 "cafe"
-  #define SYSTEM_WIFI_PASSWORD_2 "12345678"
-```
-#### Arduino IDE only
-
-Uncomment the line 
-
-```
-#define SENSOR_ENSAHT_WANT
-#define SENSOR_ENSAHT_DEBUG // may be helpful to check its working
-```
-Below you should see it define what this board is 
-
-
-```
-TODO add to Arduino IDE _local.h and edit this ....
-```
-TODO Flashing instructions for Arduino IDE 
-
-#### PlatformIO only
-
-At the top of `platformio.ini` look for the development board section and uncomment the section for the dev board you are using. 
-
-```
-; Lolin D1 Mini Pro V3.0.0 - the blue one with the external antenna
-platform = espressif8266
-board = d1_mini_pro
-build_flags = 
-    -D ESP8266
-    -D ESP8266_D1_MINI_PROv3
-```
-
-* Plug the board in
-* select `env:101ensaht (frugaliot)` on the bottom bar. 
-* Select the serial port, in the drop down next to it.
-* Clicking the ` ⃗` which should compile and flash your board in the standard way. 
-* Select the plug icon just to its right to watch on the terminal  
-
-#### Both Arduino IDE and PlatformIO
-
-You should see it setup the sensors, connect to the WiFi; connect to MQTT; start sending data (possibly with errors); settle into a pattern of periodically sending updates. 
-
-TODO capture example
-
-### Monitoring on browser or mobile
-
-Once it’s programmed you should be able to open the [dashboard](https://frugaliot.naturalinnovation.org) in your browser (desktop or phone). Select `dev` for the organization and `lotus` for the project. 
+The example to clone for this sensor is examples/ensaht
 
 ### Getting help
 
