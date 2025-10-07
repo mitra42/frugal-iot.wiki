@@ -27,8 +27,8 @@ Which to choose ....
 ### Sensors 
 
 
-Measures  | Device  | Const | Interface
--- | -- | -- | --
+Measures  | Device  | Const | Interface | Notes
+-- | -- | -- | -- | 
 Temperature & Humidity | SHT30 | €0.94 | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
 Temperature & Humidity | DHT22 | €1.55 | OneWire
@@ -37,7 +37,8 @@ Soil moisture (capacative) |   | [€0.74](https://www.aliexpress.com/item/1005
 Light | BH1750 |   | I2C
 Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
-Load Cell | HX711 | [€1.80](https://www.aliexpress.com/item/1005007818014643.html) | Custom
+Load Cell | HX711 2kg | [€1.69](https://www.aliexpress.com/item/1005007818014643.html) | Custom | Single load sensor
+Load Cell | HX711 200kg | [€4.29](https://www.aliexpress.com/item/1005006593556468.html) | Custom | Get the version with the brackets
 
 #### SHT - Temperature and Humidity Sensors
 
@@ -47,7 +48,7 @@ So far I've tested and like - for different reasons - 3 SHT30 sensors.
 |--------|----------|------------|----------|-----------|-------|
 | [Lolin shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
 | SZHJW  | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
-| Deeley | [~€2.67 at 10x](https://www.aliexpress.com/item/1005008100316660.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall |
+| Protected | [~€0.83 at 10x](https://www.aliexpress.com/item/1005004105448773.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall - multiple suppliers, shop around |
 
 I’m also going to try out some other ones in protective housing, and will report back.
 
@@ -69,6 +70,7 @@ Next Up (not necessarily this order); RGB LEDs
    | Cost |  
 -- | -- | --
 Sonoff | [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic-r2.html) | Simple mains relay, easily wired into lights, fans etc [Programming details](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)|
+Sonoff | [€5.66](https://www.aliexpress.com/item/1005006235161737.html) |The ESP32 version of the Sonoff - have but not yet (Oct2025) tested|
 LilyGo Higrow | [€10 (€16 with case)](https://www.aliexpress.com/item/32815782900.html) | Plant control - including BH1750; DHT11; Switches; Capacitive Soil; Motor/pump Control |
 
 
