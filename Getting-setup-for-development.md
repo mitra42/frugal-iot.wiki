@@ -1,0 +1,54 @@
+I have been asked what tools etc are in my kit, and what I would recommend for someone getting started in developing or building nodes.
+
+Here is what I would personally recommend having.  I’ve provided sources and prices where I know them - I tend to buy on AliExpress, but none of the brands and tools are brand specific so you can buy wherever convenient (especially if the prices below are no longer current). 
+
+## Tools and related consumables
+
+Item | Cost | Notes  
+-- | -- | --
+Soldering Iron | | Any one with fine bits (I would not recommend the one I purchased as bits were not available). 
+Soldering magnifier and clips | [€7.00](https://www.aliexpress.com/item/1005005300812323.html) | You really need an extra pair of hands
+Solder Mat | [€2.04](https://www.aliexpress.com/item/1005005241808257.html) | Solder splashes damage desks
+Sharp knife | [€1.39](https://www.aliexpress.com/item/1005003944931948.html) | I find a small really sharp knife, like that shown is important for clearing solder mistakes etc
+Diagonal Pliers | [€2.97](https://www.aliexpress.com/item/1005008516076700.html) | Pretty much anything will do, mostly for cutting and stripping wires, sine most wire strippers don't do small wires well.
+Drill and bit || If you want to add external aerials to boxes 
+Multimeter | [€3.80](https://www.aliexpress.com/item/1005006866112136.html) | Doesnt have to be fancy, I prefer the non-auto-ranging type.
+USBC power measurement | [€5.65](https://www.aliexpress.com/item/1005007054185922.html) | if you want to test power requirements or work on power, I have the KWS-2302C
+Philips screwdriver | | 
+Heat shrunk + shrinker | [€7.84](https://www.aliexpress.com/item/1005007094068304.html) | heat shrunk is used to insulate solder joints, you can use a hair dryer if necessary but it tends to heat, and risk damaging, everything around it.  
+Solder sucker | [€2.35](https://www.aliexpress.com/item/1005006000431903.html) | Because we all make mistakes
+Cable/zip ties | [€1.16](https://www.aliexpress.com/item/4000811286458.html) | to hold things together, and relieve strain - get the smallest ones.  
+Velcro cable ties | [US7.65](https://www.amazon.com.au/VELCRO-Brand-Reusable-Fastening-Organizing/dp/B001E1Y5O6) | You can certainly get cheaper, but I keep coming back to these ones. 
+FTDI programmer | [€1.28](https://www.aliexpress.com/item/1005007395673301.html) | For programming sonoffs
+USB power supply | |
+USB cables | | Make sure they will do data as well as power - USB-C and USB-A to whatever your laptop has
+USBA-USBC adapter | [€0.92](https://www.aliexpress.com/item/1005007054537597.html) | My laptop is USBC (Mac) so these are helpful
+I2C cables | [€2.34](https://www.aliexpress.com/item/1005001649158434.html) | You want SH1.0 4P for the lolin or Lilygo boards
+
+## Parts for sensors
+#### Development boards: 
+
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) where you will find a list of boards currently tested. There is a note at the bottom for recommended ones, and I would recommend getting a couple of each since there is nothing more annoying than frying a board, and not having a $5 replacement! Get three of the Lilygo T3S3 if you want to test LoRa mesh networking. I hope to source cheaper LoRa boards, and have a few brands on order, but nothing yet arrived and tested.
+
+#### Sensors
+This will depend what you want to measure.  I generally develop and test on the SHT30. I work on the cheap ones but for deployment prefer the Deeley or equivalent with about a 1 meter cable.  ENS160AHT21 is also good for broader air quality 
+
+You will want at least one sensor that returns analog. I test on the soil meter. 
+
+I am currently working to get a load sensor (200kg) working for cheap networked scales. 
+
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for links
+
+#### Actuators
+
+I would recommend getting a few of the Sonoffs. The R2's work well, but are a small ESP8266 compatible chip, which has too small a memory so cannot be updated Over-The-Air, I have just bought some R4's which are ESP32 and will test.   R3's are apparently hard to program. 
+
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for links
+
+#### Enclosures
+
+I have had good results with the range of ABS boxes from Vance. They come in different sizes, e.g. [61x36x22 for €0.30 plus shipping](https://www.aliexpress.com/item/1005008685113834.html) which is a good width for most development boards.  Because shipping costs more than the product on boxes, it might be worth looking locally, or buying a larger quantity. 
+
+## Software etc.
+
+While the system works on Arduino IDE, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it. 
