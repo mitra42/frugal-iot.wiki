@@ -19,10 +19,10 @@ Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP3
 Which to choose ....
 
 * For absolute budget, go with the D1 Mini V4; 
-* If WiFi range is the concern then the D1 pro V3 clone
+* If WiFi range is the concern then the D1 Mini Pro V3 clone
 * If you need lots of ports then the S2 Mini V1
 * If you want the plug and play of a I2C port (for developing) I prefer the C3 Pico.
-* If your devices need to be out of range of WiFi and mesh to a gateway choose the LilyGo T3S3
+* If your devices need to be out of range of WiFi and mesh to a gateway (via LoRa) choose the LilyGo T3S3
 
 ### Sensors 
 
