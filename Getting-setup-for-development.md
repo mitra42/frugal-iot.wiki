@@ -49,6 +49,10 @@ See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-H
 
 I have had good results with the range of ABS boxes from Vance. They come in different sizes, e.g. [61x36x22 for €0.30 plus shipping](https://www.aliexpress.com/item/1005008685113834.html) which is a good width for most development boards.  Because shipping costs more than the product on boxes, it might be worth looking locally, or buying a larger quantity. 
 
+#### Power
+
+Building a power solution is an evolving task (solar, battery, etc), please ping me if you are interested, otherwise everything above will work off USB power.
+
 ## Software etc.
 
 While the system works on Arduino IDE, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it. 
