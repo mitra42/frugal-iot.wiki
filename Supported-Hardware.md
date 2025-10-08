@@ -28,7 +28,7 @@ Which to choose ....
 
 
 Measures  | Device  | Const | Interface | Notes
--- | -- | -- | -- | 
+-- | -- | -- | -- | --
 Temperature & Humidity | SHT30 | €0.94 | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
 Temperature & Humidity | DHT22 | €1.55 | OneWire
