@@ -55,4 +55,43 @@ Building a power solution is an evolving task (solar, battery, etc), please ping
 
 ## Software etc.
 
-While the system works on Arduino IDE, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it. 
+While the system works on Arduino IDE, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it.
+
+Developing for a library is slightly more complicated than for an application that just uses the library. Here is my setup - and if you find a better, or just alternative, way of doing it then please feel free to add it here. 
+
+Open Visual Studio, click the Home icon (bottom left); `New Project`; call it Frugal-IoT-Demo (or whatever you want). 
+
+Once the project opens, add files to data/wifi with the wifi routers you use frequently, you can flash to each of your devices, and they survive flashing new code
+
+Then in your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot` (or use whatever you use for cloning Git repos).
+
+Then, copy an example e.g. `<your project>/lib/examples/sht30/sht30.ino` to `<your project>/src/main.cpp`, you can edit this for your current application
+AND copy `<your project>/lib/examples/sht30/platformio.ini` to `<your project>/platformio.ini` and edit it. 
+about line 21: `src_dir = .` should be commented out as `; src_dir = .`
+about line 79 in `lib_deps` comment out `Frugal_IoT` so that it uses the cloned git repo instead of installing an unmodifiable library.
+
+Once done it should look somewhat like this ...
+
+**Frugal-IoT-Demo** 
+* .pio       Created by PlatformIO
+* .vscode    Created by Visual Studio
+* data       Top of tree of configuration flashed to file system on device - overwritten during operations
+  * wifi     Pre defined wifi access points - note these can be added to from captive portal
+    * _HOME_ File containing password of a router with SSID=_HOME_
+* lib
+  * Frugal-IoT  cd to lib and `git clone https://github.com/mitra42/frugal-iot - it should build as below and override any installed automatically
+    * docs           Obsolete and being merged into the wiki - ignore this directory
+    * examples       Examples that ship with the library
+      * sht30        Example for SHT30 sensors
+        * platformio.ini  Specific configuration file with build instructions for the SHT30 example
+        * sht30.ino  The main C++ file for the SHT30 example
+    * src            The library source files - documented elsewhere **(TODO find where!)**
+    * library.json   Update this if push a new version - used by PlatformIO
+    * library.properties Update this if push a new version - used by Arduino IDE
+* src
+  * main.cpp       The app you are currently working on.
+* platformio.ini   Configuration for the app you are working on, modified as noted above.
+
+Sorry it is this complex, I haven't found a better way of working on github libraries within platformIO.
+
+**TODO document contributing your work back -- please ask if this note hasn't been removed yet and you want to contribute**
