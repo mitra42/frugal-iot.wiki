@@ -73,24 +73,22 @@ about line 79 in `lib_deps` comment out `Frugal_IoT` so that it uses the cloned 
 Once done it should look somewhat like this ...
 
 **Frugal-IoT-Demo** 
-* .pio       Created by PlatformIO
-* .vscode    Created by Visual Studio
-* data       Top of tree of configuration flashed to file system on device - overwritten during operations
-  * wifi     Pre defined wifi access points - note these can be added to from captive portal
-    * _HOME_ File containing password of a router with SSID=_HOME_
-* lib
-  * Frugal-IoT  cd to lib and `git clone https://github.com/mitra42/frugal-iot - it should build as below and override any installed automatically
-    * docs           Obsolete and being merged into the wiki - ignore this directory
-    * examples       Examples that ship with the library
-      * sht30        Example for SHT30 sensors
-        * platformio.ini  Specific configuration file with build instructions for the SHT30 example
-        * sht30.ino  The main C++ file for the SHT30 example
-    * src            The library source files - documented elsewhere **(TODO find where!)**
-    * library.json   Update this if push a new version - used by PlatformIO
-    * library.properties Update this if push a new version - used by Arduino IDE
-* src
-  * main.cpp       The app you are currently working on.
-* platformio.ini   Configuration for the app you are working on, modified as noted above.
+* `data`       Top of tree of configuration flashed to file system on device - overwritten during operations
+  * `wifi`     Pre defined wifi access points - note these can be added to from captive portal
+    * `_HOME_` File containing password of a router with SSID=_HOME_
+* `lib`
+  * `Frugal-IoT`     Cloned as noted above
+    * `docs`           Obsolete and being merged into the wiki - ignore this directory
+    * `examples`       Examples that ship with the library
+      * `sht30`        Example for SHT30 sensors
+        * `platformio.ini`  Specific configuration file with build instructions for the SHT30 example
+        * `sht30.ino`  The main C++ file for the SHT30 example
+    * `src`            The library source files - documented elsewhere **(TODO find where!)**
+    * `library.json`   Update this if push a new version - used by PlatformIO
+    * `library.properties` Update this if push a new version - used by Arduino IDE
+* `src`
+  * `main.cpp`       The app you are currently working on.
+* `platformio.ini`   Configuration for the app you are working on, modified as noted above.
 
 Sorry it is this complex, I haven't found a better way of working on github libraries within platformIO.
 
