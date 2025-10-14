@@ -9,6 +9,7 @@ The basic architecture consists of:
 * HTML / CSS / Javascript User interface that can be viewed on Phone or Desktop browsers.
 
 ![Frugal Iot - architecture - high level](https://github.com/user-attachments/assets/279644d5-edb3-48cc-af66-c8845678a158)
+(note this diagram needs updating to show the meshing of nodes)
 
 #### Nodes
 
@@ -34,7 +35,7 @@ Direct connect to WiFi is well tested.
 
 Nodes connected to each other via LoRa Mesh network and then to a gateway is built and tested in lab, but not in the field. 
 
-Gateway nodes from LoRa Mesh to WiFi is built and tested in the lab. 
+Gateway nodes from LoRa Mesh to WiFi is built and tested in the lab. We've tested it over distances exceeding 500m and reputedly with good antennas it can go to 7km radius. With multi-hop this means simple nodes within about a km of each other are likely to work. 
 
 GSM - either direct or in a gateway has not yet been built. 
 
