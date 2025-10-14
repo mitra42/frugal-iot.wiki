@@ -2,8 +2,7 @@
 
 This is a high level view of the data flow at different points in the architecture. 
 
-![Frugal Iot - architecture - high level](https://github.com/user-attachments/assets/279644d5-edb3-48cc-af66-c8845678a158)
-(note this diagram needs updating to show the meshing of nodes)
+![Frugal Iot - architecture - high level](https://github.com/user-attachments/assets/f4cc6bf7-0c67-4e9c-b597-7a17c155bb3a)
 
 See [System Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level) for a high level description of this architecture, which won't be repeated here. 
 
