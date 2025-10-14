@@ -2,9 +2,9 @@ The basic architecture consists of:
 
 * Affordable sensor nodes based on off-the-shelf boards and sensor components.
 * Optional Local hub so the system can operate when the net is down.
-* WiFi, LoRa or cellular connection to the internet.
+* Nodes connected in a mix of direct to WiFi or GSM; Lora Mesh network to a gateway node with WiFi or GSM; 
 * MQTT Broker that can relay large volumes of messages
-* MQTT Logger that can selectively store data for later analysis
+* MQTT Logger that can selectively store data for later analysis and also forward to Google Sheets or other platforms
 * HTTP Server providing access to the Broker (current) and Logger (past) data
 * HTML / CSS / Javascript User interface that can be viewed on Phone or Desktop browsers.
 
@@ -24,13 +24,21 @@ The code is on [github:mitra42/frugal-iot](https://github.com/mitra42/frugal-iot
 
 The concept is to support data connections locally, and allow a group of nodes to work better if the internet is intermittent. 
 
-No work has been done on it as of April 2025.
+No work has been done on it as of Oct 2025.
 
 #### Communications
 
-A variety of means of nodes communicating with the net are being explored, currently only WiFi is supported, with LoRaWan and Cellular/GSM requiring more development. 
+A variety of means of nodes communicating with the net are being explored. 
 
-See Google Doc:"[Frugal IoT - Communications Architecture](https://docs.google.com/document/d/1wDgM1iaDhdXgV7b9FA1oksiGzazXhUDrUy1J63-ZeIM)"
+Direct connect to WiFi is well tested. 
+
+Nodes connected to each other via LoRa Mesh network and then to a gateway is built and tested in lab, but not in the field. 
+
+Gateway nodes from LoRa Mesh to WiFi is built and tested in the lab. 
+
+GSM - either direct or in a gateway has not yet been built. 
+
+See Google Doc:"[Frugal IoT - Communications Architecture](https://docs.google.com/document/d/1wDgM1iaDhdXgV7b9FA1oksiGzazXhUDrUy1J63-ZeIM)" (which may be a bit obsolete) 
 
 #### MQTT Broker 
 
@@ -40,7 +48,9 @@ This is easy to change if anyone wants to run their own infrastructure.
 
 #### MQTT Logger
 
-A separate and efficient package that just logs MQTT messages to files, allowing back data to be analysed in the client or elsewhere.
+A separate and efficient package that logs MQTT messages to CSV files, allowing back data to be analysed in the client or elsewhere.
+
+The Logger can also write to Google Sheets, and the plan is to extend it at the (end of 2025) to talk to Firebase. 
 
 Its on [github:mitra42/frugal-iot-logger](https://github.com/mitra42/frugal-iot-logger) and works well on laptops for example to collect any kind of MQTT data. 
 
@@ -48,7 +58,7 @@ Its on [github:mitra42/frugal-iot-logger](https://github.com/mitra42/frugal-iot-
 
 A simple server, that can deliver up the User Interface. It can also host, or work independently with, the MQTT Logger. 
 
-There is an instance on naturalinnovation.org.
+There is an instance on frugaliot.naturalinnovation.org.
 
 The code is on [github:mitra42/frugal-iot-server](https://github.com/mitra42/frugal-iot-server) and also works well on laptops for development. 
 
@@ -56,9 +66,11 @@ The code is on [github:mitra42/frugal-iot-server](https://github.com/mitra42/fru
 
 A user interface has been developed. 
 
-It uses a discovery interface for the nodes, to reduce configuration requirements - e.g. a node tells the MQTT broker what sensors it has, and the client delivers an appropriate UI.
+It uses a mixture of configuration of known node types, and discovery of new node types to ensure that in most cases a reasonable UI is delivered even for new sensors. 
 
-It runs in phone or desktop browsers. It uses static files and connects to the MQTT Broker for current data, and MQTT Logger for past data, so should be light on peoples cellphone data plans.   It is very much a work in progress, to test capabilities,  but can already display a graphical UI of current sensor readings and control variables on the nodes.
+It runs in phone or desktop browsers. It uses static files and connects to the MQTT Broker for current data, and MQTT Logger for past data, so should be light on peoples cellphone data plans.  It works well, but is under active development. 
+
+It can already display both dashboards and a graphical UI of current sensor readings and can also control variables on the nodes.
 
 The code is on [github:mitra42/frugal-iot-client](https://github.com/mitra42/frugal-iot-client) and also works well on laptops for development. 
 
