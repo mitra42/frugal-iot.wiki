@@ -8,8 +8,7 @@ The basic architecture consists of:
 * HTTP Server providing access to the Broker (current) and Logger (past) data
 * HTML / CSS / Javascript User interface that can be viewed on Phone or Desktop browsers.
 
-![Frugal Iot - architecture - high level](https://github.com/user-attachments/assets/279644d5-edb3-48cc-af66-c8845678a158)
-(note this diagram needs updating to show the meshing of nodes)
+![Frugal Iot - architecture - high level](https://github.com/user-attachments/assets/f4cc6bf7-0c67-4e9c-b597-7a17c155bb3a)
 
 #### Nodes
 
