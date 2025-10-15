@@ -77,7 +77,9 @@ The LoRa Mesher packet keeps track of sending and receiving nodes, and gateway m
 
 #### Node, or Gateway node to MQTT broker or MQTT broker to logger, or client. 
 
-Is just an MQTT message with the topicpath and value, it is NOT timestamped, and not encoded in JSON. 
+Is just an MQTT message with the `topicpath` and `value`, and `retain` and `QOS`.
+
+The MQTT message is NOT timestamped, and NOT encoded in JSON. 
 
 #### Logger storage
 
