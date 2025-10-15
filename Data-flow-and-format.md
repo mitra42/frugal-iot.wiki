@@ -24,13 +24,12 @@ Field        | Example     | Explanation
 organization | dev         | The organization, this is the boundary for permissions and display
 project      | lotus       | Typically a physical site, but it can be any grouping the organization decides on
 node         | esp32-1234  | Unique node id, part of each chip and unchangeable
-module       | sht30       | Typically a single sensor e.g. SHT or Soil sensor or an Actuator like a relay or led
-in/output    | temperature | A value from the module e.g. the SHT has temperature an humidity.
-parameter    | max         | An extra value relating to the sensor, typically used for configuration note
+module       | sht30       | Typically a single sensor e.g. SHT or Soil sensor or an Actuator like a relay or led or a `control` or `system`
+in/output    | temperature | A value from the module e.g. the SHT has `temperature` and `humidity`.
+parameter    | max         | An extra value relating to the sensor, typically used for configuration.
+value        | 30.1        | The value is always string, but is constrained by configuration as for example, text, float, uint16, boolean
 
-The value is a string, but is constrained by configuration as for example, text, float, uint16, boolean
-
-The documentation **should** be consistent in how it refers to these. 
+The documentation **should** be consistent in how it refers to these fields.
 
 Name              | Example     | Explanation
 ------------------|-------------|------------
