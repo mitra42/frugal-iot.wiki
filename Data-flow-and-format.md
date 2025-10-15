@@ -22,7 +22,7 @@ There are two variations of this:
 Field        | Example     | Explanation
 -------------|-------------|------------
 organization | dev         | The organization, this is the boundary for permissions and display
-project      | lotus       | Typically a site, but it can be any grouping the organization decides on
+project      | lotus       | Typically a physical site, but it can be any grouping the organization decides on
 node         | esp32-1234  | Unique node id, part of each chip and unchangeable
 module       | sht30       | Typically a single sensor e.g. SHT or Soil sensor or an Actuator like a relay or led
 in/output    | temperature | A value from the module e.g. the SHT has temperature an humidity.
