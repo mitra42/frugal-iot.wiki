@@ -1,12 +1,25 @@
-I have been asked what tools etc are in my kit, and what I would recommend for someone getting started in developing or building nodes.
+I have been asked what people need to participate in development, either of their own nodes, or of the library. 
 
-Here is what I would personally recommend having.  I’ve provided sources and prices where I know them - I tend to buy on AliExpress, but none of the brands and tools are brand specific so you can buy wherever convenient (especially if the prices below are no longer current). 
+What you need will depend on what you plan on doing - which I fit into about three categories i.e. do you want to.
+* Assemble an existing project, such as a Temperature sensor, or program a Sonoff. 
+* Develop a new node, for example you want to build a node with temperature, humidity soil and pressure. 
+* Work on the library and core itself. 
+
+section                       | Assemble                   | Develop a node                                   | Library and core
+------------------------|----------------------------|--------------------------------------------------|----------------- 
+Tools                   | See the how-to guides      | Most of the tools below                          | Ditto
+Dev boards & sensors    | See the how-to-guides      | Just the dev board and sensor you are working on | A good range as suggested below
+Software platform (IDE) | Arduino IDE or Platform IO | Platform IO                                      | PlatformIO
+Software configuration  | See how-to-guides          | See below                                        | See below
+
 
 ## Tools and related consumables
 
+If I wanted to be able to work on a fairly wide range of hardware, here is what I would personally recommend having.  I’ve provided sources and prices where I know them - I tend to buy on AliExpress, but none of the brands and tools are brand specific so you can buy wherever convenient (especially if the prices below are no longer current). 
+
 Item | Cost | Notes  
 -- | -- | --
-Soldering Iron | | Any one with fine bits (I would not recommend the one I purchased as bits were not available). 
+Soldering Iron |~€10 | Any one with fine bits (I would not recommend the one I purchased as bits were not available). 
 Soldering magnifier and clips | [€7.00](https://www.aliexpress.com/item/1005005300812323.html) | You really need an extra pair of hands
 Solder Mat | [€2.04](https://www.aliexpress.com/item/1005005241808257.html) | Solder splashes damage desks
 Sharp knife | [€1.39](https://www.aliexpress.com/item/1005003944931948.html) | I find a small really sharp knife, like that shown is important for clearing solder mistakes etc
@@ -24,6 +37,7 @@ USB power supply | |
 USB cables | | Make sure they will do data as well as power - USB-C and USB-A to whatever your laptop has
 USBA-USBC adapter | [€0.92](https://www.aliexpress.com/item/1005007054537597.html) | My laptop is USBC (Mac) so these are helpful
 I2C cables | [€2.34](https://www.aliexpress.com/item/1005001649158434.html) | You want SH1.0 4P for the lolin or Lilygo boards
+Total      | ~€54.60 | 
 
 ## Parts for sensors
 #### Development boards: 
@@ -55,15 +69,23 @@ Building a power solution is an evolving task (solar, battery, etc), please ping
 
 ## Software etc.
 
-While the system works on Arduino IDE, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it.
+While the system works on Arduino IDE, for anything more than just flashing an existing application to a node, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it.
 
-Developing for a library is slightly more complicated than for an application that just uses the library. Here is my setup - and if you find a better, or just alternative, way of doing it then please feel free to add it here. 
+How you configure your code will depend on whether you want to develop a node, or work on the library itself.  
+Working on the library is slightly more complicated and the differences are flagged below. 
+
+This is my setup - and if you find a better, or just alternative, way of doing it then please feel free to add it here. 
+
+** For either working on your node, or on the library **
 
 Open Visual Studio, click the Home icon (bottom left); `New Project`; call it Frugal-IoT-Demo (or whatever you want). 
 
-Once the project opens, add files to data/wifi with the wifi routers you use frequently, you can flash to each of your devices, and they survive flashing new code
+Once the project opens, add files to `data/wifi` with the wifi routers you use frequently, you can flash this to each of your devices, and they survive flashing new code.
 
-Then in your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot` (or use whatever you use for cloning Git repos).
+** Just for developing on the library **
+
+In your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot` (or use whatever you use for cloning Git repos).
+
 
 Then, copy an example e.g. `<your project>/lib/examples/sht30/sht30.ino` to `<your project>/src/main.cpp`, you can edit this for your current application
 AND copy `<your project>/lib/examples/sht30/platformio.ini` to `<your project>/platformio.ini` and edit it. 
@@ -106,6 +128,9 @@ Error   |Explanation|Solution
   * Home (bottom bar) -> Platforms (left of window) -> Updates (top of window). Best to update anything shown, but in particular Espressif 32 with a version lower than 6.11.0 is often a problem.
   * Home (bottom bar) -> Libraries (left of window) -> Updates (top of window). Click on each one by one, then `escape` out of the window that pops up. 
  
+## Developing on the client, server or logger.
+** TO BE WRITTEN - PLEASE ASK ** 
+
 ## Contributing your work back
 
 **TODO document contributing your work back -- please ask if this note hasn't been removed yet and you want to contribute**
