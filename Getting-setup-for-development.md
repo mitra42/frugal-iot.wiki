@@ -84,7 +84,13 @@ Once the project opens, add files to `data/wifi` with the wifi routers you use f
 
 ** Just for developing on the library **
 
-In your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot` (or use whatever you use for cloning Git repos).
+In your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot`. 
+FOo 
+<img width="9" height="12" alt="image" float="left"> src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3" /> Bar
+
+(or use whatever you use for cloning Git repos).
+
+This will override the 
 
 
 Then, copy an example e.g. `<your project>/lib/examples/sht30/sht30.ino` to `<your project>/src/main.cpp`, you can edit this for your current application
