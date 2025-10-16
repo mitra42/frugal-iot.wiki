@@ -98,7 +98,7 @@ These are necessarily brief answers, feel free to reach out if they are not clea
 
 Error   |Explanation|Solution
 --------|-----------|------------
-'esp_pm_config_t' or 'WL_STOPPED' was not declared in this scope | Platform is out of date, they changed this and a few other fields|Update `platform` `expresso32` (see below)
+'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|Update platforms and libraries
 
 
 #### How to fix the cases above
