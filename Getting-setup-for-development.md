@@ -92,4 +92,19 @@ Once done it should look somewhat like this ...
 
 Sorry it is this complex, I haven't found a better way of working on github libraries within platformIO.
 
+### Some problems we've seen in getting setup. 
+
+These are necessarily brief answers, feel free to reach out if they are not clear. 
+
+Error   |Explanation|Solution
+--------|-----------|------------
+'esp_pm_config_t' or 'WL_STOPPED' was not declared in this scope | Platform Espresso32 is out of date, they changed this and a few other fields|Update `platform` `expresso32` (see below)
+
+
+#### How to fix the cases above
+* **Update platform espresso32:** Home (bottom bar) -> Platforms (left of window) -> Espressif 32 (there are often two listed with same name, one with a version 54.x.x and another 6.11.0.   If that version is anything less than 6.11.0 it needs updating.   There may be an update button on this screen, otherwise click "Updates" (top of that window). (Also a good idea to update libraries).
+* **Update libraries:** Always a good idea if seeing problems: Home (bottom bar) -> Libraries (left of window) -> Updates (top of that window). Update each of these one by one. 
+ 
+
+
 **TODO document contributing your work back -- please ask if this note hasn't been removed yet and you want to contribute**
