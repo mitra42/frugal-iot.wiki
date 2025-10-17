@@ -69,7 +69,10 @@ Building a power solution is an evolving task (solar, battery, etc), please ping
 
 ## Software etc.
 
-While the system works on Arduino IDE, for anything more than just flashing an existing application to a node, I recommend going directly to PlatformIO which is a (free) plugin for Visual Studio. There are videos online for installing it.
+While the system works on Arduino IDE, for anything more than just flashing an existing application to a node, I recommend going directly to either PlatformIO or PIOArduino (but not both) which are (free), almost identical, plugins for Visual Studio (at the moment Frugal-IoT works with both).
+ 
+There are tutorials online for installing Visual Studio, and adding PIOArduino, such as [this](https://randomnerdtutorials.com/vs-code-pioarduino-ide-esp32/).
+
 
 How you configure your code will depend on whether you want to develop a node, or work on the library itself.  
 Working on the library is slightly more complicated and the differences are flagged below. 
@@ -138,13 +141,10 @@ These are necessarily brief answers, feel free to reach out if they are not clea
 
 Error   |Explanation|Solution
 --------|-----------|------------
-'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|Update platforms and libraries
+'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|platform=espressif32 is not sufficient
 
 
 #### How to fix the cases above
-* **Update platforms and libraries:*
-  * Home (bottom bar) -> Platforms (left of window) -> Updates (top of window). Best to update anything shown, but in particular Espressif 32 with a version lower than 6.11.0 is often a problem.
-  * Home (bottom bar) -> Libraries (left of window) -> Updates (top of window). Click on each one by one, then `escape` out of the window that pops up. 
 
 ## Developing on the client, server or logger.
 **TO BE WRITTEN - PLEASE ASK**
