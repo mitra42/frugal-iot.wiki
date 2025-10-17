@@ -76,35 +76,47 @@ Working on the library is slightly more complicated and the differences are flag
 
 This is my setup - and if you find a better, or just alternative, way of doing it then please feel free to add it here. 
 
-** For either working on your node, or on the library **
+**For either working on your node, or on the library**
 
-Open Visual Studio, click the Home icon (bottom left); `New Project`; call it Frugal-IoT-Demo (or whatever you want). 
+Open Visual Studio, click the Home icon (bottom left); `New Project`; call it whatever you want, we'll assume below its called `YourProjectName`
+
+If you want to test with Arduino IDE as well, then put it in `Documents/Arduino/` as it tends to be fussy about project location.
 
 Once the project opens, add files to `data/wifi` with the wifi routers you use frequently, you can flash this to each of your devices, and they survive flashing new code.
 
-** Just for developing on the library **
+**Just for developing on the library**
 
-In your terminal cd into `lib` and `git clone https://github.com/mitra42/frugal-iot`. 
-FOo 
-<img width="9" height="12" alt="image" float="left"> src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3" /> Bar
+In your terminal cd into `lib` and clone `https://github.com/mitra42/frugal-iot`. 
+<p> You can do this in PlatformIO directly:
+<img width="15" height="16" alt="image" float="left" src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3"/>
+<img width="16" height="16" alt="image" float="left" src="https://github.com/user-attachments/assets/15d3ff0a-6bec-4920-8106-91e9b9615404"/>
+`Clone`
+`https://github.com/mitra42/frugal-iot`
+Pick the `YourProjectName`/`lib`. 
 
-(or use whatever you use for cloning Git repos).
+Or from the command line on Macs or Linux.
+```
+cd YourProjectName/lib
+git clone https://github.com/mitra42/frugal-iot
+```
 
-This will override the 
+This downloaded library will override the library automatically installed during builds.
 
+**For either working on your node, or on the library**
 
-Then, copy an example e.g. `<your project>/lib/examples/sht30/sht30.ino` to `<your project>/src/main.cpp`, you can edit this for your current application
-AND copy `<your project>/lib/examples/sht30/platformio.ini` to `<your project>/platformio.ini` and edit it. 
+Copy an example e.g. `YourProjectName/lib/examples/sht30/sht30.ino` to `YourProjectName/src/main.cpp`, 
+you can edit this for your current application
+
+AND copy `YourProjectName/lib/examples/sht30/platformio.ini` to `YourProjectName` and edit it. 
 about line 21: `src_dir = .` should be commented out as `; src_dir = .`
-about line 79 in `lib_deps` comment out `Frugal_IoT` so that it uses the cloned git repo instead of installing an unmodifiable library.
 
 Once done it should look somewhat like this ...
 
-**Frugal-IoT-Demo** 
+**YourProjectName** 
 * `data`       Top of tree of configuration flashed to file system on device - overwritten during operations
   * `wifi`     Pre defined wifi access points - note these can be added to from captive portal
     * `_HOME_` File containing password of a router with SSID=_HOME_
-* `lib`
+* `lib`            Local copy of the library if you are developing the library.
   * `Frugal-IoT`     Cloned as noted above
     * `docs`           Obsolete and being merged into the wiki - ignore this directory
     * `examples`       Examples that ship with the library
@@ -133,9 +145,9 @@ Error   |Explanation|Solution
 * **Update platforms and libraries:*
   * Home (bottom bar) -> Platforms (left of window) -> Updates (top of window). Best to update anything shown, but in particular Espressif 32 with a version lower than 6.11.0 is often a problem.
   * Home (bottom bar) -> Libraries (left of window) -> Updates (top of window). Click on each one by one, then `escape` out of the window that pops up. 
- 
+
 ## Developing on the client, server or logger.
-** TO BE WRITTEN - PLEASE ASK ** 
+**TO BE WRITTEN - PLEASE ASK**
 
 ## Contributing your work back
 
