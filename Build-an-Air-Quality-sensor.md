@@ -92,11 +92,15 @@ The Sensor has to be connected by 4 wires to the dev board as in the following t
 | SCL    | D1   |
 | SDA    | D2   |
 
+
+![IMG_1912](https://github.com/user-attachments/assets/5f0ab9c4-862f-4efb-bafd-7eb560365ec8)
+
 It may not be necessary but notice how I use adjacent holes for strain relief. 
+
+<img width="548" height="340" alt="ens160" src="https://github.com/user-attachments/assets/db9e2d5f-4fc2-4f33-97f2-bfe81c59e4c0" />
 
 The USB cord is just plugged in, it’s half in place by the walls of the box. Use blob from hot glue gun to seal the hole if you like, but I haven’t found it necessary. 
 
-![IMG_1912](https://github.com/user-attachments/assets/5f0ab9c4-862f-4efb-bafd-7eb560365ec8)
 
 
 #### Mount parts
