@@ -171,20 +171,54 @@ Your tree should look like ....
   📁 frugal-iot-logger
   📁 frugal-iot-server
 ```
-Open the server in your development environment. 
+The server needs to know to use a local copy of the logger and client. 
 
- 
+So go back to the server window and in `frugal-iot-server.js`, around line 85 you should see 
+```
+// If you are developing comment out the Production line, and uncomment the Development line
+// Production
+import { MqttLogger } from "frugal-iot-logger";  // https://github.com/mitra42/frugal-iot-logger
+// Development of Logger
+// import { MqttLogger } from "../frugal-iot-logger/index.js";  // https://github.com/mitra42/frugal-iot-logger
+```
+Follow the instructions so it looks like this ....
+```
+// If you are developing comment out the Production line, and uncomment the Development line
+// Production
+import { MqttLogger } from "frugal-iot-logger";  // https://github.com/mitra42/frugal-iot-logger
+// Development of Logger
+// import { MqttLogger } from "../frugal-iot-logger/index.js";  // https://github.com/mitra42/frugal-iot-logger
+```
+Now - to tell the server to use your edited client, rather than the distributed library, similarly, edit config.d/server.yaml so it has lines looking like:
+```
+#Production mode
+# nodemodulesdir: ./node_modules
+# htmldir: ./node_modules/frugal-iot-client
 
+# Development mode
+htmldir: ../frugal-iot-client
+nodemodulesdir: ../frugal-iot-client/node_modules
+```
+#### Starting the local server
+
+Visual Studio -> Run -> Start Debugging -> Node.js
+
+This should start a local server, talking to the MQTT broker at `frugaliot.naturalinnovation.org`, the window should show it connect and start receiving the topics that the logger needs access to.
 
 ## Developing on the client
 
-The client is 
+Navigate to the Visual Studio window you opened in `frugal-iot-client`
 
+Mostly you will probably be editing the file `webcomponents.js` 
 
+If you open a browser window - and I recommend using `Chrome`, you can navigate to `localhost:8080`. 
+I suggest also going to `Chrome`->`View`->`Developer`->`Developer Tools` where you'll see MQTT messages (and errors) in the Console
 
+This should prompt you to `login` or `register`. 
 
+Currently (and this will change) you can just `Register` and then `Login` with this new `Username` and `Password` (later there will be an approval step added). Its important to note, this is registering on your local box, not on the `frugaliot.naturalinnovation.org` server, which you need to do separately. 
 
-
+If you make any changes to `webcomponents.js` and reload the browser window, these should show up immediately as the new file will be served by your local server. 
 
 ## Contributing your work back
 
