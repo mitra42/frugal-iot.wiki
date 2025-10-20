@@ -81,7 +81,7 @@ This is my setup - and if you find a better, or just alternative, way of doing i
 
 **For either working on your node, or on the library**
 
-Open Visual Studio, click the Home icon (bottom left); `New Project`; call it whatever you want, we'll assume below its called `YourProjectName`
+Open Visual Studio, click the Home icon (bottom left); `New Project`; call it whatever you want, we'll assume below it is called `YourProjectName`
 
 If you want to test with Arduino IDE as well, then put it in `Documents/Arduino/` as it tends to be fussy about project location.
 
@@ -147,7 +147,7 @@ Error   |Explanation|Solution
 
 ## Developing on the server, logger and client
 
-While its a lot less likely that you'll do development work on the server, its necessary to have a server running if you want to develop on the client. 
+While it is a lot less likely that you'll do development work on the server, it is necessary to have a server running if you want to develop on the client. 
 
 The documentation before is based on Visual Studio (and only tested on Macs), however personally I use JetBrain's WebStorm so feel free to reach out if that is what you want to use. 
 
@@ -216,7 +216,7 @@ I suggest also going to `Chrome`->`View`->`Developer`->`Developer Tools` where y
 
 This should prompt you to `login` or `register`. 
 
-Currently (and this will change) you can just `Register` and then `Login` with this new `Username` and `Password` (later there will be an approval step added). Its important to note, this is registering on your local box, not on the `frugaliot.naturalinnovation.org` server, which you need to do separately. 
+Currently (and this will change) you can just `Register` and then `Login` with this new `Username` and `Password` (later there will be an approval step added). It is important to note, this is registering on your local box, not on the `frugaliot.naturalinnovation.org` server, which you need to do separately. 
 
 If you make any changes to `webcomponents.js` and reload the browser window, these should show up immediately as the new file will be served by your local server. 
 
