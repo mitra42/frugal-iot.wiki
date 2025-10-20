@@ -91,8 +91,8 @@ Once the project opens, add files to `data/wifi` with the wifi routers you use f
 
 In your terminal cd into `lib` and clone `https://github.com/mitra42/frugal-iot`. 
 <p> You can do this in PlatformIO directly:
-<img width="15" height="16" alt="image" float="left" src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3"/>
-<img width="16" height="16" alt="image" float="left" src="https://github.com/user-attachments/assets/15d3ff0a-6bec-4920-8106-91e9b9615404"/>
+<img width="15" height="16" alt="Source control" float="left" src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3"/>
+<!--...--><img width="16" height="16" alt="..." float="left" src="https://github.com/user-attachments/assets/15d3ff0a-6bec-4920-8106-91e9b9615404"/>
 `Clone`
 `https://github.com/mitra42/frugal-iot`
 Pick the `YourProjectName`/`lib`. 
@@ -141,13 +141,50 @@ These are necessarily brief answers, feel free to reach out if they are not clea
 
 Error   |Explanation|Solution
 --------|-----------|------------
-'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|platform=espressif32 is not sufficient
-
+'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|platform=espressif32 is not sufficient look at the platformio.ini in any of the examples. 
 
 #### How to fix the cases above
 
-## Developing on the client, server or logger.
-**TO BE WRITTEN - PLEASE ASK**
+## Developing on the server, logger and client
+
+While its a lot less likely that you'll do development work on the server, its necessary to have a server running if you want to develop on the client. 
+
+The documentation before is based on Visual Studio (and only tested on Macs), however personally I use JetBrain's WebStorm so feel free to reach out if that is what you want to use. 
+
+#### Clone the repos and open it .... 
+<p>You can do this in Visual Studio directly:
+
+Visual Studio -> File/New Window ->
+<img width="15" height="16" alt="Source Control" float="left" src="https://github.com/user-attachments/assets/bc6097ab-0f91-488a-a765-9888c24b3cb3"/>
+<img width="16" height="16" alt="..." float="left" src="https://github.com/user-attachments/assets/15d3ff0a-6bec-4920-8106-91e9b9615404"/>
+`Clone`
+`https://github.com/mitra42/frugal-iot-client`
+
+Pick a directory for this. 
+
+Then follow the same process, in a new window, to clone `frugal-iot-logger` and `frugal-iot-client` into directories next to it. 
+
+Your tree should look like ....
+```
+📁 YourDirectory
+  📁 frugal-iot-client
+  📁 frugal-iot-logger
+  📁 frugal-iot-server
+```
+Open the server in your development environment. 
+
+ 
+
+
+## Developing on the client
+
+The client is 
+
+
+
+
+
+
 
 ## Contributing your work back
 
