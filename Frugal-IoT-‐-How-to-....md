@@ -31,9 +31,9 @@ Absence of a link typically means the necessary document has not been written ye
  * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#how-to-add-an-organization)
 
 
-## How to add an organization
+#### How to add an organization
 
-Note this may be out of date, and almost certainly requires admin priviliges you don't have ! 
+** Note this may be out of date, and almost certainly requires admin priviliges you don't have ! **
 
 Each group using Frugal IoT should have an `organization`
 - `organizations` will be used for controlling permissions etc
@@ -57,3 +57,13 @@ To add an Organization: Select
 
 Note: A longer name, and a description are likely to be required for organizations in future.
 
+
+#### Adding a project
+
+**Note this may be out of date, and almost certainly requires admin priviliges you don't have ! **
+
+This needs adding to the config file for the organization in `config.d`, this controls what gets logged about the project and also makes sure that the
+project shows up in the dropdown on `index.html`
+
+The config.d file doesn't appear in the git because it may contain private passwords for the mqtt broker so
+- for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
