@@ -1,7 +1,7 @@
 # Pins usage on various boards
 
 ## D1 Mini compatable
-We are using a number of boards compatible with the D1 mini shields. These include
+Several of the boards we use are compatible with the D1 mini shields. These include
 
 * Lolin D1 Mini itself - ESP8266 
 * Lolin C3 Pico - ESP32
@@ -10,7 +10,10 @@ We are using a number of boards compatible with the D1 mini shields. These inclu
 This doc is to help align the thinking around sensor shields to avoid pin clashes making it harder to use 
 various combinations.
 
-Starting with the top lect of the board as looking down on the shield, and running down that side,
+At the moment this is less of a concern as we aren't using shields, but on the smaller (ESP8266) devices, 
+it is still worth avoiding pin clashes. 
+
+Starting with the top left of the board as looking down on the shield, and running down that side,
 and then down the right hand side.
 
 | D1 | C3| used by|
