@@ -28,3 +28,30 @@ Absence of a link typically means the necessary document has not been written ye
 * **More esoteric for developers** 
   * [How to find or refer to one element of the system from others](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 
+
+## How to add an organization
+
+Note this may be out of date, and almost certainly requires admin priviliges you don't have ! 
+
+Each group using Frugal IoT should have an `organization`
+- `organizations` will be used for controlling permissions etc
+- The organization's abbreviation is the first part of `topics`
+
+To add an Organization: Select
+* A short abbreviation - one word, all lower case e.g. "dev"
+* A password - typical password rules, no spaces e/.g. "mysecret!1234"
+  * (at the moment this isn't very secret, we'll fix this as part of [issue#89[(https://github.com/mitra42/frugal-iot/issues/89)
+  
+* On `frugaliot.ovation.org` (currently only mitra can do this - create an issue):
+  * `mosquitto_passwd -b /etc/mosquitto` <organization abbreviation> password
+  * `service mosquitto restart`   # This might not be necessary, its unclear
+
+* Create a configuration file in [frugal-iot-server/config.d/organizations](https://github.com/mitra42/frugal-iot-server/tree/main/config.d/organizations)
+  * use the existing dev.yaml as a template
+  * The config.d file doesn't appear in the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
+* Edit your local.h.
+  * Copy and edit a local.h from `_local-template.h` if you don't already have one.
+  * edit the `SYSTEM_DISCOVERY_ORGANIZATION` parameter to be the organization abbreviation.
+
+Note: A longer name, and a description are likely to be required for organizations in future.
+
