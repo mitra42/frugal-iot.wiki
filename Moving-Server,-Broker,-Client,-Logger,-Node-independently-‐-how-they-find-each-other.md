@@ -2,7 +2,7 @@ Since each component is intended to be run, and developed, independently, they w
 
 |   | Node | Broker | Logger | Server | OTA Server | Client| Notes |
 |---|------|--------|--------|--------|------------|-------|-------|
-| Node |xxx| `SYSTEM_MQTT_SERVER` | `SYSTEM_OTA_SERVERPORTPATH` | n/a | n/a | n/a | Configure in `_locals.h`
+| Node |xxx| `SYSTEM_MQTT_SERVER` | `SYSTEM_OTA_SERVERPORTPATH` | n/a | n/a | n/a | platformio.ini (hard coded default)
 | Broker | n/a |xxx| n/a | n/a | n/a | n/a | |
 | Logger | `config .organizations .<org> ...`| `config .server .broker` |xxx| n/a | n/a | n/a | |
 | Server | n/a | `config .mqtt` | (1) |xxx| ./ota (2) | hard path (3) | |
