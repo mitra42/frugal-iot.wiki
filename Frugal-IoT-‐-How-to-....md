@@ -27,6 +27,8 @@ Absence of a link typically means the necessary document has not been written ye
   * [Developing on the Server or Logger](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-on-the-server-logger-and-client)
 * **More esoteric for developers** 
   * [How to find or refer to one element of the system from others](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
+* **Administer the system**
+ * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#how-to-add-an-organization)
 
 
 ## How to add an organization
