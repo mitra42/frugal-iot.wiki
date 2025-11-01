@@ -47,7 +47,7 @@ Then ... some deeper dives
 
 * Google Drive: [Enabling low cost sensor networks](https://docs.google.com/document/d/1hOeTFgbbRpiKB_TN9R2a2KtBemCyeMDopw9q_b0-m2I) - the original white paper.
 * Google Drive: [First batch of prototypes](https://docs.google.com/document/d/1kNnfi0J3IAN-lO_gQQv339tNrJpA-Tbus36ZT2CSPWk)
-* Regular Updates: [December 2024](https://www.naturalinnovation.org/?id=3416) [March 2025](https://www.naturalinnovation.org/?id=3419)[September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024)
+* Regular Updates: [December 2024](https://www.naturalinnovation.org/?id=3416); [March 2025](https://www.naturalinnovation.org/?id=3419); [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
 * Profiles of organizations and their needs 
 * [Who else is doing interesting stuff relevant to Frugal IoT](https://docs.google.com/document/d/12s8VLSPirDKpUOIWLY2na792cmqfA4maqb0Wm8ItTmk)
 
