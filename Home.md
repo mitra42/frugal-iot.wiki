@@ -44,7 +44,6 @@ TO come ....
 
 TO be written or ported from Google Drive - some may be obsolete
 * Other parts of the architecture - server; logger; local node etc
-* Google Drive: [Communications Architecture](https://docs.google.com/document/d/1wDgM1iaDhdXgV7b9FA1oksiGzazXhUDrUy1J63-ZeIM)
 * Google Drive: [Technology Stack](https://docs.google.com/document/d/14FOHuUMZuHnf1PeE9sVBv15mh5fos6r5PXVZBBVu26o)
 * Google Drive: [Comparison of different WiFi Dev boards](https://docs.google.com/document/d/1BBYlQzoJsdN-7Aoq3CWlZzeZnPgU0pUHzIIBZUQ8MP8)
 * Frugal-IoT Repo: [docs/developer faq.md](https://github.com/mitra42/frugal-iot/blob/main/docs/developer%20faq.md)
