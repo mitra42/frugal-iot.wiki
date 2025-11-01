@@ -9,34 +9,45 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 * [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
 * [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
 * [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
+* Updates - especially the most recent one: 
+[December 2024](https://www.naturalinnovation.org/?id=3416);
+[March 2025](https://www.naturalinnovation.org/?id=3419);
+[September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
-## Device User - for people who want to use or build something developed by others.
+### Device User - for people who want to use or build something developed by others.
 
-* [Programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
-* [Building a temperature humidity sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor) 
-* [Building an Air Quality sensor](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor)
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to flash a specific project e.g.:
+[Air Quality Sensor](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor); 
+[Temperature and Humidity Sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor);
+[Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor);
+or an off-the-shelf device like a Sonoff.
 
-TO come ....
-* Programming Lilygo Higrow
+### Device Developer - you want to add a sensor, or an actuator or build a custom device
 
-## Device Developer - you want to add a sensor, or an actuator or build a custom device
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
 
-* [Including support for a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor)
+### Frugal-IoT Developer - you want to contribute to the project at a core level
 
-## Frugal-IoT Developer - you want to contribute to the project at a core level
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
 
+Then ... some deeper dives
+
+* [Functions high level overview](https://github.com/mitra42/frugal-iot/wiki/Functions-high-level-overview)
+* [Data flow and format](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format)
 * [How nodes/logger/server/broker/client find each other](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 * [File structure for nodes](https://github.com/mitra42/frugal-iot/wiki/File-structure)
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 
 
-## Stories, articles, updates etc 
+
+
+## Stories, articles, updates etc. 
 
 * Google Drive: [Enabling low cost sensor networks](https://docs.google.com/document/d/1hOeTFgbbRpiKB_TN9R2a2KtBemCyeMDopw9q_b0-m2I) - the original white paper.
 * Google Drive: [First batch of prototypes](https://docs.google.com/document/d/1kNnfi0J3IAN-lO_gQQv339tNrJpA-Tbus36ZT2CSPWk)
-* Natural Innovation.org Updates: [December 2024](https://www.naturalinnovation.org/?id=3416) [March 2025](https://www.naturalinnovation.org/?id=3419)
+* Regular Updates: [December 2024](https://www.naturalinnovation.org/?id=3416) [March 2025](https://www.naturalinnovation.org/?id=3419)[September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024)
 * Profiles of organizations and their needs 
 * [Who else is doing interesting stuff relevant to Frugal IoT](https://docs.google.com/document/d/12s8VLSPirDKpUOIWLY2na792cmqfA4maqb0Wm8ItTmk)
 
