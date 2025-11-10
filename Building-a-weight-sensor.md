@@ -26,6 +26,7 @@ Dev board | 3.00 | you can use any of them, I am using the S2-mini but I have al
 Note all prices are approximate, there may be better sources for the same or equivalent items. 
 
 <img width="200" alt="HX711 to Dev board" align=left src="https://github.com/user-attachments/assets/9c89c90a-eab6-47a5-9b15-974e55ffc303"/>
+
 #### Wiring
 
 For wiring sensors to `HX711`, follow the notes that come with the product, as it differs depending on which cells are used and the colors of the wiring. In my case, red wires went to the HX711 in a specific order; and the black and yellow wires joined neighbors. 
