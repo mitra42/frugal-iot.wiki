@@ -29,6 +29,10 @@ Notes below assume you picked the SHT temperature and humidity sensor, but instr
 * Click flash `→` (bottom left) and it should flash to your device and tell you it is resetting it. 
 * Click the other, left-most, plug icon and you should see the debugging output from your board. 
 
+**Troubleshooting**
+On the `S2 mini` which we use for a number of projects, we have found new ones won't flash the first time. To fix this, push the "0" switch (not the one labeled `rst`) while plugging in the USB. We've seen this on two boards now, and after the first flash (holding the button) we never saw the problem again, and didn't need to hold the button. 
+
+
 #### Flash an app on Arduino IDE
 * If anyone wants to create, or link to, a page on how to install Arduino IDE (or edit this) please feel free to!
 * If you haven't already done so, go to `Settings` > `Additional Board Manager`
