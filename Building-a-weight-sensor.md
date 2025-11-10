@@ -42,8 +42,8 @@ Connect the HX711 to the dev board.   With the lengths of wires I had, I needed 
 |--------|-------------|--------|
 | 3V3.   | 3.3V | 3.3V |
 | GND    | GND  | GND  |
-| DOUT   | 4    | 33   |
-| SCK    | 3    | 35   |
+| DOUT   | 33   | 4    |
+| SCK    | 35   | 3    |
 
 You can use other pin combinations, but if so you'll need to define `SENSOR_LOADCELL_DOUTPIN` and `SENSOR_LOADCELL_SCKPIN` in either `platformio.ini` or `main.cpp`
 
