@@ -1,5 +1,5 @@
-# WORK IN PROGRESS - DO NOT USE YET
 # Building a weight sensor
+<img width="250" alt="HX711 to Dev board" align=right src="https://github.com/user-attachments/assets/04c485a5-67d6-4955-ae43-7cb0e57047ad"/>
 
 This page describes how to build a basic weight sensor, using the Frugal-IoT system. 
 
@@ -25,7 +25,7 @@ Dev board | 3.00 | you can use any of them, I am using the S2-mini but I have al
 
 Note all prices are approximate, there may be better sources for the same or equivalent items. 
 
-<img width="150" alt="HX711 to Dev board" align=left src="https://github.com/user-attachments/assets/9c89c90a-eab6-47a5-9b15-974e55ffc303"/>
+<img width="200" alt="HX711 to Dev board" align=left src="https://github.com/user-attachments/assets/9c89c90a-eab6-47a5-9b15-974e55ffc303"/>
 
 For wiring sensors to `HX711`, follow the notes that come with the product, as it differs depending on which cells are used and the colors of the wiring. In my case, red wires went to the HX711 in a specific order; and the black and yellow wires joined neighbors. 
 
@@ -34,7 +34,7 @@ Line up the sensors to get the positioning, then Glue the brackets to the board 
 
 Connect the HX711 to the dev board.   With the lengths of wires I had, I needed to put the HX711 in the middle of the board, so the wires to the dev board were long, since I wanted the dev-board's USB port accessible. I used heat shrink to hold them together, and a blob of glue for positioning. 
 
-<img width="150" alt="HX711 to Dev board" align=right src="https://github.com/user-attachments/assets/99c45980-ab22-4578-b2ae-241913374b22"/>
+<img width="200" alt="HX711 to Dev board" align=right src="https://github.com/user-attachments/assets/99c45980-ab22-4578-b2ae-241913374b22"/>
 
 | HX711 | S2 Mini | or D1 series |
 |--------|-------------|--------|
