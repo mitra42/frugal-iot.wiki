@@ -39,6 +39,7 @@ Then ... some deeper dives
 * [How nodes/logger/server/broker/client find each other](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 * [File structure for nodes](https://github.com/mitra42/frugal-iot/wiki/File-structure)
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
+* [Power reduction](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Power-reduction)
 
 
 
