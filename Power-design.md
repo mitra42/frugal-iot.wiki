@@ -1,5 +1,16 @@
 # Frugal IoT - power design
 
+***
+
+Note that Tarun at GDT is actively (as of Nov 2025) working on building something like this - his material is at [IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at [IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/. ) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9.
+
+***
+
+
+So far, I'm finding light sleep working and deep sleep, but it seems to be dependent on processors and boards how much power releaf. 
+
+To test - put a USB current tester like 
+
 This document is a working document for designing power systems for Frugal IoT sensors.
 
 A lot of the cost of sensors can be the power system.
