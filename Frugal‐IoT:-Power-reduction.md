@@ -1,4 +1,4 @@
-#Frugal-IOT: Power reduction
+#Frugal-IoT: Power reduction
 
 ***
 Note (Nov 2025), this is a work in progress (the documentation may not match reality), questions and corrections are welcome. 
@@ -37,9 +37,22 @@ Note that there is a function `sleepSafeMillis()` which is like `millis()` but, 
 
 We will also experiment with `Power_Modem` but can't see any difference (so far) with `Power_LightWiFi`
  
-## Working with sleep modes
+## Preparing for and Recovering from sleep modes
 
 A set of functions exist that can manage modules before and after sleep. 
+`bool prepareForLightSleep()` Called before going into Light Sleep - shuts down WiFi. (MQTT will try and stay alive) 
+`bool recoverFromLightSleep()`  Called when wakes from Light Sleep - restarts WiFi and tries to resume MQTT session or create new one.
+
+Similarly there will be functions for `prepareFor` and `recoverFrom` for other power modes.
+
+Any module (sensor, actuator, control, system) that cares, should implement these functions. 
+
+Behavior of these functions is a Work-In-Progress, but I am happy to work on specific requirements as they will help drive how the design looks. 
 
 ## To come ....
+
+(See [issue #23](https://github.com/mitra42/frugal-iot/issues/23) )
+* A defined way to integrate and order `prepareForXxxSleep` and `recoverFromXxxSleep`
+* Some measurement and comparison of power modes 
+* Testing matrix of processor to power modes. 
 
