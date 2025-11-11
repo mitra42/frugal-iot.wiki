@@ -18,7 +18,7 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 
 ### Device User - for people who want to use or build something developed by others.
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to flash a specific project e.g.:
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#build-a-) for how to flash a specific project e.g.:
 [Air Quality Sensor](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor); 
 [Temperature and Humidity Sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor);
 [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor);
@@ -26,11 +26,11 @@ or an off-the-shelf device like a Sonoff.
 
 ### Device Developer - you want to add a sensor, or an actuator or build a custom device
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
 
 ### Frugal-IoT Developer - you want to contribute to the project at a core level
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
 
 Then ... some deeper dives
 
