@@ -13,6 +13,7 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 [December 2024](https://www.naturalinnovation.org/?id=3416);
 [March 2025](https://www.naturalinnovation.org/?id=3419);
 [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
+[News - since September](https://github.com/mitra42/frugal-iot/wiki/News);
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
