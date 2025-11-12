@@ -14,15 +14,14 @@ Ongoing issues: There have been some problems on really small devices - like Son
 
 There has been support for load sensor's in Frugal IoT, but AFAIK this is the first device built with it. Its a simple scale, using a piece of plywood mounted on a set of four load-sensors. Total build cost is under €10, and requires minimum skill.  We know of one project planning to experiment with this soon. 
 
-## Earlier Updates
-
-* [December 2024](https://www.naturalinnovation.org/?id=3416);
-* [March 2025](https://www.naturalinnovation.org/?id=3419);
-* [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
-
-
 The device can be field calibrated from the captive portal, as long as a suitable known weight is available. 
 
 See [Building a weight sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor) for instructions. 
 
 Ongoing issues: There seem to be some fluctuation of measurements, with about 2% variation between readings.
+
+## Earlier Updates
+
+* [December 2024](https://www.naturalinnovation.org/?id=3416);
+* [March 2025](https://www.naturalinnovation.org/?id=3419);
+* [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
