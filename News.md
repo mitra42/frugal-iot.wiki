@@ -16,4 +16,6 @@ There has been support for load sensor's in Frugal IoT, but AFAIK this is the fi
 
 The device can be field calibrated from the captive portal, as long as a suitable known weight is available. 
 
+See [Building a weight sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor) for instructions. 
+
 Ongoing issues: There seem to be some fluctuation of measurements, with about 2% variation between readings.
