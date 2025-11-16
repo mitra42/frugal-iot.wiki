@@ -2,6 +2,10 @@
 
 A rolling log of news from Frugal IoT. 
 
+#### 13 Nov 2025 - Support for SHT4x confirmed. 
+
+Graam Disha Trust, who are building a system for smallholder farmers, bought SHT40 sensors instead of SHT30s. It turns out that along with being a physical improvement, they are not compatible with the SHT30 libraries. This is now fixed, and Taruun at GDT has confirmed its working well, so SHT40's can now be used in devices. 
+
 #### 12 Nov 2025 - support for Over The Air updates
 <img width="33%" alt="OTA admin interface" src="https://github.com/user-attachments/assets/ceb33742-df0f-48dd-90c8-8a6ece054aec" />
 
@@ -9,7 +13,18 @@ People with the appropriate permissions can now upload binaries and have devices
 
 Ongoing issues: There have been some problems on really small devices - like Sonoff's hopefully solvable. 
 
+#### 11 Nov 2025 - WiFi strength and SSID
+
+The drop-down on the UX now shows WiFi single strength, and which WiFi SSID it is connected to, this may help with debugging intermittently connecting sensors. 
+
+#### 11 Nov 2025 - smarter Captive portal.
+
+I've been gradually improving the captive portal, that the user sees if they connect their phone to the device's WiFi. 
+
+It can now display data from any of the sensors, and its much smarter now, allowing individual parameters to be configured without redrawing the screen. For example this is used for "Tare" and "Calibrate" for the Load Cells and Soil meters. 
+
 #### 10 Nov 2025 - simple and affordable networked scales
+
 <img width="33%" alt="Weight Sensor" src="https://github.com/user-attachments/assets/99c45980-ab22-4578-b2ae-241913374b22" />
 
 There has been support for load sensor's in Frugal IoT, but AFAIK this is the first device built with it. Its a simple scale, using a piece of plywood mounted on a set of four load-sensors. Total build cost is under €10, and requires minimum skill.  We know of one project planning to experiment with this soon. 
@@ -19,6 +34,29 @@ The device can be field calibrated from the captive portal, as long as a suitabl
 See [Building a weight sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor) for instructions. 
 
 Ongoing issues: There seem to be some fluctuation of measurements, with about 2% variation between readings.
+
+#### 25 October 2025 - Support for OLED display
+
+Sometimes you want to see what is happening locally on the device, and boards such as the T3S3 have built in OLED displays.   Frugal-IoT now has support for managing that display. The `examples/sht30` will now drive an OLED display if it finds one, displaying temperature and humidity live. 
+
+Ongoing issues: The color control doesn't seem to work (yet) on T3S3. Also, this will probably need some modifications to drive OLEDs on other boards.  
+
+#### 1 October 2025 - PlatformIO and Arduino "library"
+
+To make it easier for developers, Frugal-IoT is now available in both PlatformIO and Arduino IDE library management tools. This means a developer can write an app in just a few lines, leaving it to their IDE to manage libraries and dependencies. 
+
+Ongoing issues: We are not aware of anyone using Arduino IDE actively, so while it has been tested, there is a risk of bitrot breaking something, and it not being noticed. 
+
+#### 27 Sep 2025 - Deep Sleep support - power management.
+
+Sensors like the ESP32 can enter a deep sleep mode where power consumption is dramatically reduced.  There is now some support (by changing the power mode in your `main.cpp`). Its not perfect, but it should allow experimenting with, for example, waking up once an hour - taking a reading - and going back to sleep. 
+
+Ongoing issues: Deep sleep is really dependent on the boards, and we anticipate having to tweak it as we learn how certain boards work, or don't work with deep sleep. 
+
+#### 10 Sep 2025 - support for BH1750 light meter and other exponential measurements. 
+
+The BH1750 is a common light meter, that can be purchased in a number of physical structures.  Frugal-IoT has had some support for the meter for a while, but the linear graphics in the UI didn't lend themselves well to display something like `lux` which is an exponential measurement.   This has now been fixed, and any sensor type can now be configured for exponential measurement, making the BH1750 a lot more useful. 
+
 
 ## Earlier Updates
 
