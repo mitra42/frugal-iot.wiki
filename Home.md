@@ -9,11 +9,7 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 * [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
 * [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
 * [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
-* Updates - especially the most recent one: 
-[December 2024](https://www.naturalinnovation.org/?id=3416);
-[March 2025](https://www.naturalinnovation.org/?id=3419);
-[September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
-[News - since September](https://github.com/mitra42/frugal-iot/wiki/News);
+* Updates - all the [News](https://github.com/mitra42/frugal-iot/wiki/News) as it happens.
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
