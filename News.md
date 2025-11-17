@@ -60,6 +60,6 @@ The BH1750 is a common light meter, that can be purchased in a number of physica
 
 ## Earlier Updates
 
-* [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Update-%E2%80%90-September-2024);
+* [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-Update-September-2025);
 * [March 2025](https://www.naturalinnovation.org/files/Frugal%20IoT%20Update%20March%202025.pdf);
 * [December 2024](https://www.naturalinnovation.org/files/Frugal%20IoT%20Update%20December%202024.pdf);
