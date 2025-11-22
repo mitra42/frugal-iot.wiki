@@ -3,7 +3,17 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+#### 22 Nov 2025 - Support for DS18b20 temperature sensor - for soil temperature monitoring
+
+<img width="33%" alt="Weight Sensor" src="https://github.com/user-attachments/assets/8f035585-10d8-450b-9e71-998797b04a63" />
+
+While the SHT30, is great for many applications, the holes in the casing (to allow for humidity measuring) make it inappropriate for situations where it will be immersed. For this the DS18b20 looks like the right solution. 
+
+GDT added support for this sensor for their Varta project, and it is now in the main library. 
+
 #### 22 Nov 2025 - Support for Node MCU Wroom board - easily available in India
+
+<img width="33%" alt="Weight Sensor" src="https://github.com/user-attachments/assets/88937dfd-f6eb-49bd-90cc-eb35cf5a3eb8" />
 
 For people purchasing in India, a lot of the boards cheaply available on AliExpress are not available. Taruun at GDT has confirmed that the Node MCU Wroom32S works well and the board spec has been added to the examples 
 
