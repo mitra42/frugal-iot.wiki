@@ -1,6 +1,13 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
+(Note some of the more recent developments might not yet be in current release) 
+
+#### 22 Nov 2025 - Support for Node MCU Wroom board - easily available in India
+
+For people purchasing in India, a lot of the boards cheaply available on AliExpress are not available. Taruun at GDT has confirmed that the Node MCU Wroom32S works well and the board spec has been added to the examples 
+
+## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
 #### 13 Nov 2025 - Support for SHT4x confirmed. 
 
