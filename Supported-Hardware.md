@@ -11,7 +11,7 @@ D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | 
 C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | Y | N | Y | Y | N | N |  
 D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | N | N | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | N | Y | N | N | (green) Add antenna for €0.53
-WVroom | ? | ESP32 |   |   |  |  | N | N | Tested on their board at Kopernik - no details
+Node MCU Wroom32 | [€3.57](https://www.aliexpress.com/item/1005007050459447.html) [Rs343](https://robocraze.com/products/nodemcu-32-wifi-bluetooth-esp32-development-board30-pin?variant=42268194046176) | ESP32 | N | N | N | N | N | N | Tested by GDT
 S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | N | N | Lots of GPIO (including A2D and D2A)
 Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| Y | Y | N | Y | Y | Y | 
 Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 S3| Y | Y | N | Y | Y | Y | 
