@@ -57,14 +57,16 @@ To add an Organization: Select
 
 * Create a configuration file in [frugal-iot-server/config.d/organizations](https://github.com/mitra42/frugal-iot-server/tree/main/config.d/organizations)
   * use the existing dev.yaml as a template
-  * The config.d file will be removed from the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
-  * Make sure your main.cpp sets the correct organization. e.g. 
+  * In future: The config.d file will be removed from the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
+
+* Edit the code for the nodes. 
+  * Make sure your `main.cpp` sets the correct organization. e.g. 
     * As first thing under the `include`s 
-      * Note the project name in the code is usually `developers` and then configured on devices on deployment
       * `System_Frugal frugal_iot("abc", "developers", "SHT30", "SHT30 Temperature and Humidity Sensor");` 
+        * Note the project name in the code is usually `developers` and then later configured on devices on deployment      
     * and in main.cpp:setup
       * `frugal_iot.configure_mqtt("frugaliot.naturalinnovation.org", "abc", "notverysecret");
-      * (in future this information will come from the `data` directory so that it is not made public in git) 
+        * (in future this information will come from the `data` directory so that it is not made public in git) 
 
 Note: A longer name, and a description are likely to be required for organizations in future.
 
