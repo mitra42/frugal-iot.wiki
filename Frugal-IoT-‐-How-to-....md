@@ -46,20 +46,25 @@ Each group using Frugal IoT should have an `organization`
 - The organization's abbreviation is the first part of `topics`
 
 To add an Organization: Select
-* A short abbreviation - one word, all lower case e.g. "dev"
+* A short abbreviation - one word, all lower case e.g. "abc"
 * A password - typical password rules, no spaces e/.g. "mysecret!1234"
-  * (at the moment this isn't very secret, we'll fix this as part of [issue#89[(https://github.com/mitra42/frugal-iot/issues/89)
+  * (at the moment this isn't very secret, we'll fix this as part of [issue#89](https://github.com/mitra42/frugal-iot/issues/89)
   
-* On `frugaliot.ovation.org` (currently only mitra can do this - create an issue):
-  * `mosquitto_passwd -b /etc/mosquitto` <organization abbreviation> password
+* On `frugaliot.naturalinnovation.org` (currently only mitra can do this - create an issue):
+  * `mosquitto_passwd -b /etc/mosquitto/mosquitto_passwords` `abc` `mysecret!1234`
+    * its unclear if permissions on this file should be `-rwx------ mosquitto mosquitto`, or be owned by root as message says
   * `service mosquitto restart`   # This might not be necessary, its unclear
 
 * Create a configuration file in [frugal-iot-server/config.d/organizations](https://github.com/mitra42/frugal-iot-server/tree/main/config.d/organizations)
   * use the existing dev.yaml as a template
-  * The config.d file doesn't appear in the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
-* Edit your local.h.
-  * Copy and edit a local.h from `_local-template.h` if you don't already have one.
-  * edit the `SYSTEM_DISCOVERY_ORGANIZATION` parameter to be the organization abbreviation.
+  * The config.d file will be removed from the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
+  * Make sure your main.cpp sets the correct organization. e.g. 
+    * As first thing under the `include`s 
+      * Note the project name in the code is usually `developers` and then configured on devices on deployment
+      * `System_Frugal frugal_iot("abc", "developers", "SHT30", "SHT30 Temperature and Humidity Sensor");` 
+    * and in main.cpp:setup
+      * `frugal_iot.configure_mqtt("frugaliot.naturalinnovation.org", "abc", "notverysecret");
+      * (in future this information will come from the `data` directory so that it is not made public in git) 
 
 Note: A longer name, and a description are likely to be required for organizations in future.
 
