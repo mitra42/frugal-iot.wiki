@@ -10,6 +10,7 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 * [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
 * [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
 * Updates - all the [News](https://github.com/mitra42/frugal-iot/wiki/News) as it happens.
+* [Collaborating](https://github.com/mitra42/frugal-iot/wiki/Collaborating-with-Frugal-IoT)
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
