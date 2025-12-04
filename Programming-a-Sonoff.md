@@ -84,12 +84,12 @@ In Australia we have a ground wire which I left intact and running behind the So
 
 Connect a light, or similar to the extension cord. 
 
-The Sonoff should connect to your WiFi the same as any other device (i.e. either preprogrammed in `_locals.h` or via the captive portal). Once connected, you'll see a box in the UX. 
+The Sonoff should connect to your WiFi the same as any other device (i.e. use the `data` to pre-program, or the captive portal when first installed). Once connected, you'll see a box in the UX. 
 
 Clicking that `Relay` box should turn the light on or off. 
 
 It should work with the standard controls (included on any device - including the Sonoff - with for example `CONTROL_HYSTERISIS_WANT`). 
 
-The control infrastructure works, i.e. it is perfectly possible to have a fan that turns on when for example temperature exceeds 30°, but is still one of the less developed parts of the Frugal-IoT project.
+The control infrastructure works well now, i.e. it is perfectly possible to have a fan that turns on when for example temperature exceeds 30°.
 
 
