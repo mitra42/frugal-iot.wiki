@@ -71,8 +71,8 @@ Next Up (not necessarily this order); RGB LEDs
 
    | Cost |  
 -- | -- | --
-Sonoff | [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic-r2.html) | Simple mains relay, easily wired into lights, fans etc [Programming details](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)|
-Sonoff | [€5.66](https://www.aliexpress.com/item/1005006235161737.html) |The ESP32 version of the Sonoff - have but not yet (Oct2025) tested|
+Sonoff Basic R2| [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic-r2.html) | Simple mains relay, easily wired into lights, fans etc [Programming details](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff) (Issue 108)[https://github.com/mitra42/frugal-iot/issues/108]|
+| Sonoff Basic R4 | [€5.66](https://www.aliexpress.com/item/1005006235161737.html) |The ESP32 version of the Sonoff |
 LilyGo Higrow | [€10 (€16 with case)](https://www.aliexpress.com/item/32815782900.html) | Plant control - including BH1750; DHT11; Switches; Capacitive Soil; Motor/pump Control |
 
 
