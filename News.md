@@ -3,6 +3,14 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+#### 4 Dec 2025 - Added support for Sonoff Basic R4 WiFi switch.
+
+<img width="33%" alt="Sonoff Basic" src="https://github.com/user-attachments/assets/f10e4f24-a24c-40cf-b8e7-446d2349eaad" />
+
+I love the Sonoff switches as a safe way to control mains-powered devices (fans, lights etc), *but* the Sonoff Basic R2 only has 1Mb of memory, so cannot support OTA (Over The Air updates). The newer R4 device is now supported. See [Programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff).
+
+Ongoing issues: I want to add some great button control to it - other Sonoff specific discussion at [Issue 108](https://github.com/mitra42/frugal-iot/issues/108).
+
 #### 22 Nov 2025 - Support for DS18b20 temperature sensor - for soil temperature monitoring
 
 <img width="33%" alt="Weight Sensor" src="https://github.com/user-attachments/assets/8f035585-10d8-450b-9e71-998797b04a63" />
