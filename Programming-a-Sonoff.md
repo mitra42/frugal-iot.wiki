@@ -1,8 +1,16 @@
 # Frugal IoT - Sonoff switches
 
-Sonoff Basic R2 switches are a great solution for basic power control - lights, fans etc. 
+Sonoff Basic switches are a great solution for basic power control - lights, fans etc. 
 
-They can be purchased online, I get mine from [Ali Express](https://www.aliexpress.com/w/wholesale-sonoff-basic-r2.html), prices currently (March 2025) are about €4 including shipping to Australia. 
+They can be purchased online, I get them currently (Nov 2025) from about [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic.html), including shipping to Australia. 
+
+Both the R2's and R4's work well. The main differences are.
+
+| | R2 | R4 | Notes |
+|-|----|----|-------|
+|LEDs| 2 | 1 | The second R2 LED just shows when its activated |
+|Memory| 1Mb | 4Mb | 1mb is too small for OTA |
+|OTA| No | Yes |
 
 Some of the other Sonoff products may work well, but I have yet to try them and would appreciate reports (feel free to edit this page).
 
