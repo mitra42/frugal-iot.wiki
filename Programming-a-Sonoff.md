@@ -12,6 +12,8 @@ Both the R2's and R4's work well. The main differences are.
 |Memory| 1Mb | 4Mb | 1mb is too small for OTA |
 |OTA| No | Yes |
 
+At the moment the R4's are only a little more expensive, so the OTA capability makes them preferably for me.
+
 Some of the other Sonoff products may work well, but I have yet to try them and would appreciate reports (feel free to edit this page).
 
 As far as I'm aware, competing projects - e.g. [the TUYA series](https://www.aliexpress.com/w/wholesale-tuya-smart-switch.html?), 
