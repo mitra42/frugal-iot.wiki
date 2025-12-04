@@ -43,6 +43,7 @@ Ongoing issues: There have been some problems on really small devices - like Son
 The drop-down on the UX now shows WiFi single strength, and which WiFi SSID it is connected to, this may help with debugging intermittently connecting sensors. 
 
 #### 11 Nov 2025 - smarter Captive portal.
+<img width="33%" alt="Captive portal showing SHT" src="https://github.com/user-attachments/assets/c586aeec-f119-42cb-aa51-d541fa8a9bff" />
 
 I've been gradually improving the captive portal, that the user sees if they connect their phone to the device's WiFi. 
 
