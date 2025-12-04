@@ -21,7 +21,7 @@ are not programmable.
 
 Before I describe how to program them, I want to thank Jonathan Semple for suggesting them, and porting Frugal IoT to them - it only took a few lines of code, and was a good test of the system. 
 
-For any questions or problems see (Issue 108)[https://github.com/mitra42/frugal-iot/issues/108]
+For any questions or problems see [Issue 108](https://github.com/mitra42/frugal-iot/issues/108)
 
 ## Programming Sonoff Basic R2
 
