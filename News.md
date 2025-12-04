@@ -3,7 +3,17 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
-#### 4 Dec 2025 - Added support for Sonoff Basic R4 WiFi switch.
+#### 4 Dec 2025 - Added support for Heltec LoRa board
+
+<img width="208" height="236" alt="image" src="https://github.com/user-attachments/assets/815160bb-b201-492b-851f-de8d8a73c340" />
+
+The Heltec is a nice LoRa board, very similar to the LilyGo T3S3, its a little more expensive, but can be bought with a nice shell that may make it suitable for other projects. 
+
+See [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for the full list of boards currently supported. 
+See [Issue#176](https://github.com/mitra42/frugal-iot/issues/176) for work to support more functionality on the board, or any problems you find. 
+
+
+#### 3 Dec 2025 - Added support for Sonoff Basic R4 WiFi switch.
 
 <img width="33%" alt="Sonoff Basic" src="https://github.com/user-attachments/assets/f10e4f24-a24c-40cf-b8e7-446d2349eaad" />
 
