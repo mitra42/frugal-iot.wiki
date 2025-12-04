@@ -15,7 +15,7 @@ Node MCU Wroom32 | [€3.57](https://www.aliexpress.com/item/1005007050459447.ht
 S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| N | N | N | N | N | N | Lots of GPIO (including A2D and D2A)
 Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| Y | Y | N | Y | Y | Y | 
 Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 S3| Y | Y | N | Y | Y | Y | 
-Heltec V3| [€19.17](https://www.aliexpress.com/item/100500828947240) | ESP32 S3| N | Y | N | Y | Y | Y | Has a really nice case
+Heltec V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ESP32 S3| N | Y | N | Y | Y | Y | Has a really nice case
 
 Which to choose ....
 
