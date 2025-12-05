@@ -11,11 +11,11 @@ This is a, hopefully, simple guide to building, configuring, and using, a simple
 
 With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
-* Parts needed
-* Tools needed
-* Construction  (antenna hole, notch for USB & sensor
-* Programming
-* Setting up
+* [Parts needed](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor#parts-needed-details-below)
+* [Tools needed](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor#tools-needed)
+* [Construction](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor#construction)  (antenna hole, notch for USB & sensor
+* [Programming](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor#programming)
+* [Getting Help](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor#getting-help)
 
 ## Parts needed (details below)
 
@@ -47,7 +47,7 @@ See the full list in [Supported Hardware](https://github.com/mitra42/frugal-iot/
 
 The ENS160 / AHT21 is a combination sensor, the AHT21 provides temperature and humidity readings, which are passed to the ENS160 which adds Total Volatile Organic Compound (TVOC) and equivalent CO2 (eCO2). 
 
-There is an Air Quality indicator as well, but this always reads "1" so I am not sure if its working properly. See [issue #101](https://github.com/mitra42/frugal-iot/issues/101). 
+There is an Air Quality indicator as well, but this rarely goes above "1" so I am not sure if its working properly, or its designed for some seriously worse air. See [issue #101](https://github.com/mitra42/frugal-iot/issues/101). 
 
 The sensor can be sourced from a number of suppliers, these appear to be clones rather than a single manufacturer with resellers, and the reviews suggest some arrive with AHT20 (silver) and some with AHT21(black), the main difference is that the AHT21 detects -40°C-120°C while the AHT20 is only -40°C-85°C, for air quality this doesn't really matter. 
 
@@ -59,7 +59,7 @@ I obtained mine for €6.37 but they are currently on sale for €3.28 including
 
 Any box should work - depending on the physical situation of the sensor. I’ve been using Vange Moulding’s ABS boxes because ABS has some (though not perfect) UV resistance. For this project I use either [61x36x22mm at €0.31](https://www.aliexpress.com/item/1005008685113834.html) which has a mounting hole; or the same size box [without the mounting](https://www.aliexpress.com/item/1005006279556501.html). 
 
-If you want to mount the sensor inside the box, you'll need to experiment adding holes, if you get good results, I would appreciate pictures. 
+If you want to mount the sensor inside the box, you'll need to experiment adding holes to get decent air flow, if you get good results, I would appreciate pictures. 
 
 #### USB cable 
 
