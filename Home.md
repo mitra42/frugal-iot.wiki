@@ -3,7 +3,7 @@
 Documentation is gradually being moved here from the [Google Drive](https://drive.google.com/drive/folders/1VRrBSEATjN9i-Fx3X48nKeh_lJCg1sto)
 
 ## High level documentation - read these first 
-* Why - the concept behind this **(TO BE PORTED)**
+* [A theory of change](https://github.com/mitra42/frugal-iot/wiki/A-theory-of-change)
 * [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level)
   * Including pointers to the github repos for each component. 
 * [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
