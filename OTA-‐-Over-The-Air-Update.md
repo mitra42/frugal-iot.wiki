@@ -1,9 +1,5 @@
 # Frugal IoT - OTA - Over The Air Updates 
 
-## This doc is a WORK IN PROGRESS - IT MAY BE WRONG, AND IS DEFINITELY INCOMPLETE UNTIL THIS LINE IS REMOVED - Dec 2025
-
-## Summary
-
 OTA (Over The Air Updates) is when a node does an automatic update.
 
 In practice this means its possible to keep a network of deployed devices up to date with any changes made. 
@@ -11,8 +7,8 @@ In practice this means its possible to keep a network of deployed devices up to 
 Appropriate controls are in place so that an Organization can control which of its developers can push code that triggers an OTA.
 
 #### Contents
-* From the device's perspective
-* From the developer's perspective
+* [From the device's perspective](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update#from-the-devices-perspective)
+* [From the developer's perspective](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update#from-the-developers-perspective)
 * Behind the scenes
 
 ## From the device's perspective
@@ -66,4 +62,41 @@ On the `OTA` tab, you can see a list of currently available files.
 
 **Warning** If you muck up - for example uploading a file with the wrong SYSTEM_OTA_SUFFIX or something like that, the devices are quite capable of updating to that version and no-longer updating correctly. The best way out of this is either a: flash from the USB. or b: upload a file for the specific Node Id. 
 
+## Behind the scenes
+
+This section is for people who want to develop code related to OTA.
+
+There are a number of pieces of code involved - in the Node; the Server (facing the Node); the Server (facing the client); the Client; 
+
+#### Node
+
+The node code is in `system_ota`. It uses two available libraries (for ESP8266 and ESP32). Both use `https` but the ESP8266 library is more primitive and does not check certificates etc.  
+
+A query is formed to e.g. `https://frugaliot.naturalinnovation.org/ota_update/dev/lotus/esp32-1234/sht_lolinc3`. That query also includes a version number (currently unused) and the MD5 of the currently running software. 
+
+The Update library handles the server respond, and when new software is offered it downloads to the other disk partition (there are two identically sized) and then reboots into that partition.
+
+#### Server (node facing)
+
+The server checks in a series of directories, all under `ota/`. These include (using the example above): 
+* `/dev/+/esp32-1234/` (directed at the node itself)
+* `/dev/lotus/sht_lolinc3` (this kind of device, at this project)
+* `/dev/+/sht_lolinc3` (this kind of device, anywhere in the org)
+
+The server either returns the file, or a 304 if there are no matching files, or no update is required (because the MD5 matches).
+
+#### Server (client facing)
+
+The server provides support to the client admin process at
+* `/ota_list/:org` - list OTA files
+* `/ota_delete/:org/*remainingpath` - delete OTA files
+* `POST /ota_update` - add OTA files
+
+All of these require the user has OTAUPDATE permissions. 
+
+#### Client (administration)
+
+Client administration happens in `MqttAdmin` under the `OTA` tab. 
+
+A form is presented for composing the information for a `POST /ota_update` and a list of files is presented, and these can be deleted.
 
