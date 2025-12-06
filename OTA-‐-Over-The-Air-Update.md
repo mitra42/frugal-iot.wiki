@@ -36,6 +36,13 @@ These parameters are configurable (with care) in `platformio.ini`:
 
 ## From the Developer's perspective.
 
+#### Building the file
+
+* On PlatformIO the build happens as normal, 
+* On Arduino IDE, use `Sketch -> Export Compiled Binary`
+
+#### Permissions = OTAADMIN
+
 <img width="33%" align="right" alt="OTA tab" src="https://github.com/user-attachments/assets/4e2fde7d-714c-4e66-8135-4a03d3863d0b" />
 
 The developer needs to have OTAADMIN priviliges. An admin can set that up on the [`Admin` tab](https://frugaliot.naturalinnovation.org/dashboard/admin.html) _(Currently only Mitra can do this)_
