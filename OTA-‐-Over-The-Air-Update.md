@@ -17,7 +17,7 @@ Appropriate controls are in place so that an Organization can control which of i
 
 ## From the device's perspective
 
-<img width="33%" align="right" alt="image" src="https://github.com/user-attachments/assets/eae61e91-e410-49e1-9aff-36bd58facc45" />
+<img width="33%" align="right" alt="UX showing otakey" src="https://github.com/user-attachments/assets/eae61e91-e410-49e1-9aff-36bd58facc45" />
 
 Each device has a unique Node id, e.g. `esp8266-fb94bb` that comes from the board manufacturer. 
 
@@ -28,7 +28,10 @@ You can see both of these on the UX under the drop-down for the node name.
 During startup, and then again periodically, the device checks with the server. 
 If the version of software the device is running is not the same as that on the server, then the device downloads a new version and restarts.
 
+These parameters are configurable (with care) in `platformio.ini`:
 
+* OTA_SERVER_MS: defaults to 3600000 which is 1 hour (60*60*1000 milliseconds)
+* OTA_SERVER_PATH: defaults to `https://frugaliot.naturalinnovation.org/ota_update/` which you should only change if you have your own OTA server or clone of `frugal-iot-server`
 
 #### Exceptions
 
@@ -37,15 +40,30 @@ If the version of software the device is running is not the same as that on the 
 
 ## From the Developer's perspective.
 
-<img width="830" height="697" alt="image" src="https://github.com/user-attachments/assets/4e2fde7d-714c-4e66-8135-4a03d3863d0b" />
+<img width="33%" align="right" alt="OTA tab" src="https://github.com/user-attachments/assets/4e2fde7d-714c-4e66-8135-4a03d3863d0b" />
 
 The developer needs to have OTAADMIN priviliges. An admin can set that up on the [`Admin` tab](https://frugaliot.naturalinnovation.org/dashboard/admin.html) _(Currently only Mitra can do this)_
 
-Then, on the `OTA` tab, you can choose to u
+#### Which nodes get the files.
 
+On the `OTA` tab, you can choose to update (by default) to all projects, or you can just upload to devices at one project.
 
+The file can be pointed at all nodes with a specific OTA Key, or for just one device (see the UX image for how to get either of these).
 
-Warnings
-- overwriting dev code 
+#### Choosing the file
+
+**On PlatformIO**: The file is typically in `<project>/.pio/build/<your board>/firmware.bin`, however on some platforms (e.g. Macs) this is hidden because `.pio` starts with a `.`. I found the easiest way to find these was to setup an Alias on my desktop to `<project>/.pio/build`.
+
+**On Arduino IDE**: The file is typically in `<project>/build/<your board>/frugal-iot.ino.bin`.
+
+#### Administering uploads
+
+Once the file is uploaded, within an hour, all active nodes should have downloaded it. If you have physical access, you can speed this up by power-cycling them. 
+
+On the `OTA` tab, you can see a list of currently available files. 
+
+**Warning**: Its tricky to compile updates via a USB cord, and OTA.  If you flash from your laptop, and there is also an older OTA file then the device will download the old file and update.  The best way to manage this is to delete the existing OTA file from the `OTA` tab, and then upload your own file when done. 
+
+**Warning** If you muck up - for example uploading a file with the wrong SYSTEM_OTA_SUFFIX or something like that, the devices are quite capable of updating to that version and no-longer updating correctly. The best way out of this is either a: flash from the USB. or b: upload a file for the specific Node Id. 
 
 
