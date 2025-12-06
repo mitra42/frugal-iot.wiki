@@ -9,7 +9,7 @@ Appropriate controls are in place so that an Organization can control which of i
 #### Contents
 * [From the device's perspective](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update#from-the-devices-perspective)
 * [From the developer's perspective](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update#from-the-developers-perspective)
-* Behind the scenes
+* [Behind the scenes](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update#behind-the-scenes)
 
 ## From the device's perspective
 
