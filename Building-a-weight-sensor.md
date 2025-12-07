@@ -13,6 +13,7 @@ The instructions are for a system using a set of 4 load-cells (each with three w
 * Soldering iron 
 * Multimeter - you might get lucky, but its needed for troubleshooting
 * Glue or Glue gun 
+* Screwdriver and some small screws.
 
 #### Components
 <img width="342" height="222" alt="set of 4 load cells with hx711 board" src="https://github.com/user-attachments/assets/99e067e2-10f6-4066-8ef1-36221a96400c" />
@@ -31,10 +32,10 @@ Note all prices are approximate, there may be better sources for the same or equ
 
 For wiring sensors to `HX711`, follow the notes that come with the product, as it differs depending on which cells are used and the colors of the wiring. In my case, red wires went to the HX711 in a specific order; and the black and yellow wires joined neighbors. 
 
-Line up the sensors to get the positioning, then Glue the brackets to the board - a glue gun worked well for me. 
+Line up the sensors to get the positioning, then fix the brackets to the board. I tried using a hot glue gun, but it wasn't strong enough for the legs, so a screw through the brackets worked.
 
 
-Connect the HX711 to the dev board.   With the lengths of wires I had, I needed to put the HX711 in the middle of the board, so the wires to the dev board were long, since I wanted the dev-board's USB port accessible. I used heat shrink to hold them together, and a blob of glue for positioning. 
+Connect the HX711 to the dev board.   With the lengths of wires I had, I needed to put the HX711 in the middle of the board, so the wires to the dev board were long, since I wanted the dev-board's USB port accessible. I used heat shrink to hold them together, and a blob of glue for positioning.  The HX711 and Dev board are screwed to the main base. 
 
 <img width="200" alt="HX711 to Dev board" align=right src="https://github.com/user-attachments/assets/99c45980-ab22-4578-b2ae-241913374b22"/>
 
@@ -47,7 +48,7 @@ Connect the HX711 to the dev board.   With the lengths of wires I had, I needed 
 
 You can use other pin combinations, but if so you'll need to define `SENSOR_LOADCELL_DOUTPIN` and `SENSOR_LOADCELL_SCKPIN` in either `platformio.ini` or `main.cpp`
 
-
+I started off leaving the underside exposed, but the wires are small, fragile and some broke. So I took a piece of perspex, drilled large holes for the feet to stick through. I then cut some roughly 20mm square and 11mm high seperators from some scrap wood, and screwed the perspex through these to the main board. Plywood would have worked as well as Perspex, but I wanted to see the inner workings.   Note - that at 11mm seperation, this meant the perspex was not touching the ground, and all the weight was on the four legs. 
 
 
 ### Programming. 
