@@ -38,6 +38,7 @@ Then ... some deeper dives
 * [File structure for nodes](https://github.com/mitra42/frugal-iot/wiki/File-structure)
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 * [Power reduction](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Power-reduction)
+* [OTA - Over The Air updates](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update)
 
 
 
