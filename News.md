@@ -3,6 +3,12 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
+
+#### 8 Dec 2025 - Firebase support
+
+The frugal-iot-logger now supports live export to Firebase (in addition to Google Sheets). GDT's Varuna project are using it to move data across to an app that farmers will use. 
+
 #### 4 Dec 2025 - Added support for Heltec LoRa board
 
 <img width="208" height="236" alt="image" src="https://github.com/user-attachments/assets/815160bb-b201-492b-851f-de8d8a73c340" />
@@ -34,8 +40,6 @@ GDT added support for this sensor for their Varta project, and it is now in the 
 <img width="33%" alt="Weight Sensor" src="https://github.com/user-attachments/assets/88937dfd-f6eb-49bd-90cc-eb35cf5a3eb8" />
 
 For people purchasing in India, a lot of the boards cheaply available on AliExpress are not available. Taruun at GDT has confirmed that the Node MCU Wroom32S works well and the board spec has been added to the examples 
-
-## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
 #### 13 Nov 2025 - Support for SHT4x confirmed. 
 
