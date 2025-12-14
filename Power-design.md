@@ -4,6 +4,7 @@
 
 Note that Tarun at GDT is actively (as of Nov 2025) working on building something like this - his material is at [IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at [IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/. ) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9.
 
+Also see active issues [#23 for software](https://github.com/mitra42/frugal-iot/issues/23)and [#103 for hardware](https://github.com/mitra42/frugal-iot/issues/103)
 ***
 
 
