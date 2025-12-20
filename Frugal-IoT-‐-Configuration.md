@@ -16,11 +16,11 @@ Configuration variables are added from multiple places, in a specific order, in 
   /hysterisis/limit (or maybe /hysterisis/limit/value ) will be the value of the limit for the hysterisis control, read during it's setup
 
 * From MQTT's saved values, these are sent when the device subscribes to  <org>/<project>/<node>/set. For example, 
-  /dev/developers/esp1234/hysterisis/limit/value.   Incoming `set` messages should be written to the SPIFFS in `dispatchTwig()` though there may still be cases where this is not done. 
+  /dev/developers/esp1234/hysterisis/limit/value.   Incoming `set` messages should be written to the SPIFFS in `dispatchTwig()`.
 
-* During configuration a WiFi captive-portal is available on the node, some values can be set there, they are received in a HTTP `POST` and have the same id e.g. hysterisis/limit/value  (no leading `/`)
+* During configuration a WiFi captive-portal is available on the node, some values can be set there, they are received in a HTTP `POST` and have the same id e.g. `hysterisis/limit/value`  (no leading `/`). The value is written to the SPIFFS so they are retained for next time.
  
-* When changed in the UX, it is sent to the portal as an MQTT message;  the broker saves this value (currently lost during broker restarts). It then goes to the node, next time it is connected. 
+* When changed in the UX, it is sent to the portal as an MQTT message;  the broker saves this value (currently lost during broker restarts). It then goes to the node, next time it is connected. The value is written to the SPIFFS so they are retained for next time.
  
 Note that its possible for outputs to "flash" for example if they are hard-coded as off, the SPIFFS overrides it on, and the MQTT sets it off again, all during startup of the node. 
 
@@ -34,7 +34,7 @@ Note that its possible for outputs to "flash" for example if they are hard-coded
 For example if you want to add /data/mysensor/myvalue
  
 * Optionally, in PlatformIO, add to your /data/mysensor/myvalue and upload to the node
-* Add a call to `sensor_sht::setup()` to  `readConfigFromFS()`  to read from the SPIFFS
+* Add a call to `sensor_mysensor::setup()` to  `readConfigFromFS()`  to read from the SPIFFS
 * Add code in `sensor_mysensor::dispatchTwig` to recognize `myvalue` and set the variable. 
 * Optionally add to the portal 
 
