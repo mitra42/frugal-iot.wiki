@@ -3,7 +3,38 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+## Updates in this top group are not yet pushed to the latest library versions or server
+
+#### 26 Dec 2025 - Sonoff buttons
+
+Buttons are tricky to work with - the devices typically only have one, so the UX has to be carefully thought through. I have no added a button control on the Sonoff which works as follows. 
+
+* Its integrated into the Control that was already in the Sonoff that turns the device on or off based, for example, on temperature or humidity. 
+* A single click toggles the on-off state and sets the Sonoff into Manual mode. 
+* The LED indicates when the device is in Manual
+* A long click toggles between Manual and Automatic mode. Going from Automatic to Manual should not change the on/off status, but going from Manual to Automatic should make it calculate what the current of the device is and set it. 
+
+Intuitively this works how you would expect. The exercise was useful as it should make it easier to define button controls. 
+
+Ongoing: [Issue#187](https://github.com/mitra42/frugal-iot/issues/187) add UX so the extended Hysterisis Control can be switched in and out of auto from the browser and/or captive. 
+
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
+
+#### 18 Dec 2025 Sensor validations
+
+In field trials we notice sometimes some odd readings, often this is just after a device has power-cycled and the sensor has not stabilized yet.  There has been a hook in the code so sensors can check readings, but not widely implemented. DS18B20 (soil temperature)and BS1750 (light) and SHT (Temperature and Humidity) now ignore obviously bad readings. 
+
+#### 15 Dec 2025 - field demonstration of Varta device
+
+Varta's device reached a big milestone today, with a demonstration at the University agriculture research plots of their device. This is the first device built by a third party on top of Frugal-IoT. In the process they added a new sensor (DS18B20 for soil temperature), and built a solar power supply based on parts available in India. 
+
+Ongoing: Video to come ... when I can find it. 
+
+#### 11 Dec 2025 - Hindi and other non-latin characters in the captive portal
+
+While there were translations in the device into Hindi, the characters were turning up in a strange font on iPhones. This is now fixed and should work on any iPhone (and probably on Androids) 
+
+Ongoing: Add screenshot
 
 #### 8 Dec 2025 - Firebase support
 
