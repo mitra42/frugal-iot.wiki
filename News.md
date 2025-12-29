@@ -28,7 +28,7 @@ In field trials we notice sometimes some odd readings, often this is just after 
 
 Varta's device reached a big milestone today, with a demonstration at the University agriculture research plots of their device. This is the first device built by a third party on top of Frugal-IoT. In the process they added a new sensor (DS18B20 for soil temperature), and built a solar power supply based on parts available in India. 
 
-Ongoing: Video to come ... when I can find it. 
+Video of demo: [<img width="343" height="326" alt="Video of demo" src="https://github.com/user-attachments/assets/12d6ab5c-46fe-415e-bf17-8145fd111497" />](https://www.youtube.com/watch?v=PvZAJBtAw7o)
 
 #### 11 Dec 2025 - Hindi and other non-latin characters in the captive portal
 
