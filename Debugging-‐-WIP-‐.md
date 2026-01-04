@@ -46,6 +46,14 @@ Note: The system is under continuous development, steps may not always work exac
   * Or in chrome URL bat (not Firefox, and not in the Google search) this is `javascript:(new Date(17674260123456)).toLocaleString();`
   * If this time is old then Firebase is not getting new data.
 
+probably have to be superuser for these steps
+* Log into Linux on the server 
+  * Search the logs for recent entries for the node e.g
+  * `journalctl -r --since=2025-12-01 --grep=firebase | grep esp32-4c6ff6 | head -20` to search for firebase references to the node
+* If none show up, 
+  * check that allowedNodes in frugal-iot-server/config.d/organizations/varta.yaml is either commented out, or lists the node. 
+
+
 ### Diagnosed ... next steps
 
 #### Server is down 
