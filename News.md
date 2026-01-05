@@ -5,6 +5,23 @@ A rolling log of news from Frugal IoT.
 
 ## Updates in this top group are not yet pushed to the latest library versions or server
 
+... nothing currently, its all live
+
+## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
+
+#### 5 Jan 2026 - Progressive Web App
+
+Yash from SwayAlgo has added Progressive Web capability.  The website can now be saved to the home page on phones, and then run just like any other app. 
+
+On an iPhone - click the "..." then "Share" then"..." then "Add to Home Screen". You should see the new icon, and can open that directly in future.  
+
+#### 4 Jan - Icon for Frugal-IoT 
+
+<img width="192" height="192" alt="icon-192x192" align="right" src="https://github.com/user-attachments/assets/18caa911-42b1-4592-b4d9-192765f40c7d" />
+
+We now have an Icon, the idea is to show the world, regenerative agriculture, and a circuit board. I like the sketch character of it, as, at least to me, it suggests something we do ourselves. 
+
+
 #### 26 Dec 2025 - Sonoff buttons
 
 Buttons are tricky to work with - the devices typically only have one, so the UX has to be carefully thought through. I have no added a button control on the Sonoff which works as follows. 
@@ -18,7 +35,6 @@ Intuitively this works how you would expect. The exercise was useful as it shoul
 
 Ongoing: [Issue#187](https://github.com/mitra42/frugal-iot/issues/187) add UX so the extended Hysterisis Control can be switched in and out of auto from the browser and/or captive. 
 
-## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
 #### 18 Dec 2025 Sensor validations
 
