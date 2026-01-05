@@ -1,5 +1,7 @@
 # Welcome to the frugal-iot wiki!
 
+<img width="192" height="192" alt="icon-192x192" align="right" src="https://github.com/user-attachments/assets/18caa911-42b1-4592-b4d9-192765f40c7d" />
+
 Documentation is gradually being moved here from the [Google Drive](https://drive.google.com/drive/folders/1VRrBSEATjN9i-Fx3X48nKeh_lJCg1sto)
 
 ## High level documentation - read these first 
