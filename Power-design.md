@@ -1,25 +1,32 @@
 # Frugal IoT - power design
 
+TODO - add pictures of boards
+
 Power management is one of the key aspects of successful IoT design, along with the sensor, communications, and physical enclosure. 
 
-There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in “Power Reduction”
+There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
 
 #### Status (Jan 2026)
-This is a work in progress - I have built prototypes for three scenarios   Tarun at GDT built a similar device based on an earlier version of this see[IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at [IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/. ) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9.
+This is a work in progress - I have built prototypes for three scenarios.
 
-Also see active issues [#23 for software](https://github.com/mitra42/frugal-iot/issues/23)and [#103 for hardware](https://github.com/mitra42/frugal-iot/issues/103)
+Tarun at GDT built a similar device based on an earlier version of this see [IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at
+[IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/5) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9)
+
+Also see active issues [#23 for software](https://github.com/mitra42/frugal-iot/issues/23) and [#103 for hardware](https://github.com/mitra42/frugal-iot/issues/103)
 
 ## Built in charging
 
 If you can use a board with built in battery support, then this is the simplest - but not always appropriate or cheapest solution. Supported boards that do this include Lolin C3 Pico; the Lilygo TTGO and T3S3 range of boards for LoRa; and the Heltec boards.
 
-Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around €3-5  but shop around as prices change. Also see below, many of these boards do NOT match the specification on the site, though they may still be a good deal. 
+Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around [€3-5](https://www.aliexpress.com/item/1005007701773816.html) but shop around as prices change. Also see below, many of these boards do NOT match the specification on the site, though they may still be a good deal. 
 
 In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra parts needed for the S2 are about €1 (charger + booster)  So the overall solution with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
 
+TODO add photo of C3 with panel + battery
+
 ## Powerbank for IoT
 
- The solution offered here is a power-bank optimised for small IoT applications, and the two options below both have a BOM cost of well below €10 including the solar panel. 
+The solution offered here is a power-bank optimised for small IoT applications, and the two options below both have a BOM cost of well below €10 including the solar panel. 
 
 #### Goals are:
 
@@ -44,7 +51,7 @@ These numbers will be different (higher) for a LoRa powered node if it is a memb
 
 #### Why a common powerbank won’t work. 
 
-The most obvious, mistake would be to get a cheap off-the-shelf power bank and charge the board from that.  The problem is that most power-bank’s turn off when the load drops below a current that looks small, when charging a phone, but is larger than your device draws.  
+The most obvious, mistake would be to get a cheap off-the-shelf power bank and charge the board from that.  The problem is that most power-bank’s turn off when the load drops below a about 50mA, a current that looks small, when charging a phone, but is larger than your device draws - especially when in `deep sleep`.
 
 Essentially we need to build a “power bank” that does not have this characteristic, and ideally is affordable and weather resistant. 
 
@@ -64,11 +71,11 @@ There are small thin-film panels, often 1/2 Watt which MIGHT be enough depending
 
 A 5W panel (about the smallest polycrystalline ones made) would give you 20Wh per day, so even in winter it’s significantly more than you need.  These used to be easy to get, but I do not see any on AliExpress any more, as they have been mostly replace by a newer alternative which are solar panels, with a built-in voltage stabiliser to a 5V USB connection. For example [this](https://www.aliexpress.com/item/1005009983374214.html) is €5.68 and designed to power a security camera. It works well, though it’s almost certainly not 10 Watts as advertised.
 
-Note - that I’ve noticed a lot of panels on Ali-Express are miss-advertised, badly enough to be worth complaining about, for example [this](https://www.aliexpress.com/item/1005007701773816.html) is advertised as 35W when its closer to 3W. At €2.25 that wasn’t a bad deal, but now it’s more than doubled the price to $5.66, its looking more like a scam! 
+Note - that I’ve noticed a lot of panels on Ali-Express are miss-advertised, badly enough to be worth complaining about, for example [this](https://www.aliexpress.com/item/1005007701773816.html) is advertised as 35W when its closer to 3W. At €2.25 that wasn’t a bad deal, but now the price has more than doubled (to $5.66), its looking more like a scam! 
 
-### Charger
+### Charger board
 
-The charger depends on the source of power, whether it is USB or Solar.  To use solar well, you need a charger that is designed to get the most out of the characteristics of the solar cell.  There are a class of controllers called “MPPT” (for Maximum Power Point Tracking), however true MPPT is hard to do in a cheap board, and some that advertise MPPT may not actually do it. 
+The charger depends on the source of power, whether it is USB or Solar.  To use solar well, you need a charger that is designed to get the most out of the characteristics of the solar cell.  There are a class of controllers called “MPPT” (for Maximum Power Point Tracking), however true MPPT is hard to do in a cheap board, and some boards that advertise MPPT may not actually do it. 
 
 #### Three affordable solar chargers, 
 
@@ -88,13 +95,13 @@ Battery choices break down into two basic choices
 
 #### 18650 
 
-This ubiquitous cell comes from many suppliers. While it sounds like a standard,, it actually comes in different capacities, and many cells are not actually the capacity they are advertised at.    ** Do the calculations - and note 3.7V v 4.2V  ** 
+This ubiquitous cell comes from many suppliers. While it sounds like a standard, it actually comes in different capacities, and many cells are not actually the capacity they are advertised at.    ** TODO Do the calculations - and note 3.7V v 4.2V  ** 
 
-Cells range widely in price, I have been paying about €1.60. 18650 cells require a battery holder - such as [this](https://www.aliexpress.com/item/32466174116.html) at about €0.40
+Cells range widely in price and are famously over-specified, I have been paying about €1.46 for cells that claim 9900mAh but are probably closer to 3500mAh! 18650 cells require a battery holder - such as [this](https://www.aliexpress.com/item/32466174116.html) at about €0.40
 
 #### compact cells (e.g. for Radio Control) 
 
-The other alternative is the type of cell used for radio controlled devices. These are usually a bit more expensive (for the same capacity)  for example [€1.31 for 200mAH](https://www.aliexpress.com/item/32466174116.html).  
+The other alternative is the type of cell used for radio controlled devices. These are usually a bit more expensive (for the same capacity)  for example [€1.31 for 200mAH](https://www.aliexpress.com/item/32466174116.html), or [€1.97 for 2000mAh](https://www.aliexpress.com/item/1005009590723370.html)
 
 Where not much power is required, especially if using a dev board such as a Lolin C3 Pico, or the Lilygo LoRa boards, then one of these may be the right solution.
 
@@ -123,20 +130,20 @@ Solution 2 is almost the same, but uses the cheap USB charger.
 
 The costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
+Full Bill of Materials	
 
-Full Bill of Materials	Power 1	Power 2
-	5V-USB Solar into battery for board w/o charger	6V Solar (cheaper panels) into battery for board w/o charger
-Pipe ends + Pipe	~1.34.	~1.34.
-Solar panel
-Note products often dont match spec on Ali	3.07 (price has gone up, shop around)	2.40
-Battery holder 18650
-	0.45	0.45
-Battery 18650 Note capacities vary and many cells dont meet label capacity	1.64	1.64
-Booster - very fussy must be this one	0.45	0.45
-Charger 5v->Lithium	0.16	
-Charger CN3065 Solar->Lithium or voltage matched CN3791 		1.64
-Cables	~0.20	~0.20
-Total	$7.31	$8.12
+| |Power 1|Power 2|
+| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|
+|-|-----------------------|-----------------------------|
+|Pipe ends + Pipe|~1.34|~1.34|
+|Solar panel Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|
+|Battery holder 18650|0.45|0.45|
+|Battery 18650 Note capacities vary and many cells do not match label capacity|1.64|1.64|
+|Booster - very fussy must be this one|0.45|0.45|
+|Charger 5v->Lithium|0.16| |
+|Charger CN3065 Solar->Lithium or voltage matched CN3791| |1.64|
+|Cables|~0.20|~0.20|
+|**Total**|$7.31|$8.12|
 
 #### Battery monitoring
 
