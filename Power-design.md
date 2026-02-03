@@ -1,86 +1,167 @@
 # Frugal IoT - power design
 
-***
+Power management is one of the key aspects of successful IoT design, along with the sensor, communications, and physical enclosure. 
 
-Note that Tarun at GDT is actively (as of Nov 2025) working on building something like this - his material is at [IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at [IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/. ) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9.
+There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in “Power Reduction”
+
+#### Status (Jan 2026)
+This is a work in progress - I have built prototypes for three scenarios   Tarun at GDT built a similar device based on an earlier version of this see[IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at [IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/. ) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9.
 
 Also see active issues [#23 for software](https://github.com/mitra42/frugal-iot/issues/23)and [#103 for hardware](https://github.com/mitra42/frugal-iot/issues/103)
-***
 
+## Built in charging
 
-So far, I'm finding light sleep working and deep sleep, but it seems to be dependent on processors and boards how much power releaf. 
+If you can use a board with built in battery support, then this is the simplest - but not always appropriate or cheapest solution. Supported boards that do this include Lolin C3 Pico; the Lilygo TTGO and T3S3 range of boards for LoRa; and the Heltec boards.
 
-To test - put a USB current tester like 
+Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around €3-5  but shop around as prices change. Also see below, many of these boards do NOT match the specification on the site, though they may still be a good deal. 
 
-This document is a working document for designing power systems for Frugal IoT sensors.
+In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra parts needed for the S2 are about €1 (charger + booster)  So the overall solution with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
 
-A lot of the cost of sensors can be the power system.
-For this project to succeed we need affordable solutions for a variety of scenarios.
+## Powerbank for IoT
+
+ The solution offered here is a power-bank optimised for small IoT applications, and the two options below both have a BOM cost of well below €10 including the solar panel. 
 
 #### Goals are:
 
 * An appropriate level of reliability for the situation.
 * Not adding unnecessary costs to simple scenarios.
 * Being able to assemble in-country from easily available parts. 
+* Which means using existing off-the-shelf boards
+* Appropriately weather-proof depending on where it will be used.
 * In particular to avoid shipping batteries more than necessarily - they are heavy, and often get stuck in customs, or subject to import duty, and may have safety regulations for air shipping.
 
-#### Some typical scenarios include
-
-* The simplest - the sensor can be rung from a USB power supply off the mains. 
-* Powered by a swap-able battery pack, that is recharged back at base.
-* Powered from a nearby solar panel. 
-
-#### Design ideas that come from the Goals and Scenarios
-
-* Use off the shelf boards, ideally with zero custom PC design/etch/build. 
-* Use ubiquitous 18670 batteries
-* Separate sensor from power, so for the simple scenario a sensor+dev board with a USB socket/cable is sufficient and incurs no extra costs.
-* Build a unit that can be powered by a solar panel, and power the sensor via its USB.
-
-## Straw person design - please critique ! 
-
-My initial idea is ...
+#### Top level design of power-bank
 
 <img width="465" alt="Screenshot 2025-03-22 at 12 02 20 PM" src="https://github.com/user-attachments/assets/6d228a22-10a1-4e63-894c-a4332f8ef7c4" />
 
-where: 
-* Solar panel is off the shelf low voltage 4-6V - lots of suppliers, 1W costs about €2 and 4W cost about €4 
-* Board A is a solar panel to battery charger, for example [this one](https://www.aliexpress.com/item/1005006140602839.html?), based on the CN3163 is €0.93, or [this one](https://www.aliexpress.com/item/1005006628444685.html) based on the CN3065 for €1.33
-* Board B is a battery to USBA e.g. [this one](https://www.aliexpress.com/item/1005006581658684.html) for €0.93 
-* Battery is 18650 which in quantity 10 are about €0.73 - but note many of the batterys on Ali have a reputation for being under-spec. 
-* The battery would potentially be in a holder such [as this](https://www.aliexpress.com/item/1005005084346241.html) for €0.34
+The core idea is a power source, a charger, a battery, a boost converter (to 5V) and a dev board. 
+
+Getting the details right turns out to be a lot harder than I expected, so I will include some of the mistakes made so that hopefully if you are designing your own setup then you won’t repeat them. 
+
+Let’s start from an assumption that you are trying to power a simple dev board, with its WIFi radio on, drawing about 150mA. But it might be operational for 30 seconds every 10 minutes, and just ~1mA when in deep sleep, so average power consumption is ~8.5mA, which is 5V*0.0085 * 24 = 1Wh/day 
+
+These numbers will be different (higher) for a LoRa powered node if it is a member of a mesh that is running continuously. 
+
+#### Why a common powerbank won’t work. 
+
+The most obvious, mistake would be to get a cheap off-the-shelf power bank and charge the board from that.  The problem is that most power-bank’s turn off when the load drops below a current that looks small, when charging a phone, but is larger than your device draws.  
+
+Essentially we need to build a “power bank” that does not have this characteristic, and ideally is affordable and weather resistant. 
+
+### Source of power - Solar (raw or USB) or USB  (intermittent or full-time)
+
+#### USB
+
+Obviously, the simplest case is full-time USB, via a standard USB phone charger, 
+
+In some cases, it will be possible to charge the device occasionally from a USB. 
+
+#### Solar
+
+In most other cases the obvious source of power would be a small solar panel.  Solar panels are rated by Watt-peak (Wp). A reasonable rule of thumb is to assume you get the equivalent of 4 hours of this power from an optimally pointed panel in mid-latitudes, but this will be far less further from the equator, or during the monsoon or winter. 
+
+There are small thin-film panels, often 1/2 Watt which MIGHT be enough depending on the exact calculations, but leaves little spare.
+
+A 5W panel (about the smallest polycrystalline ones made) would give you 20Wh per day, so even in winter it’s significantly more than you need.  These used to be easy to get, but I do not see any on AliExpress any more, as they have been mostly replace by a newer alternative which are solar panels, with a built-in voltage stabiliser to a 5V USB connection. For example [this](https://www.aliexpress.com/item/1005009983374214.html) is €5.68 and designed to power a security camera. It works well, though it’s almost certainly not 10 Watts as advertised.
+
+Note - that I’ve noticed a lot of panels on Ali-Express are miss-advertised, badly enough to be worth complaining about, for example [this](https://www.aliexpress.com/item/1005007701773816.html) is advertised as 35W when its closer to 3W. At €2.25 that wasn’t a bad deal, but now it’s more than doubled the price to $5.66, its looking more like a scam! 
+
+### Charger
+
+The charger depends on the source of power, whether it is USB or Solar.  To use solar well, you need a charger that is designed to get the most out of the characteristics of the solar cell.  There are a class of controllers called “MPPT” (for Maximum Power Point Tracking), however true MPPT is hard to do in a cheap board, and some that advertise MPPT may not actually do it. 
+
+#### Three affordable solar chargers, 
+
+This [CN3065 based board](https://www.aliexpress.com/item/1005006628444685.html) is available from multiple suppliers for around €1.50. They may be the same board, from the same factory, or copies or reworks of a standard design. An advantage is that it has both solar and USB inputs so is good where a single power bank design might be used with either USB (including USB solar panels) or with unregulated solar panels.  The downside is that it only works at 6V, which is a common small panel voltage. You can use it with either plugs for solar, battery and booster, or hard-wired. 
+
+If the panel has a different voltage then there is a CN3791 based [board] that comes in 6V, 9V, and 12V versions. It is a little more expensive (approx €2.50) and does not have a USB option. It is probably more efficient, but the extra €1, and lack of a USB port mean that I would only use it to pair with a higher (9V or 12V) voltage solar panel. 
+
+There are also CN3163 [boards](https://www.aliexpress.com/item/1005006140602839.html?).  Which are also limited to 6V panels. These claim to be MPPT, though some reviewers doubt this. Its is typically slightly cheaper than the CN3065, but needs soldering rather than plug-in connectors. I have not, yet, tried this board but suspect it works. 
+
+#### USB only solution
+
+For situations where the device will be driven only from USB - either from a plugin source, or a regulated solar panel, then a simpler charger is possible.  I have been using this [simple board](https://www.aliexpress.com/item/1005006610500821.html) which is only about €0.16, and am not aware of why a more expensive board might be needed. 
+
+### Battery 
+
+Battery choices break down into two basic choices
+
+#### 18650 
+
+This ubiquitous cell comes from many suppliers. While it sounds like a standard,, it actually comes in different capacities, and many cells are not actually the capacity they are advertised at.    ** Do the calculations - and note 3.7V v 4.2V  ** 
+
+Cells range widely in price, I have been paying about €1.60. 18650 cells require a battery holder - such as [this](https://www.aliexpress.com/item/32466174116.html) at about €0.40
+
+#### compact cells (e.g. for Radio Control) 
+
+The other alternative is the type of cell used for radio controlled devices. These are usually a bit more expensive (for the same capacity)  for example [€1.31 for 200mAH](https://www.aliexpress.com/item/32466174116.html).  
+
+Where not much power is required, especially if using a dev board such as a Lolin C3 Pico, or the Lilygo LoRa boards, then one of these may be the right solution.
+
+### Booster
+
+This takes the 4.2V from the battery and boosts it to 5V for a USB connector to the dev board.  
+
+The booster is actually the hardest part to get right. The core challenge is that a well designed IoT sensor is a power-sipper. So there are two challenges. 
+
+* Many of the booster circuits turn off at currents below 20mA, so the dev-board loses power and never returns from sleep.
+* Most passive boosters have self-consumption as high as 20mA meaning they draw more power than the dev-board plus sensors
+
+Of the 8 booster boards I bought, 6 had one or other of these problems, and I settled on [this one](https://www.aliexpress.com/item/1005007013856492.html) that has a 1mA self-consumption and no minimum draw. 
+
+I have been getting good results with this board, though I’d be happier if I had a good alternative rather than being dependent on one supplier. So far we have not found the board on in-country suppliers such as Robu.in 
+
+## Prototype power banks
+
+Combining these, I have put together two power banks. 
+
+I used a short piece of 40mm pipe with push-on caps as the enclosure, because larger ABS boxes (e.g. electrical junction boxes) were pricey, and a box long enough for a 18650 left a lot of wasted space. Offcuts of the pipe should be free, and the ends can be sourced from local plumbing supplies or [online e.g. AliExpress](https://www.aliexpress.com/item/1005009185005978.html)
+
+Solution 1 consists of an 18650 cell in a battery holder, it is wired directly to the CN3065 and Booster. Cables are brought to the outside for USB, or Solar panel, and to power the dev board. It should alternatively be possible to house the dev board in the pipe, and bring cables out to sensors such as used for the Agri-sensor. 
+
+Solution 2 is almost the same, but uses the cheap USB charger. 
+
+The costs come out close enough that the most affordable solution will depend on which panels you can source. 
+
+
+Full Bill of Materials	Power 1	Power 2
+	5V-USB Solar into battery for board w/o charger	6V Solar (cheaper panels) into battery for board w/o charger
+Pipe ends + Pipe	~1.34.	~1.34.
+Solar panel
+Note products often dont match spec on Ali	3.07 (price has gone up, shop around)	2.40
+Battery holder 18650
+	0.45	0.45
+Battery 18650 Note capacities vary and many cells dont meet label capacity	1.64	1.64
+Booster - very fussy must be this one	0.45	0.45
+Charger 5v->Lithium	0.16	
+Charger CN3065 Solar->Lithium or voltage matched CN3791 		1.64
+Cables	~0.20	~0.20
+Total	$7.31	$8.12
+
+#### Battery monitoring
+
+There is a nasty bug in mot chips/dev-boards where they behave badly as the voltage drops (sometimes called “brown out”) and if the power then comes back up the board may not recover without a full (manual) reset. In particular the RTC’s on ESP32’s can become corrupt and lose data/ 
+
+The solution, in many, but not all, cases is to watch for the battery dropping, and as it gets low use significantly less power.   There is a function in the System_Power which is run before Radios or UART are turned on, which checks power, and goes immediately to deep sleep for a programable period (by default the same as the normal dee-sleep time).  In my experiments this makes the device remain functional (but not sending data) till the battery voltage rises, which is typically from solar in the morning. 
+
+ If this happens regularly it is an indication that either the battery is too small to drive the device overnight, or the solar panel is too small (or positioned badly) to fully charge it each day. 
  
-So total cost around €2+€0.93+€0.93+€0.73+€0.34 = €4.93
+In both prototypes, a lead from the positive side of the battery is brought out.  If you use different boards, check that the voltage across the battery is the same as that between the positive lead of the battery and the negative lead of the booster, which it will be if the Booster uses a common ground.
 
-**Note I still need to do the power calculations - one or more of these items could easily be under-specified ! **
+### Other alternatives
 
-#### Alternatives
-* There are boards that combine A + B, but they don't appear to work with the range of voltage to be expected from a solar panel over a day. For example [this](https://www.aliexpress.com/item/1005006581658684.html) at €0.93 has a specified input voltage of 3-5V so will not work well with typical solar panels at 4-6V, but may be appropriate for scenarios where its expected to use some other form of intermittent 5V power.  
-* For larger power needs, there are boards that charge multiple 187550's like [this](https://www.aliexpress.com/item/1005006839092478.html?) for €1.09 but but its unlikely it would work well with solar. 
+There are two power supply boards from Adafruit The [BQ25185](https://www.aliexpress.com/item/1005008650602873.html) solar charger+boost for €6.22 [Guide](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-bq25185-usb-dc-solar-charger-with-5v-boost-board.pdf) and [BQ25185](https://www.aliexpress.com/item/1005008651333781.html)
+[Guide](https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-lithium-ion-polymer-charger) for €7.46. 
 
-### Power Calculations
+They are similar but the first lacks a boost, requiring this as an extra, and have no advantages we can find over the €0.16 charger used above. It doesn’t even turn off the output when battery voltage drops, in fact the board refuses to charge this too-low battery, making the board close to useless. 
 
-The following table suggests that:
-* Device tested required of order of 2880 mWH/day 
-* This is without doing any power minimization which from experience can drop this by as much as a factor of 10.
-* A single 18650 battery holding 9065mWH would hold approx 3 days charge, sufficient for some, but not all, bad weather. 
-* These batteries are reputedly often over-specified (i.e. hold a lot less than advertised). 
-* Boost is way over specified at > 600mA, but its < €1 so probably not worth hunting something cheaper.
-* Solar panel output at 550mA is well within capacity of charger (1000mA) and battery (1079mA at 1/2C). 
-* Solar panel at 17 capacity factor (equivalent to 4 hours at peak power) is 13Wh/day that is 50% more than needed to charge battery in one day. 
+The second one looks better, but we haven’t tried it yet, and at €7.46 compared to €0.16 + €0.45 its unlikely to be a good value solution. 
+## Power Calculations
 
-This gives us a system that - even before power is optimized on the sensor - should take one day's sun, and give 3 days power. 
+ — TODO - REWORK THESE FROM SPREADSHEET
 
-  |   | Volts | mAmps | mW | Capacity Factor | mAh | mWH/day |  
--- | -- | -- | -- | -- | -- | -- | -- | --
-Solar panel | Out | 6 | 550 | 3300 | 0.17 |   | 13200 |  
-Charger | In | 5 | 1000 | 5000 |   |   |   | Input 4.4-6
-  | Out | 4.2 | 1000 | 4200 |   |   |   |  
-Battery | In | 4.2 | 1079 | 4533 |   | 2158 | 9065 | Presume charging at 1/2C
-  | Out | 3.7 | 7000 | 25900 |   | 2450 | 9065 |  
-Boost | In | 3.7 | 811 | 3000 |   |   |   | Vin=0.9-5V
-  |   | 5 | 600 | 3000 |   |   |   | Output current isn't specified on page
-Device |   | 5 | 24 | 120 | 1 |   | 2880 | Might not be good test
+## Resources
+* Power Reduction - the complementary task of reducing the power consumption.
+* Merge multiple other power docs  * Old https://github.com/mitra42/frugal-iot/wiki/Power-design
+* Power parts https://docs.google.com/document/d/1faN_vumoTHmv-0Opj_f0J7xLAWZ0DoM04XmMp7r3184/edit? - especially from bottom
 
-
-** Critique of the above is welcome **
