@@ -130,7 +130,9 @@ Solution 2 is almost the same, but uses the cheap USB charger.
 
 The costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
-Full Bill of Materials	
+#### Full Bill of Materials	
+
+TODO - link to parts
 
 | |Power 1|Power 2|
 |-|-----------------------|-----------------------------|
@@ -147,13 +149,15 @@ Full Bill of Materials
 
 #### Battery monitoring
 
-There is a nasty bug in mot chips/dev-boards where they behave badly as the voltage drops (sometimes called “brown out”) and if the power then comes back up the board may not recover without a full (manual) reset. In particular the RTC’s on ESP32’s can become corrupt and lose data/ 
+There is a nasty bug in most chips/dev-boards where they behave badly as the voltage drops (sometimes called “brown out”) and if the power then comes back up the board may not recover without a full (manual) reset. In particular the RTC’s on ESP32’s can become corrupt and lose data.
 
 The solution, in many, but not all, cases is to watch for the battery dropping, and as it gets low use significantly less power.   There is a function in the System_Power which is run before Radios or UART are turned on, which checks power, and goes immediately to deep sleep for a programable period (by default the same as the normal dee-sleep time).  In my experiments this makes the device remain functional (but not sending data) till the battery voltage rises, which is typically from solar in the morning. 
 
  If this happens regularly it is an indication that either the battery is too small to drive the device overnight, or the solar panel is too small (or positioned badly) to fully charge it each day. 
  
 In both prototypes, a lead from the positive side of the battery is brought out.  If you use different boards, check that the voltage across the battery is the same as that between the positive lead of the battery and the negative lead of the booster, which it will be if the Booster uses a common ground.
+
+This lead goes to a pin that can be `AnalogRead`, and a `Sensor_Battery` is added in `main.cpp`. The Voltage Divider is `2`.
 
 ### Other alternatives
 
@@ -169,6 +173,5 @@ The second one looks better, but we haven’t tried it yet, and at €7.46 compa
 
 ## Resources
 * Power Reduction - the complementary task of reducing the power consumption.
-* Merge multiple other power docs  * Old https://github.com/mitra42/frugal-iot/wiki/Power-design
-* Power parts https://docs.google.com/document/d/1faN_vumoTHmv-0Opj_f0J7xLAWZ0DoM04XmMp7r3184/edit? - especially from bottom
+* TODO Merge Power parts https://docs.google.com/document/d/1faN_vumoTHmv-0Opj_f0J7xLAWZ0DoM04XmMp7r3184/edit? - especially from bottom
 
