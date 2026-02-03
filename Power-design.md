@@ -133,8 +133,8 @@ The costs come out close enough that the most affordable solution will depend on
 Full Bill of Materials	
 
 | |Power 1|Power 2|
-| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|
 |-|-----------------------|-----------------------------|
+| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|
 |Pipe ends + Pipe|~1.34|~1.34|
 |Solar panel Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|
 |Battery holder 18650|0.45|0.45|
