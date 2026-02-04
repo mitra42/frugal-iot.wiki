@@ -4,7 +4,7 @@ Sonoff Basic switches are a great solution for basic power control - lights, fan
 
 They can be purchased online, I get them currently (Nov 2025) from about [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic.html), including shipping to Australia. 
 
-For other countries: Indonesia - plenty of suppliers on [Tokopedia](https://www.tokopedia.com/search?st=&q=sonoff basic r4); 
+For other countries: Indonesia - plenty of suppliers on Tokopedia: [~90k IDR](https://www.tokopedia.com/search?st=&q=sonoff basic r4); 
 
 Both the R2's and R4's work well. The main differences are.
 
