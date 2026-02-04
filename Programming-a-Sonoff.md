@@ -4,6 +4,8 @@ Sonoff Basic switches are a great solution for basic power control - lights, fan
 
 They can be purchased online, I get them currently (Nov 2025) from about [€4](https://www.aliexpress.com/w/wholesale-sonoff-basic.html), including shipping to Australia. 
 
+For other countries: Indonesia - plenty of suppliers on [Tokopedia](https://www.tokopedia.com/search?st=&q=sonoff basic r4); 
+
 Both the R2's and R4's work well. The main differences are.
 
 | | R2 | R4 | Notes |
@@ -40,7 +42,7 @@ But ... its not as simple as plugging a cable in.
 An FTDI programmer converts the signal from a USB port, to the levels needed for programming. 
 
 I used one I got on [AliExpress for about €1](https://www.aliexpress.com/item/1005007395673301.html), 
-others should work the same, but check the pinout matches, or adjust the cable accordingly. 
+others should work the same, but check the pinout matches, or adjust the cable accordingly. (Indonesia: tokopedia [17k5 IDR](https://www.tokopedia.com/arttechno/module-ft232rl-ftdi232-ft-232-rl-program-esp32-esp-32-cam-camera-arduino-prominii-sysmin-etc-usb-to-serial-ttl)
 
 Left to right: DTR RXD TXD 5V CTS GND
 
