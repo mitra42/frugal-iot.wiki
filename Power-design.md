@@ -20,7 +20,9 @@ If you can use a board with built in battery support, then this is the simplest 
 
 Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around [€3-5](https://www.aliexpress.com/item/1005007701773816.html) but shop around as prices change. Also see below, many of these boards do NOT match the specification on the site, though they may still be a good deal. 
 
-In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra parts needed for the S2 are about €1 (charger + booster)  So the overall solution with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
+Battery price depends mostly on the size of the batteery. are about €2-3 for either an 18650 plus holder; or one of the packaged remote-control batteries. 
+
+In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra power supply parts needed for the S2 are about €1 (charger + booster)  So the overall solution with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
 
 TODO add photo of C3 with panel + battery
 
