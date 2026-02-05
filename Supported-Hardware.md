@@ -34,6 +34,7 @@ Temperature & Humidity | SHT30 | see below | I2C
 Temperature & Humidity | SHT40 | see below | I2C
 Temperature & Humidity | DHT11 | €1.46 | OneWire
 Temperature & Humidity | DHT22 | €1.55 | OneWire
+Temperature | DS18B20 | €0.74 | OneWire
 Air Quality (TVOC, eCO2, AQI, Temp, Humidity) | ENS160+AHT21 | [€3.04](https://www.aliexpress.com/item/1005007487109675.html) | I2C
 Soil moisture (capacative) |   | [€0.74](https://www.aliexpress.com/item/1005007353966390.html) | Analog
 Light | BH1750 | [€1.28](https://www.aliexpress.com/item/1005004968867062.html) | I2C
@@ -52,8 +53,7 @@ So far I've tested and like - for different reasons - 3 SHT30 and 1 SHT40 sensor
 | SZHJW SHT30 | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
 | Protected SHT30 | [~€0.83 at 10x](https://www.aliexpress.com/item/1005004105448773.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall - multiple suppliers, shop around |
 | Protected SHT40 | [€1.56](https://www.aliexpress.com/item/1005009249847895.html) | 1 metre cable | 0x44 | Yes |  |
-
-I’m also going to try out some other ones in protective housing, and will report back.
+| Waterproof DS18B20 | [€0.74 at 10x](https://www.aliexpress.com/item/1005008024174225.html) | 1 meter cable | OneWire | Yes | Only does temperature, but waterproof |
 
 #### Next up: Not necessarily in this order:
 
