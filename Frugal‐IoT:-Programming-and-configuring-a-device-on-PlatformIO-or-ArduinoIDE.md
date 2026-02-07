@@ -1,5 +1,7 @@
 If you want to program and configure a device .... 
 
+## Programming the device
+
 The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
 
 The instructions for using them are quite different.  We recommend PlatformIO for most developers, but Arduino IDE is simpler, especially if you just want to flash an existing example to a device.   
@@ -10,7 +12,7 @@ Start with choosing what example you want to install.
 
 Notes below assume you picked the SHT temperature and humidity sensor, but instructions are the same for other sensors. 
 
-#### Flash an app on PlatformIO 
+### Flash an app on PlatformIO 
 * If anyone wants to create, or link to, a page on how to install PlatformIO please feel free to!
 * Home 🛖 icon at bottom left
 * `New Project`, when prompted select board - and `framework`=`arduino` though we'll override them later.
@@ -33,7 +35,8 @@ Notes below assume you picked the SHT temperature and humidity sensor, but instr
 On the `S2 mini` which we use for a number of projects, we have found new ones won't flash the first time. To fix this, push the "0" switch (not the one labeled `rst`) while plugging in the USB. We've seen this on two boards now, and after the first flash (holding the button) we never saw the problem again, and didn't need to hold the button. 
 
 
-#### Flash an app on Arduino IDE
+### Flash an app on Arduino IDE
+
 * If anyone wants to create, or link to, a page on how to install Arduino IDE (or edit this) please feel free to!
 * If you haven't already done so, go to `Settings` > `Additional Board Manager`
   * Add `http://arduino.esp8266.com/stable/package_esp8266com_index.json,https://espressif.github.io/arduino-esp32/package_esp32_index.json`
@@ -51,7 +54,7 @@ On the `S2 mini` which we use for a number of projects, we have found new ones w
 * `→`(top left) and it should flash
 * Click the "O-" Serial Monitor icon to see the debugging
 
-#### Configuring your device
+## Configuring your device
 
 Your device should be live now, and you'll be watching it initialize and try (and fail) to connect to WiFi. 
 
@@ -65,7 +68,7 @@ Your device should be live now, and you'll be watching it initialize and try (an
 * Give your device a short name, and a longer description
 * Hit `SAVE` - the portal should say `Settings Updated`
 
-#### Accessing the User Interface
+## Accessing the User Interface
 
 * Connect your phone|laptop to your regular WiFi
 * Navigate to [text](https://frugaliot.naturalinnovation.org/)](https://frugaliot.naturalinnovation.org/)and choose `dashboard`
