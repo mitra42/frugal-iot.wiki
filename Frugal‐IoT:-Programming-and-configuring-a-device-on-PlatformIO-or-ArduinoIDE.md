@@ -85,6 +85,30 @@ Your device should be live now, and you'll be watching it initialize and try (an
 * Once its been operating for a day, you can click `⬅︎` to get older data (one click per day).
 <img width="506" height="224" alt="image" src="https://github.com/user-attachments/assets/ea0107cc-e182-42e6-8801-d09264850ed2" />
 
+### Add to your home screen
+
+The interface works better, when its accessed directly rather than the browser. You can add it as a web app on both iPhone and Android. 
+
+#### On iPhone
+
+1 | 2 | 3 | 4 | 5 |
+--|---|---|---|---|
+<img width="144" height="316" alt="screenshot login" src="https://github.com/user-attachments/assets/7e5e731b-1bf7-4803-bdc1-c81ffc7d99bb" />|<img width="144" height="316" alt="screenshot dash" src="https://github.com/user-attachments/assets/67cf5a46-cb6e-4912-a2d1-79e4c7ebdaae" />|<img width="144" height="316" alt="screenshot share" src="https://github.com/user-attachments/assets/b138c88d-0000-47c1-bd35-de312ccfffbd" />|<img width="144" height="316" alt="screenshot share 2" src="https://github.com/user-attachments/assets/4c98b5ac-12e4-4f55-a921-883e6a04c2c0" />|<img width="144" height="316" alt="screenshot name" src="https://github.com/user-attachments/assets/c795e961-d5f1-4af6-972a-ad41602ac520" />|
+585 * 1266
+
+* Access https://frugaliot.naturalinnovation.org, click on "Dashboard" and Login (or register, and then Login)
+* Click the `...` and then `Share`
+  * It *should* show the Frugal IoT logo, sometimes we just see a `F` icon, and think this is when not logged in. 
+* then `...` 
+* then `Add to Home Screen`
+* Enter a name and save it.
+
+#### On Android
+
+The process should be almost the same, but it would be great if someone could send us screen shots and step by step instructions.
+ 
+
+
 ### Getting help
 
 If you get stuck - please [open an issue on Github](https://www.github.com/mitra42/frugal-iot/issues/new). you will need an account, but its free. 
