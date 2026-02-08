@@ -1,4 +1,5 @@
-# NOTE THIS IS A WORK IN PROGRESS - JUST STARTED EDITING THIS AS OF 8 FEB 2026
+# NOTE THIS IS A WORK IN PROGRESS - AS OF 8 FEB 2026 IT IS FAIRLY COMPLETE, EXCEPT FOR PHOTOS
+
 # Building an Agriculture Sensor
 
 This document gives you an idea for how you could build a simple agriculture sensor. 
@@ -73,11 +74,29 @@ There are two complications which make the soldering tricky.
 b: The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
 a: The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
 
-https://www.aliexpress.com/item/1005006236993083.html
+I tried different two approaches.
+
+On the first prototype I soldered the sensors directly to the Lolin C3 Pico - this worked but:
+* fault-finding on the multi-wire joints was tricky.  
+* if something is faulty it is hard to isolate whether the problem is the sensor, the dev board, the code, or the wiring, 
+
+TODO - image needed
+
+On the second prototype I allowed parts to be isolated by adding a daughter board which is plugged into the dev board via a ribbon cable and has sockets for the 3 different sensors. 
+
+The challenge was making the daughter board, and again this was hard to fault find. 
+
+For my next prototype I am going to use strip board - I wanted to use it last time, but could not find any to purchase locally. Here is a source on [Ali Express](https://www.aliexpress.com/item/1005006236993083.html), and the image shows how each signal is a strip rather than individual holes, which is how most prototype boards work.
 
 ## Construction of power options
 
-Largely pointer to power 
+For the first prototype I used a Lolin C3 Pico, so the power is a small (RC aircraft) battery plugged directly into it. Check the polarity on the batteries it is not standardised. If your battery is wired the opposite way around then cables can be switched around, though its a little tricky.
+
+TODO make little video on editing a cable
+
+This prototype used a 5V plug in solar panel.
+
+The second prototype used a Lolin S2 mini, which does not have battery charging on board. This used a separate IoT power bank (not the same thing as a power bank for phones), see [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for instructions to build one. 
 
 ## Programming 
 
@@ -85,9 +104,18 @@ Copy/edit from SHT
 
 ### Configuration and installation
 
-Pointers to elsewhere 
+Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
+
+The example to clone for this sensor is examples/agri
+
+Check the pins in examples/agri/main.cpp and platform.ini match the pins where you have soldered your sensors (especially the I2C)
 
 ## Ways to adapt and expand this ....
 
 ### Controlling irrigation, etc
+
+An obvious use for this sensor is to pair it with a Sonoff and use that to control (mains powered) irrigation or a fan. If your irrigation is 12V then a relay board could be constructed but that will need a separate write up. (TODO)
+
 ### Data to Google Sheets
+
+While you can view data on the platform, it can also be sent to a Google Sheets. This works well, though it requires a minor step by Mitra until its integrated into admin. A write up is needed, but please prompt for it if this is something you want. (TODO)
