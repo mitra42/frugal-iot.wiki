@@ -174,6 +174,6 @@ The second one looks better, but we haven’t tried it yet, and at €7.46 compa
  — TODO - REWORK THESE FROM SPREADSHEET
 
 ## Resources
-* Power Reduction - the complementary task of reducing the power consumption.
+* [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction) - the complementary task of reducing the power consumption.
 * TODO Merge Power parts https://docs.google.com/document/d/1faN_vumoTHmv-0Opj_f0J7xLAWZ0DoM04XmMp7r3184/edit? - especially from bottom
 
