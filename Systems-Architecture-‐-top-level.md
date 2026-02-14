@@ -1,3 +1,5 @@
+# Frugal IoT - Systems Architecture - top level
+
 The basic architecture consists of:
 
 * Affordable sensor nodes based on off-the-shelf boards and sensor components.
