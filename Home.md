@@ -6,9 +6,9 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 
 ## High level documentation - read these first 
 * [A theory of change](https://github.com/mitra42/frugal-iot/wiki/A-theory-of-change)
-* [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level)
+* [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Systems-Architecture-%E2%80%90-top-level)
   * Including pointers to the github repos for each component. 
-* [Nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes) - how the sensor nodes work and the different parts of their design.
+* [Nodes](https://github.com/mitra42/frugal-iot/wiki/Nodes) - how the sensor nodes work and the different parts of their design.
 * [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) - understand what is currently supported.
 * [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
 * Updates - all the [News](https://github.com/mitra42/frugal-iot/wiki/News) as it happens.
@@ -18,19 +18,28 @@ Documentation is gradually being moved here from the [Google Drive](https://driv
 
 ### Device User - for people who want to use or build something developed by others.
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#build-a-) for how to flash a specific project e.g.:
+See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#build-a-) for how to flash a specific project e.g.:
 [Air Quality Sensor](https://github.com/mitra42/frugal-iot/wiki/Build-an-Air-Quality-sensor); 
 [Temperature and Humidity Sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor);
 [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor);
+[Agriculture sensor](https://github.com/mitra42/frugal-iot/wiki/Building-an-agriculture-sensor)
 or an off-the-shelf device like a Sonoff.
+
+* [Programming and configuring a device on PlatformIO or ArduinoIDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
 
 ### Device Developer - you want to add a sensor, or an actuator or build a custom device
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+
+* [Including support for a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor)
+
+The guide for [Ardunino IDE](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-Arduino-IDE-hints) may be useful, if you don't have access to the recommended PlatformIO.
 
 ### Frugal-IoT Developer - you want to contribute to the project at a core level
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+
+And [Debugging](https://github.com/mitra42/frugal-iot/wiki/Debugging)
 
 Then ... some deeper dives
 
@@ -41,6 +50,8 @@ Then ... some deeper dives
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 * [Power reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
 * [OTA - Over The Air updates](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update)
+* [Configuration](https://github.com/mitra42/frugal-iot/wiki/Configuration)
+* [Controls](https://github.com/mitra42/frugal-iot/wiki/Controls)
 
 
 
