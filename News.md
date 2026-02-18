@@ -3,17 +3,50 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+<!--
 ## Updates in this top group are not yet pushed to the latest library versions or server
 
 ... nothing currently, its all live
-
+-->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
+
+#### 16 Feb 2026 - Admin dashboard
+
+<img width="33%" height="437" alt="image" src="https://github.com/user-attachments/assets/e4695724-b7be-44bb-bcf0-c55e780ee500" />
+
+The admin dashboard is now live, the  allows Administrators to control who can access certain functions, in particular who can `OTAUPDATE` i.e. upload new versions to their devices. 
+
+#### 11 Feb 2026 - Working again on Arduino IDE
+
+All of the developers AFAIK are using PlatformIO, but I still here newbies wanting to use the simpler Arduino IDE. I ran some tests, and some of the recent code exploited features only on PlatformIO, especially application-wide `#define`. I built a python script (OK - confession, I used Claude to do so!) that builds a new platform.h file for each example, allowing them to compile properly on Arduino IDE. 
+
+If there are further problems on Arduino IDE, please raise a [new issue](https://github.com/mitra42/frugal-iot/issues/new), as without our attention drawn to it, we'll most likely miss them. 
+
+#### 7 Feb 2026 - Welcome new contributor Yousef Hindy - with a climate contro
+
+I want to welcome a new contributor - Yousef Hindy, he has added a climate control [`examples/climate`](https://github.com/mitra42/frugal-iot/tree/main/examples/climate) which demonstrates how someone can easily build their own control class, hook it to some inputs and outputs. 
+
+The contribution was particularly useful in surfacing some limitations in the ability of third parties to add elements which need new UI - still working on fixing that.
+
+#### 7 Feb 2026 - Mobile graphing
+
+<img width="39" height="20" alt="image" align="left" src="https://github.com/user-attachments/assets/17a935e0-36c3-4597-aed5-718f9e261543" />
+
+A new version fixes a problem with mobile graphing, where the graph was really small - its now quite usable, try it out! Click the graph icon on any value or values and watch the graph build. Click the fat left-arrow to get historical data.
+
+#### 4 Feb 2026 - Agriculture sensor.
+
+<img width="33%" alt="Agriculture Sensor in planter" src="https://github.com/user-attachments/assets/6257eca4-65b6-42d9-bef6-df99e3bc6ccb" />
+
+Building on some of the ideas from Graam Disha's Varta project, I've added [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri) which combines atmospheric temperature and humidity (SHT3x or SHT4x); Soil temperature (DS18B20) and Soil Moisture.  It can also test the battery voltage, as - in most cases - this will be deployed with solar and battery.
 
 #### 5 Jan 2026 - Progressive Web App
 
 Yash from SwayAlgo has added Progressive Web capability.  The website can now be saved to the home page on phones, and then run just like any other app. 
 
 On an iPhone - click the "..." then "Share" then"..." then "Add to Home Screen". You should see the new icon, and can open that directly in future.  
+
+On Android - it appears to be "Add to" then "Home Screen" 
 
 #### 4 Jan - Icon for Frugal-IoT 
 
