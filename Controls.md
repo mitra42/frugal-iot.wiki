@@ -57,7 +57,36 @@ Note that the `wired` connections are remembered in the `SPIFFS` file system, an
 
 ## Developing your own Control Class
 
-TODO - write this
+Lets say you want to build your own climate control system. With a bunch of sensors, and actuators (e.g. relay controlled fans & heaters). Including a number of Control_Hysteresis, and wiring them together, might not be sufficient or might add unwanted complexity. What is typically wanted is the ability to make decisions based on current, and possibly prior, data and then set outputs on this device on other. 
+
+Adding a custom Control class is the way to do this.  
+[`examples/climate`](https://github.com/mitra42/frugal-iot/tree/main/examples/climate)
+gives the basics.
+
+In your `main.cpp` or [`climate.ino`](https://github.com/mitra42/frugal-iot/blob/main/examples/climate/climate.ino) you'll see where the custom control is created, and wired to sensors and actuators. 
+
+Then in `climate.cpp`(https://github.com/mitra42/frugal-iot/blob/main/examples/climate/control_climate.cpp) you find the `constructor` 
+```
+Control_Climate::Control_Climate(const char* const id, const char* const name,
+  float temp_setpoint, float temp_hysteresis,
+  float humidity_setpoint, float humidity_hysteresis)
+```
+which takes some standardized parameters (id, name) and custom parameters. 
+
+It then creates the inputs  e.g. 
+```
+new INfloat(id, "temperature_now", "Temperature", temp_setpoint, 1, -40, 80, "black", true),
+```
+and outputs e.g.
+```
+new OUTbool(id, "temperature_out", "Heating", false, "black", true),
+```
+
+The key function needed is `act()`. 
+
+This function is called whenever any of the inputs have changed. 
+This is where any calculations are made, and can be as simple, or complex, as needed. 
+
 
 #### Adding to UX
 
@@ -66,3 +95,8 @@ TODO - write this
 ## Controls and buttons (as in examples/sonoff)
 
 TODO - write this
+
+## Time and Deep sleep for Controls
+
+TODO - relationship to Deep Sleep
+TODO - relationship to time
