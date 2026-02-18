@@ -12,7 +12,7 @@ A rolling log of news from Frugal IoT.
 
 #### 16 Feb 2026 - Admin dashboard
 
-<img width="33%" height="437" alt="image" src="https://github.com/user-attachments/assets/e4695724-b7be-44bb-bcf0-c55e780ee500" />
+<img width="33%" alt="image" src="https://github.com/user-attachments/assets/e4695724-b7be-44bb-bcf0-c55e780ee500" />
 
 The admin dashboard is now live, the  allows Administrators to control who can access certain functions, in particular who can `OTAUPDATE` i.e. upload new versions to their devices. 
 
