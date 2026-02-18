@@ -34,7 +34,7 @@ app1,     app,  ota_1,   0x1F0000,0x1E0000,
 spiffs,   data, spiffs,  0x3D0000,0x20000,
 coredump, data, coredump,0x3F0000,0x10000,
 ```
-I'm working from info at `https://www.reddit.com/r/esp32/comments/1gnlp9h/esp32s3_partition_tables_and_optimizing_memory/` and elsewhere. 
+I'm working from info at `https://www.reddit.com/r/esp32/comments/1gnlp9h/esp32s3_partition_tables_and_optimizing_memory/` and elsewhere. But it does not seem to work. 
 
 #### platform.h
 
