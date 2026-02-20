@@ -126,5 +126,5 @@ The graphs in the client read CSV files, as shown above, when displaying histori
 ### See also 
 
 * wiki
-  * [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level)
+  * [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Systems-Architecture-%E2%80%90-top-level)
   * Explanation of configuration files - TO BE WRITTEN
