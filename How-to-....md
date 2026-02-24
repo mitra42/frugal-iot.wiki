@@ -35,7 +35,7 @@ Absence of a link typically means the necessary document has not been written ye
 #### Administer the system**
  * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/How-to-...#how-to-add-an-organization)
  * [Add a project](https://github.com/mitra42/frugal-iot/wiki/How-to-...#adding-a-project)
- * Move device from one project to another - not yet possible without physical access [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
+ * [Move device from one project to another](https://github.com/mitra42/frugal-iot/wiki/How-to-...#moving-a-device-to-a-new-project)
 
 ## Longer answers - linked from above
 
@@ -90,5 +90,6 @@ If you have physical access follow the following steps - in order!
 * Access the device's captive portal - connect to it its WiFi
 * Change the project, make sure to get the new name EXACTLY right, it will be lower case and is the id, NOT the name of the project (e.g. "lotus" not "Lotus Ponds"
 * Restart the device - which you can do from the captive portal. 
+* Check anything that might be wired to this device - controls etc, they will need updating in the UX. 
 
-Note this is currently (Feb2026) being worked on to make it possible to do remotely, see [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
+Note this is currently (Feb2026) being worked on to make it possible to do without physical access to the device, see [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
