@@ -11,9 +11,9 @@ Absence of a link typically means the necessary document has not been written ye
   * [Temperature and Humidity Sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor)
   * [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor)
   * [WiFi relay - programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
-  * [Flashing any project to a device](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
+  * [Flashing any project to a device](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
 
-#### [Configuring almost anything](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Configuration)
+#### [Configuring almost anything](https://github.com/mitra42/frugal-iot/wiki/Configuration)
 
 #### Develop on devices
   * Selecting hardware: [list of supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware)
@@ -33,7 +33,7 @@ Absence of a link typically means the necessary document has not been written ye
   * [How to find or refer to one element of the system from others](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 
 #### Administer the system**
- * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-How-to-...#how-to-add-an-organization)
+ * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/How-to-...#how-to-add-an-organization)
 
 ## Longer answers - linked from above
 
