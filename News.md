@@ -10,6 +10,17 @@ A rolling log of news from Frugal IoT.
 -->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
+#### 24 Feb 2026 - Architectural change to configuration
+
+This won't be visible to anyone but developers, but now the Logger, Server, and Client all use the same configuration files, making adding new modules and topics for new sensors, controls etc easy.
+
+#### 23 Feb 2026 - Client improvements
+
+A few changes to the client including:
+
+* better graphing of boolean values make it clearer how, for example, your fan related to the temperature. 
+* displaying and changing the `manual` state of a Sonoff
+
 #### 16 Feb 2026 - Admin dashboard
 
 <img width="33%" alt="image" src="https://github.com/user-attachments/assets/e4695724-b7be-44bb-bcf0-c55e780ee500" />
