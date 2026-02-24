@@ -35,6 +35,7 @@ Absence of a link typically means the necessary document has not been written ye
 #### Administer the system**
  * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/How-to-...#how-to-add-an-organization)
  * [Add a project](https://github.com/mitra42/frugal-iot/wiki/How-to-...#adding-a-project)
+ * Move device from one project to another - not yet possible without physical access [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
 
 ## Longer answers - linked from above
 
@@ -74,10 +75,20 @@ Note: A longer name, and a description are likely to be required for organizatio
 
 #### Adding a project
 
-**Note this may be out of date, and almost certainly requires admin priviliges you don't have ! **
+** Last updated Feb 2026.**
+** Almost certainly requires admin priviliges you don't have! **
 
 This needs adding to the config file for the organization in `config.d`, this controls what gets logged about the project and also makes sure that the
 project shows up in the dropdown on `index.html`
 
 The config.d file doesn't appear in the git because it may contain private passwords for the mqtt broker so
 - for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
+
+#### Moving a device to a new project
+
+If you have physical access follow the following steps - in order! 
+* Access the device's captive portal - connect to it its WiFi
+* Change the project, make sure to get the new name EXACTLY right, it will be lower case and is the id, NOT the name of the project (e.g. "lotus" not "Lotus Ponds"
+* Restart the device - which you can do from the captive portal. 
+
+Note this is currently (Feb2026) being worked on to make it possible to do remotely, see [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
