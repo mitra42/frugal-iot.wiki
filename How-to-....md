@@ -34,6 +34,7 @@ Absence of a link typically means the necessary document has not been written ye
 
 #### Administer the system**
  * [Add an organization](https://github.com/mitra42/frugal-iot/wiki/How-to-...#how-to-add-an-organization)
+ * [Add a project](https://github.com/mitra42/frugal-iot/wiki/How-to-...#adding-a-project)
 
 ## Longer answers - linked from above
 
