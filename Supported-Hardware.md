@@ -9,6 +9,8 @@ Note that for most parts, we have listed a supplier - usually the one for the un
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | N | N | N | N | N | N |
 C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | Y | N | Y | Y | N | N |  
+C3 Supermini | [€1.47)[https://www.aliexpress.com/item/1005007729799179.html] | ESP32 | N | N | Y | N | N | N |
+SX C3 OLED | [€3.34)[https://www.aliexpress.com/item/1005008079598101.html] | ESP32 | N | N | ? | N | N | 0.42" |
 D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | N | Y | N | N | N | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | Y | Y | N | Y | N | N | (green) Add antenna for €0.53
 Node MCU Wroom32 | [€3.57](https://www.aliexpress.com/item/1005007050459447.html) [Rs343](https://robocraze.com/products/nodemcu-32-wifi-bluetooth-esp32-development-board30-pin?variant=42268194046176) | ESP32 | N | N | N | N | N | N | Tested by GDT
@@ -19,7 +21,7 @@ Heltec V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ES
 
 Which to choose ....
 
-* For absolute budget, go with the D1 Mini V4; 
+* For absolute budget, I would until recently have suggested D1 Mini V4, but C3 boards like the Supermini are edging them out. 
 * If WiFi range is the concern then the D1 Mini Pro V3 clone
 * If you need lots of ports then the S2 Mini V1
 * If you want the plug and play of a I2C port (for developing) I prefer the C3 Pico.
