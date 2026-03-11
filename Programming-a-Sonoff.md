@@ -83,8 +83,6 @@ In Australia we have a ground wire which I left intact and running behind the So
 
 ## Step 4: Test it
 
-<img width="587" alt="image" src="https://github.com/user-attachments/assets/368e6252-d3d5-4b99-9bda-db9fde18e3fa" />
-
 Connect a light, or similar to the extension cord. 
 
 The Sonoff should connect to your WiFi the same as any other Frugal IoT device, on your phone, open WiFi Settings and look for the sonoff's WiFi - should start esp32 for Sonoff R4 (or esp8266 for Sonoff R2). When you connect to it, a captive portal should pop up. Choose your wifi from the dropdown at the top - enter the password and click "Set WiFi". 
