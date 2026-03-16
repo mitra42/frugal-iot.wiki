@@ -10,6 +10,11 @@ A rolling log of news from Frugal IoT.
 -->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
+#### 5 March 2026 - New home page
+<img width="33%" alt="Frugal IoT new homepage" src="https://github.com/user-attachments/assets/2901d2d8-6f11-4bcd-b773-d1ec129c1a2d" />
+
+The ugly home page is now gone :-) Replaced by a more aesthetic design
+
 #### 24 Feb 2026 - Architectural change to configuration
 
 This won't be visible to anyone but developers, but now the Logger, Server, and Client all use the same configuration files, making adding new modules and topics for new sensors, controls etc easy.
