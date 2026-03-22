@@ -19,6 +19,7 @@ Bring cables out next to screws if box only screwed diagonal
 Pipes
 ABS boxes 
 Foam to pack
+[Velcro ties](https://www.aliexpress.com/item/1005007079368553.html)
 A collection of images I plan on writing about ...
 ![IMG_0249](https://github.com/user-attachments/assets/7ff56669-33ec-4092-9e9a-2563ad62039b)
 ![IMG_0250](https://github.com/user-attachments/assets/bf249fe0-ae83-4162-b0c1-8f26fbc5037a)
