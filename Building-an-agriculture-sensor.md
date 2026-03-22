@@ -71,17 +71,33 @@ Alternatively an external power bank - designed for IoT use, (not an off the she
 Its fairly straightforward to build one of these. 
 
 There are three complications which make the soldering tricky.
-a: The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
-b: The battery sensor needs a voltage divider, typically a pair of 100k resistors.
-c: The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
+1. The DS18b20 needs an approximate 4.7kΩ r1. esistor between 3.3V and data. Some have this already built in, but most do not. 
+1. The battery sensor needs a voltage divider, typically a pair of 100k resistors.
+1. The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
 
-I tried different three approaches.
+#### DS18b20 pullup resistor
+
+![DS18B20 pullup resistor](https://github.com/user-attachments/assets/79e14680-129d-4a21-a5ec-6a50a68cdf9d)
+
+The easiest way to add the pullup is inline while adding a plug on the sensor - the red line is positive, and yellow is data. A 4k7Ω resistor is recommended.
+
+#### Battery sensor Voltage divider
+
+![IMG_0079](https://github.com/user-attachments/assets/ba95594f-8995-4d41-8535-c6b034f7218b)
+
+For the voltage divider, the best place to put it is on the Input of the booster (not the output, which should always be 5V) because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
+
+### Four different approaches to prototypes
+
+#### Prototype 1
 
 On the first prototype I soldered the sensors directly to the Lolin C3 Pico - this worked but:
 * fault-finding on the multi-wire joints was tricky.  
 * if something is faulty it is hard to isolate whether the problem is the sensor, the dev board, the code, or the wiring, 
 
 TODO - image needed
+
+#### Prototype 2
 
 On the second prototype I allowed parts to be isolated by adding a daughter board which is plugged into the dev board via a ribbon cable and has sockets for the 3 different sensors. 
 
