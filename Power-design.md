@@ -175,6 +175,27 @@ The best place to put it is on the Input of the booster (not the output, which s
 
 This lead goes to a pin that can be `AnalogRead`, and a `configure_battery` is added in `main.cpp`. The Voltage Divider is `2`.
 
+### Wiring 
+
+![IMG_0256](https://github.com/user-attachments/assets/22d1cf82-c94c-43b8-9c90-7eae73290ff5)
+
+![IMG_0068](https://github.com/user-attachments/assets/6d0570d6-b71d-4f7d-8133-0e7a60ba2356)
+
+The wiring is the same for all three prototypes here. The main difference is that Prototype 2 has plugs on the charger, while the rest are just boards to solder to. 
+
+### Construction
+
+![IMG_0069](https://github.com/user-attachments/assets/63e74386-ac6d-4f42-93fa-1382bde287b7)
+
+The best way I have found to build these is to solder the charger, and booster together, and then use a [velcro cable](https://www.aliexpress.com/item/1005007079368553.html) to hold them together securely. This worked for both the battery holder (versions 1 and 2) and the ex-Vape battery. 
+
+I then put them in a piece of 40mm pipe with some foam to hold them in place. 
+![IMG_0070](https://github.com/user-attachments/assets/56d72c83-1fc8-4890-9704-19806c368318)
+
+Cut a notch in the pipe ends and the pipe for the wires to exit. 
+
+![IMG_0071](https://github.com/user-attachments/assets/4149726d-f2e0-4ba1-9a96-528ae8eb63c5)
+
 ### Other alternatives
 
 There are two power supply boards from Adafruit The [BQ25185](https://www.aliexpress.com/item/1005008650602873.html) solar charger+boost for €6.22 [Guide](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-bq25185-usb-dc-solar-charger-with-5v-boost-board.pdf) and [BQ25185](https://www.aliexpress.com/item/1005008651333781.html)
