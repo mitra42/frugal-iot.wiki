@@ -92,6 +92,8 @@ If I did this again, I would use strip board - I wanted to use it last time, but
 
 #### Prototype 3 
 
+[![Agri3 construction](https://github.com/user-attachments/assets/68513c7c-5181-4ad3-9468-52655ba4a577)](https://github.com/user-attachments/assets/0eeb6f6e-439b-46ae-b7e0-dcf7472201e3)
+
 The third prototype, on the C3 Super Mini, was the first one powering sensors from digital pins. The board had header pins already soldered to the board, I could add the equivalent socket to the sensors, BUT it was really hard to fit this into the box I had available, because it really wanted a box with more depth. 
 
 #### Prototype 4
