@@ -10,7 +10,7 @@ This version is appropriate for running in a garden, or somewhere else close to 
 
 Power is presumed to come from a small solar panel, though a simpler version could be powered from a USB power source.
 
-I have built two versions of this sensor, and will include photos of both, the sensor Graam Disha built as part of the Varta project is essentially the same.  The design is easy to adapt to different dev boards, enclosures etc.
+I have built four versions of this sensor so far, and will include photos of them, the sensor Graam Disha built as part of the Varta project is essentially the same.  The design is easy to adapt to different dev boards, enclosures etc.
 
 ## Construction of the sensor
 
@@ -44,11 +44,11 @@ Prices have almost doubled recently, shop around
 
 #### Soil Temperature
 
-You need a fully waterproog housing, as this will be inserted directly into the soil. These DS18B20 sensors are available from many suppliers, again - I recommend the sealed version on a cord. 
+You need a fully waterproof housing, as this will be inserted directly into the soil. These DS18B20 sensors are available from many suppliers, again - I recommend the sealed version on a cord. 
 
 #### Soil Moisture
 
-It is a little tricky to measure soil moisture, resistive sensors are available, but have a reputation of corroding rapidly.   I've used these capacitive sensors, but not yet for long enough to be sure of their longevity. 
+It is a little tricky to measure soil moisture, resistive sensors are available, but have a reputation of corroding rapidly.   I've used these capacitive sensors, but not yet for long enough to be sure of their longevity. Resistive sensors certainly last longer if only powered up when taking readings, and this may be the same for capacitive. 
 
 They work much better in some soils/materials than others, for example trying to use them in a compost pile (or BSF pile) was a complete failure. 
 
@@ -58,13 +58,15 @@ The sensors above require: an I2C port, or two digital pins; one digital pin for
 
 Because it will be solar powered it needs to use Deep Sleep, this works much better on ESP32 (any version) than on ESP8266 (any version).
 
-In addition, the requirement for two analog pins means you can't use the ESP8266. 
+The requirement for two analog pins means you can't use the ESP8266 which only has one analog.
+
+For better power response, it is better to power the sensors from digital pins, so that they can be powered down between readings. This requires at least one more digital pin, but connecting both positive and ground to pins dramatically simplifies the wiring. So a board with 6 more pins (for a total of 2 analog and 9 digital) is ideal. 
 
 Power choice also determines board choice.  
 
 An onboard battery works well, as power requirements are low since it will be in deep sleep most of the time. The only ESP32 board I know of (other than LoRa boards) is the C3 Pico for about [€5.50 each + €5](https://www.aliexpress.com/item/1005006753379252.html) so €6 at 10x.
 
-Alternatively an external power bank - designed for IoT use, (not an off the shelf one for charging phones), will work. See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design). Note that the power-bank design may actually be less expensive since it makes it possible to use almost any dev board. The prototype below uses the Lolin S2 [€1.50-€2](https://www.aliexpress.com/item/1005006863750804.html).  You just need to check your chosen board exposes 4 GPIO pins (or 2 plus an I2C connector). 
+Alternatively an external power bank - designed for IoT use, (not an off the shelf one for charging phones), will work. See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design). Note that the power-bank design may actually be less expensive since it makes it possible to use almost any dev board. The prototype below uses the Lolin S2 [€1.50-€2](https://www.aliexpress.com/item/1005006863750804.html). One of the prototypes was built using the minimalist [C3 SuperMini](https://www.aliexpress.com/item/1005006599545782.html) which also worked fine.
 
 ### Construction of dev + sensors
 
@@ -74,7 +76,7 @@ There are two complications which make the soldering tricky.
 b: The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
 a: The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
 
-I tried different two approaches.
+I tried different three approaches.
 
 On the first prototype I soldered the sensors directly to the Lolin C3 Pico - this worked but:
 * fault-finding on the multi-wire joints was tricky.  
@@ -86,7 +88,13 @@ On the second prototype I allowed parts to be isolated by adding a daughter boar
 
 The challenge was making the daughter board, and again this was hard to fault find. 
 
-For my next prototype I am going to use strip board - I wanted to use it last time, but could not find any to purchase locally. Here is a source on [Ali Express](https://www.aliexpress.com/item/1005006236993083.html), and the image shows how each signal is a strip rather than individual holes, which is how most prototype boards work.
+If I did this again, I would use strip board - I wanted to use it last time, but could not find any to purchase locally. Here is a source on [Ali Express](https://www.aliexpress.com/item/1005006236993083.html), and the image shows how each signal is a strip rather than individual holes, which is how most prototype boards work. Even better is [this pattern](https://www.aliexpress.com/item/1005004527118199.html) as the power pins are brought alongside sensor pins - you would get multiple daughters out of each $1 piece. 
+
+The third prototype, on the C3 Super Mini, was the first one powering sensors from digital pins. The board had header pins already soldered to the board, I could add the equivalent socket to the sensors, BUT it was really hard to fit this into the box I had available, because it really wanted a box with more depth. 
+
+For the fourth prototype, I wired female connectors directly to the board and the male connectors to the sensors. This works fine from a wiring perspective, but the challenge is that this adds a relatively stuff tail on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) 
+
+For my next prototype, I intent to go back to the idea of soldering sensors directly to the board, allowing much easier mounting in enclosures. With each sensor on separate power and ground pins, this should make it a lot more reliable. 
 
 ## Construction of power options
 
@@ -96,15 +104,17 @@ TODO make little video on editing a cable
 
 This prototype used a 5V plug in solar panel.
 
-The second prototype used a Lolin S2 mini, which does not have battery charging on board. This used a separate IoT power bank (not the same thing as a power bank for phones), see [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for instructions to build one. 
+Prototype 2 used a Lolin S2 mini, which does not have battery charging on board. This used a separate IoT power bank (not the same thing as a power bank for phones), see [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for instructions to build one. 
+
+Prototype 3 is USB powered, with no onboard battery.
+
+Prototype 4 has a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
 
 ## Programming 
 
-Copy/edit from SHT
-
 ### Configuration and installation
 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
+Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
 
 The example to clone for this sensor is examples/agri
 
