@@ -1,5 +1,3 @@
-# NOTE THIS IS A WORK IN PROGRESS - AS OF 8 FEB 2026 IT IS FAIRLY COMPLETE, EXCEPT FOR PHOTOS
-
 # Building an Agriculture Sensor
 
 This document gives you an idea for how you could build a simple agriculture sensor. 
@@ -72,9 +70,10 @@ Alternatively an external power bank - designed for IoT use, (not an off the she
 
 Its fairly straightforward to build one of these. 
 
-There are two complications which make the soldering tricky.
-b: The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
-a: The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
+There are three complications which make the soldering tricky.
+a: The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
+b: The battery sensor needs a voltage divider, typically a pair of 100k resistors.
+c: The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
 
 I tried different three approaches.
 
@@ -90,9 +89,17 @@ The challenge was making the daughter board, and again this was hard to fault fi
 
 If I did this again, I would use strip board - I wanted to use it last time, but could not find any to purchase locally. Here is a source on [Ali Express](https://www.aliexpress.com/item/1005006236993083.html), and the image shows how each signal is a strip rather than individual holes, which is how most prototype boards work. Even better is [this pattern](https://www.aliexpress.com/item/1005004527118199.html) as the power pins are brought alongside sensor pins - you would get multiple daughters out of each $1 piece. 
 
+
+#### Prototype 3 
+
 The third prototype, on the C3 Super Mini, was the first one powering sensors from digital pins. The board had header pins already soldered to the board, I could add the equivalent socket to the sensors, BUT it was really hard to fit this into the box I had available, because it really wanted a box with more depth. 
 
-For the fourth prototype, I wired female connectors directly to the board and the male connectors to the sensors. This works fine from a wiring perspective, but the challenge is that this adds a relatively stuff tail on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) 
+#### Prototype 4
+
+![IMG_0237](https://github.com/user-attachments/assets/e9fe37ad-e350-4a88-9cd2-c0343ec47784)
+
+I wired female connectors directly to the board and the male connectors to the sensors. This works fine from a wiring perspective, but the challenge is that this adds a relatively stuff tail on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) 
+
 
 For my next prototype, I intent to go back to the idea of soldering sensors directly to the board, allowing much easier mounting in enclosures. With each sensor on separate power and ground pins, this should make it a lot more reliable. 
 
