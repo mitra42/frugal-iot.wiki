@@ -93,7 +93,7 @@ For situations where the device will be driven only from USB - either from a plu
 
 ### Battery 
 
-Battery choices break down into two basic choices
+Battery choices break down into three basic choices
 
 #### 18650 
 
@@ -106,6 +106,10 @@ Cells range widely in price and are famously over-specified, I have been paying 
 The other alternative is the type of cell used for radio controlled devices. These are usually a bit more expensive (for the same capacity)  for example [€1.31 for 200mAH](https://www.aliexpress.com/item/32466174116.html), or [€1.97 for 2000mAh](https://www.aliexpress.com/item/1005009590723370.html)
 
 Where not much power is required, especially if using a dev board such as a Lolin C3 Pico, or the Lilygo LoRa boards, then one of these may be the right solution.
+
+#### salvaged batteries - e.g. from Vapes
+
+Disposable vapes are headed to landfill, usually with perfectly good Lithium batteries in them. I've cut open trashed vapes, and rescued the batteries. About 50% of them have been usable once recharged. The good thing is that they come with wires already attached, so do not need a battery holder. They are typically smaller capacity than an 18650, but for many applications - especially if using Deep Sleep - this should not matter. 
 
 ### Booster
 
@@ -122,7 +126,7 @@ I have been getting good results with this board, though I’d be happier if I h
 
 ## Prototype power banks
 
-Combining these, I have put together two power banks. 
+Combining these, I have put together three power banks. 
 
 I used a short piece of 40mm pipe with push-on caps as the enclosure, because larger ABS boxes (e.g. electrical junction boxes) were pricey, and a box long enough for a 18650 left a lot of wasted space. Offcuts of the pipe should be free, and the ends can be sourced from local plumbing supplies or [online e.g. AliExpress](https://www.aliexpress.com/item/1005009185005978.html)
 
@@ -132,22 +136,26 @@ Solution 2 is almost the same, but uses the cheap USB charger.
 
 The costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
+Solution 3 is the same as Solution 1, except uses an ex-Vape battery.
+
+Solution 3 is always going to be the cheapest, if you can source the old vapes, otherwise, the costs come out close enough that the most affordable solution will depend on which panels you can source. 
+
 #### Full Bill of Materials	
 
 TODO - link to parts
 
-| |Power 1|Power 2|
-|-|-----------------------|-----------------------------|
-| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|
-|Pipe ends + Pipe|~1.34|~1.34|
-|Solar panel Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|
-|Battery holder 18650|0.45|0.45|
-|Battery 18650 Note capacities vary and many cells do not match label capacity|1.64|1.64|
-|Booster - very fussy must be this one|0.45|0.45|
-|Charger 5v->Lithium|0.16| |
-|Charger CN3065 Solar->Lithium or voltage matched CN3791| |1.64|
-|Cables|~0.20|~0.20|
-|**Total**|$7.31|$8.12|
+| |Power 1|Power 2|Power 3|
+|-|-----------------------|-----------------------------|-------------|
+| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|for 5V-USB Solar panels|
+|Pipe ends + Pipe|~1.34|~1.34|~1.34|
+|Solar panel Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|3.07|
+|Battery holder 18650|0.45|0.45| |
+|Battery 18650 Note capacities vary and many cells do not match label capacity|1.64|1.64| |
+|Booster - very fussy must be this one|0.45|0.45|0.45|
+|Charger 5v->Lithium|0.16| |0.16|
+|Charger CN3065 Solar->Lithium or voltage matched CN3791| |1.64| |
+|Cables|~0.20|~0.20|~0.20
+|**Total**|$7.31|$8.12| |$5.26|
 
 #### Battery monitoring
 
@@ -159,7 +167,13 @@ The solution, in many, but not all, cases is to watch for the battery dropping, 
  
 In both prototypes, a lead from the positive side of the battery is brought out.  If you use different boards, check that the voltage across the battery is the same as that between the positive lead of the battery and the negative lead of the booster, which it will be if the Booster uses a common ground.
 
-This lead goes to a pin that can be `AnalogRead`, and a `Sensor_Battery` is added in `main.cpp`. The Voltage Divider is `2`.
+The board cannot measure 5V, so I always have it measure half this voltage, which requires a voltage divider.
+
+![IMG_0079](https://github.com/user-attachments/assets/ba95594f-8995-4d41-8535-c6b034f7218b)
+
+The best place to put it is on the Input of the booster (not the output, which should always be 5V) because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
+
+This lead goes to a pin that can be `AnalogRead`, and a `configure_battery` is added in `main.cpp`. The Voltage Divider is `2`.
 
 ### Other alternatives
 
