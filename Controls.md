@@ -3,7 +3,11 @@
 
 Frugal IoT intrinsically deals with the idea of a `Control`, an module that has `inputs`, `wired` to sensors, performs some calculations, and sets its `outputs` which are `wired` to actuators. 
 
-There are different levels of engagement with Controls.
+Some simple controls are included in the library, and in the examples, such as the Sonoff, allowing - without programming - to, for example deploy one device with a temperature sensor, and a Sonoff controlling a fan.
+
+Its relatively easy to build your own control logic and include in an app, whether that is controlling, or sensing on the same device or on others. 
+
+There are different levels of engagement with Controls, depending on whether you want to use a control or write your own. 
 
 ### Using a Control
 
@@ -15,7 +19,7 @@ To use this control, you can adjust the settings, so that for example when the v
 
 #### Hysteresis (or Hysterisis)
 
-A switch than turns on above 25, and off below 25, is not very useful, it can flicker on and off at the transition value.  This is particularly true if for example, the output turns on a fan, that immediately drops the temperature below 57 and turns off.  
+A switch that turns on above 25, and off below 25, is not very useful, as it will flicker on and off around the transition value.  This is particularly true if for example, the output turns on a fan, that immediately drops the temperature below 57 and turns off.  
 
 In practice, you want `Hysteresis`, e.g. a switch that turns on at 27, and off at 23, which is how room thermostats etc work.
 
@@ -47,12 +51,12 @@ Control_Hysterisis* cb = new Control_Hysterisis("Control_Hysterisis", "Control",
 
 // Add it to the `controls` so it will get messages etc
 frugal_iot.controls->add(cb);
-
+```
+It can either be wired to inputs or outputs in the app's code, or left to the user to change in the UI.
+```
 // Wire its output to the LED
 cb->outputs[0]->wireTo(frugal_iot.messages->setPath("ledbuiltin/on"));
 ```
-It can either be wired to inputs or outputs at this stage, or left to change in the UI.
-
 Note that the `wired` connections are remembered in the `SPIFFS` file system, and reloaded at boot, and also remembered on the MQTT server.
 
 ## Developing your own Control Class
@@ -85,12 +89,64 @@ new OUTbool(id, "temperature_out", "Heating", false, "black", true),
 The key function needed is `act()`. 
 
 This function is called whenever any of the inputs have changed. 
-This is where any calculations are made, and can be as simple, or complex, as needed. 
 
+This is where any calculations are made, and can be as simple, or complex, as needed. Typically it will look at the inputs, make a decision, and `set` an output.
+
+Usually, that is all that is needed, as the call to `set` will send the result wherever it is wired. 
 
 #### Adding to UX
 
-TODO - write this
+If you have a user defined control on a device, then the UX will do its best to display it. At startup, your device sends some configuration data to the server, and that will be used for a best-effort to display this. 
+
+There are ways to improve this "best-effort" display. 
+
+In the frugal-iot-server repo's [`schema`](https://github.com/mitra42/frugal-iot-server/tree/main/config.d/schema) directory is the UX definition of each module (A `control` is a `module`). 
+
+Typically a control is defined in terms of some already existing UX elements, so for example the `Control_Hysteresis` is defined as 
+```
+controlhysteresis:
+  name: Control
+  topics:
+    - leaf: now
+      leaf_from: controlfloat
+      name: Now
+    - leaf: greater
+      leaf_from: controlintoggle
+      name: Greater Than
+    - leaf: limit
+      leaf_from:  controlfloat
+      name: Limit
+    - leaf: hysterisis
+      leaf_from: controlfloat
+      name: Hysterisis
+      max:  100
+      wireable: false
+    - leaf: out
+      leaf_from: controlouttoggle
+      name: Out
+```
+Notice how `now` is defined in terms of `controlfloat` which is defined in [`topics.yaml`](https://github.com/mitra42/frugal-iot-server/blob/main/config.d/schema/topics.yaml) so `controlfloat` is defined as: 
+```
+controlfloat:
+  #[leaf, name] should be overridden
+  min:      0
+  max:      100
+  type:     float
+  display:  text
+  color:    black
+  wireable: true
+  rw:       w
+  retain:   true
+```
+In the modules.yaml file, we overrode the name and id of the field. 
+```
+    - leaf: now
+      leaf_from: controlfloat
+      name: Now
+```
+but we can also override other values such as its color, its range etc. Note that some of these values (such as `min` and `max`) are also defined on the device and will override the values in the UX. 
+
+If you have written your own control, feel free to submit a PR to add your control definition (or [open an issue](https://github.com/mitra42/frugal-iot-server/issues/new/choose) if you don't know how to submit a PR.
 
 ## Controls and buttons (as in examples/sonoff)
 
