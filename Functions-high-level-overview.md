@@ -52,25 +52,63 @@ Actuators; Sensors, Controls, Buttons, System
 in the code below, this e.g `Group::setup`
 
 * main::setup
-  * frugal_iot::pre_setup
-    * powercontroller->checkLevel() - if battery is low, immediate long sleep
-    * startSerial - start debug
-    * fs_LittleFS->pre_setup() - start file system
-    * powercontroller->pre_setup() - global power on e.g. on Lilygo
-    * _set "project" from FS - has to be super early_
-    * readConfigFromFS - just for frugal-iot module
+  * `frugal_iot::pre_setup`
+    * `powercontroller->checkLevel` - if battery is low, immediate long sleep
+    * `startSerial` - start debug
+    * `fs_LittleFS->pre_setup()` - start file system
+    * `powercontroller->pre_setup()` - global power on e.g. on Lilygo
+    * _set `project` from FS - has to be super early_
+    * `readConfigFromFS` - just for frugal-iot module
   * _configure mqtt & power & buttons & Loramesher & OLED_
   * _configure app specific things - sensors, actuators & controls_
-  * frugal_iot::setup
-    * Group::setup
-    * OTA::setup_after_mqtt_setup
+  * `frugal_iot::setup`
+    * Group::`setup`
+      * each module should, where appropriate
+        * `readConfigFromFS`
+        * power up and initialize sensor
+    * `OTA::setup_after_mqtt_setup`. 
 
-* wifi state machine when setting status to WL_CONNECTED
-  * frugal_iot::setup_after_wifi
-    * {time,mqtt,ota}.setup_after_wifi
+* wifi state machine when setting status to `WL_CONNECTED`
+  * `frugal_iot::setup_after_wifi`
+    * {time,mqtt,ota}.`setup_after_wifi`
 
 * mqtt when it connects
-  * frugal_iot::setup_after_mqtt
+  * `frugal_iot::setup_after_mqtt`
     * _loramesher gateway role_
 
+Loops are split into three concepts - `loop` which runs frequently, `periodic` running once per period (which if sleeping is once between sleeps), and 'infrequent` which is based on a timer, and could be more or less often than `periodic` 
 * main::loop
+  * ?periodic
+    * _app specific code_
+  * `frugal_iot.loop`
+    * ?periodic
+      * `periodically`
+        * Group:`periodically`
+      * `infrequently`
+        * Group `infrequently`
+    * Group::`loop`
+    * `maybe_sleep`
+      * `prepare` - should, but does not yet Group::`prepare`
+      * `sleep`
+      * `recover` - should, but does not yet Group::`recover`
+
+####Sleep
+
+In Light sleep, `prepare` turns things off, including power to the sensor, then `recover` undoes this. This should, but is not yet be pushed out to modules via Grouo::`prepare`
+
+Deep Sleep changes things a liitle as the `sleep` call never returns. It runs main::setup again, and System_Power::setup in the case of Deep Sleep calls recover
+
+#### Example from SHT sensor
+*constructor
+ * start I2C 
+ * create device from device library
+*setup
+ * `powerUp` - turn on power
+ * `Sensor_HT::setup` = `Sensor::setup`
+   * `readCongigFromFS`
+ * `sht->begin` - start sensor
+ * sht->requestData - TODO move this
+* periodically = `Sensor::periodically`
+  * readValidateConvertSet
+    * ...
+    * sht->requestData(); TODO move this
