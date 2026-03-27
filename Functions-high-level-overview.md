@@ -41,3 +41,36 @@ C.dispatchTwigAll|calls each INxxx & OUTxxx.dispatchLeaf then if changed C.act()
 C.act()|Makes state changes, the result of one or more messages being received, may call OUTxxx.set
 OUTxxx.set| see Outgoing sensor readings
 
+
+### Structure and Order
+
+This section is decoding the code to draw out the order things run.
+
+Many functions are run on each module. The order, defined by the order things are added is
+Actuators; Sensors, Controls, Buttons, System
+  and System is in the order: FS, Messages, WiFi, Power, Discovery, Watchdog, OTA, Lora, Captive, MQTT, 
+in the code below, this e.g `Group::setup`
+
+* main::setup
+  * frugal_iot::pre_setup
+    * powercontroller->checkLevel() - if battery is low, immediate long sleep
+    * startSerial - start debug
+    * fs_LittleFS->pre_setup() - start file system
+    * powercontroller->pre_setup() - global power on e.g. on Lilygo
+    * _set "project" from FS - has to be super early_
+    * readConfigFromFS - just for frugal-iot module
+  * _configure mqtt & power & buttons & Loramesher & OLED_
+  * _configure app specific things - sensors, actuators & controls_
+  * frugal_iot::setup
+    * Group::setup
+    * OTA::setup_after_mqtt_setup
+
+* wifi state machine when setting status to WL_CONNECTED
+  * frugal_iot::setup_after_wifi
+    * {time,mqtt,ota}.setup_after_wifi
+
+* mqtt when it connects
+  * frugal_iot::setup_after_mqtt
+    * _loramesher gateway role_
+
+* main::loop
