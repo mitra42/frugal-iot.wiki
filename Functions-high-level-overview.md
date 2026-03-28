@@ -92,7 +92,7 @@ Loops are split into three concepts - `loop` which runs frequently, `periodic` r
       * `sleep`
       * `recover` - should, but does not yet Group::`recover`
 
-####Sleep
+#### Sleep
 
 In Light sleep, `prepare` turns things off, including power to the sensor, then `recover` undoes this. This should, but is not yet be pushed out to modules via Grouo::`prepare`
 
@@ -102,13 +102,25 @@ Deep Sleep changes things a liitle as the `sleep` call never returns. It runs ma
 *constructor
  * start I2C 
  * create device from device library
-*setup
- * `powerUp` - turn on power
- * `Sensor_HT::setup` = `Sensor::setup`
-   * `readCongigFromFS`
- * `sht->begin` - start sensor
- * sht->requestData - TODO move this
+* setup
+  * `powerUp` - turn on power
+  * `Sensor_HT::setup` = `Sensor::setup`
+    * `readCongigFromFS`
+  * `sht->begin` - start sensor
+  * sht->requestData - TODO move this
 * periodically = `Sensor::periodically`
   * readValidateConvertSet
     * ...
     * sht->requestData(); TODO move this
+
+#### DS18B20
+
+* constructor
+* setup
+  * `Sensor_Float::setup` = `Sensor::setup`
+    * `readCongigFromFS`
+  * powerUp
+  * sensor begin and set resolution - not sure if this will be retained after power cycle during sleep
+* readFloat
+  * trigger & read
+
