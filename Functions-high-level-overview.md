@@ -88,9 +88,13 @@ Loops are split into three concepts - `loop` which runs frequently, `periodic` r
         * Group `infrequently`
     * Group::`loop`
     * `maybe_sleep`
-      * `prepare` - should, but does not yet Group::`prepare`
+      * `prepare`
+        * Group::`prepare`
+          * each sensor.`prepare` - turns off power
       * `sleep`
-      * `recover` - should, but does not yet Group::`recover`
+      * `recover`
+        * Group::`recover`
+          * each sensor.`recover` - turns on power
 
 #### Sleep
 
