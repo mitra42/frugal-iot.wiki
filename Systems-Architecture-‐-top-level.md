@@ -15,10 +15,10 @@ The basic architecture consists of:
 #### Nodes
 
 Typically either:
-a: an off the shelf development with off the shelf sensors attached in an ABC box. 
+a: an off the shelf development with off the shelf sensors attached in an ABS box. 
 b: A reprogrammed device - currently supporting Sonoff switches and Lilygo Higrow plant sensors
 
-More on Wiki: "[Frugal IoT - nodes](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Nodes)" 
+More on Wiki: "[Frugal IoT - nodes](https://github.com/mitra42/frugal-iot/wiki/Nodes)" 
 
 The code is on [github:mitra42/frugal-iot](https://github.com/mitra42/frugal-iot)
 
@@ -26,7 +26,7 @@ The code is on [github:mitra42/frugal-iot](https://github.com/mitra42/frugal-iot
 
 The concept is to support data connections locally, and allow a group of nodes to work better if the internet is intermittent. 
 
-No work has been done on it as of Oct 2025.
+No work has been done on it as of March 2026.
 
 #### Communications
 
