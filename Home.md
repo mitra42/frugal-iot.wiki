@@ -68,8 +68,6 @@ Then ... some deeper dives
 
 TO be written or ported from Google Drive - some may be obsolete
 * Other parts of the architecture - server; logger; local node etc
-* Google Drive: [Technology Stack](https://docs.google.com/document/d/14FOHuUMZuHnf1PeE9sVBv15mh5fos6r5PXVZBBVu26o)
-* Google Drive: [Technology Stack](https://docs.google.com/document/d/14FOHuUMZuHnf1PeE9sVBv15mh5fos6r5PXVZBBVu26o)
 * [How & where to add your own code](https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code)
 * [Pin usage for the D1 series](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-for-D1-compatible-boards-and-shields)
 * Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
