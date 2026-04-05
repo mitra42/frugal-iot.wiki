@@ -57,13 +57,13 @@ The trick with getting cost down, is always to use an existing enclosure - one c
 There are four likely communications modes for nodes. 
 
 * WiFi - either to an existing network, or bridged to the cloud via a WiFi/GSM Modem.
-* LoRaWan - via a Lora/GSM gateway
+* LoRa - via a LoRa/WiFi or LoRa/GSM gateway
 * GSM 
 * Offline - data transfer via SD card 
 
 WiFi is build into many dev boards and has been used for early tests. 
 
-LoRa is more reliable, uses less power, and has longer range, however the gateways are expensive - from €200-600 so can only be justified for projects over a wide range with lots of sensors. 
+LoRa is more reliable, uses less power, and has longer range, we are using LoRaMesher, which allows nodes to relay messages to an affordable LoRa/WiFi gateway,
 
 GSM may be appropriate for remote single sensors, but has not been tested yet.
 
