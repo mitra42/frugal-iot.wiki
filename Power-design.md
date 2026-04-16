@@ -1,7 +1,5 @@
 # Frugal IoT - power design
 
-TODO - add pictures of boards
-
 Power management is one of the key aspects of successful IoT design, along with the sensor, communications, and physical enclosure. 
 
 There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
@@ -23,8 +21,6 @@ Pair one of these boards with a solar panel that has a USB output for example, t
 Battery price depends mostly on the size of the battery. are about €2-3 for either an 18650 plus holder; or one of the packaged remote-control batteries. 
 
 In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra power supply parts needed for the S2 are about €1 (charger + booster)  So the overall solution (bekow) with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
-
-TODO add photo of C3 with panel + battery
 
 ## Powerbank for IoT
 
@@ -97,7 +93,7 @@ Battery choices break down into three basic choices
 
 #### 18650 
 
-This ubiquitous cell comes from many suppliers. While it sounds like a standard, it actually comes in different capacities, and many cells are not actually the capacity they are advertised at.    ** TODO Do the calculations - and note 3.7V v 4.2V  ** 
+This ubiquitous cell comes from many suppliers. While it sounds like a standard, it actually comes in different capacities, and many cells are not actually the capacity they are advertised at.  
 
 Cells range widely in price and are famously over-specified, I have been paying about €1.46 for cells that claim 9900mAh but are probably closer to 3500mAh! 
 
@@ -144,8 +140,6 @@ The costs come out close enough that the most affordable solution will depend on
 Solution 3 is always going to be the cheapest, if you can source the old vapes, otherwise, the costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
 #### Full Bill of Materials	
-
-TODO - link to parts
 
 | |Power 1|Power 2|Power 3|
 |-|-----------------------|-----------------------------|-------------|
@@ -231,5 +225,4 @@ The battery, rated at 200mAH will deliver 740mWH/day, this is more than we use B
 
 ## Resources
 * [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction) - the complementary task of reducing the power consumption.
-* TODO Merge Power parts https://docs.google.com/document/d/1faN_vumoTHmv-0Opj_f0J7xLAWZ0DoM04XmMp7r3184/edit? - especially from bottom
 
