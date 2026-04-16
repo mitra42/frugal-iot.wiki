@@ -164,9 +164,9 @@ TODO - link to parts
 
 There is a nasty bug in most chips/dev-boards where they behave badly as the voltage drops (sometimes called “brown out”) and if the power then comes back up the board may not recover without a full (manual) reset. In particular the RTC’s on ESP32’s can become corrupt and lose data.
 
-The solution, in many, but not all, cases is to watch for the battery dropping, and as it gets low use significantly less power.   There is a function in the System_Power which is run before Radios or UART are turned on, which checks power, and goes immediately to deep sleep for a programable period (by default the same as the normal dee-sleep time).  In my experiments this makes the device remain functional (but not sending data) till the battery voltage rises, which is typically from solar in the morning. 
+The solution, in many, but not all, cases is to watch for the battery dropping, and as it gets low, use significantly less power.   There is a function in the `System_Power` which is run before Radios or UART are turned on, which checks voltage, and goes immediately to deep sleep for a programmable period (by default the same as the normal deep-sleep time).  In my experiments this makes the device remain functional (but not sending data) till the battery voltage rises, which is typically when solar starts charging it in the morning. 
 
- If this happens regularly it is an indication that either the battery is too small to drive the device overnight, or the solar panel is too small (or positioned badly) to fully charge it each day. 
+If this happens regularly it is an indication that either the battery is too small to drive the device overnight, or the solar panel is too small (or positioned badly) to fully charge it each day. 
  
 In both prototypes, a lead from the positive side of the battery is brought out.  If you use different boards, check that the voltage across the battery is the same as that between the positive lead of the battery and the negative lead of the booster, which it will be if the Booster uses a common ground.
 
@@ -174,7 +174,7 @@ The board cannot measure 5V, so I always have it measure half this voltage, whic
 
 ![IMG_0079](https://github.com/user-attachments/assets/ba95594f-8995-4d41-8535-c6b034f7218b)
 
-The best place to put it is on the Input of the booster (not the output, which should always be 5V) because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
+The best place to put it is on the Input of the booster (not the output, which should always be 5V) and because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
 
 This lead goes to a pin that can be `AnalogRead`, and a `configure_battery` is added in `main.cpp`. The Voltage Divider is `2`.
 
@@ -207,9 +207,27 @@ There are two power supply boards from Adafruit The [BQ25185](https://www.aliexp
 They are similar but the first lacks a boost, requiring this as an extra, and have no advantages we can find over the €0.16 charger used above. It doesn’t even turn off the output when battery voltage drops, in fact the board refuses to charge this too-low battery, making the board close to useless. 
 
 The second one looks better, but we haven’t tried it yet, and at €7.46 compared to €0.16 + €0.45 its unlikely to be a good value solution. 
+
 ## Power Calculations
 
- — TODO - REWORK THESE FROM SPREADSHEET
+Its crucial to know you’ve got enough power, calculating is also a good way to NOT overspend on one part when another is the constraint. 
+Here are a simple set based on a test device running (Power_Deep, 300000,30000) i.e. 30 seconds every 5 minutes. 
+
+We measured power draw at 8mA when averaged over an hour.  
+
+  | Voltage | Current | Power | Time to power | Daily current | Daily Power |  
+-- | -- | -- | -- | -- | -- | -- | --
+  |  V | mA | mW | Hrs/Day | mAH/Day | mWH/Day |  
+Node | 5 | 8 | 40 | 12 | 96 | 480 |  
+Panel | 6 | 550 | 3300 | 4 | 2200 | 13200 |  
+Battery | 3.7 |   |   | 12 | 200 | 740 |  
+
+Calculations are done using milliWatts, not milliAmps as it is confusing when, for example a battery is 200mAH but that is at 3.7V, so once converted to 5V, that is 200*3.7/5 = 148 mAH delivered to the device (less, actually since the booster is not 100% efficient).
+
+This example shows that the device needs 480 mWH/day if, for 12 hours a day it is driven by the solar panel, and 12 hours by the battery.
+The solar panel is well above requirements, we could use a MUCH smaller panel. 
+
+The battery, rated at 200mAH will deliver 740mWH/day, this is more than we use BUT there will be inefficiencies so 2x is reasonable.
 
 ## Resources
 * [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction) - the complementary task of reducing the power consumption.
