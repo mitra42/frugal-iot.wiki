@@ -150,13 +150,13 @@ TODO - link to parts
 | |Power 1|Power 2|Power 3|
 |-|-----------------------|-----------------------------|-------------|
 | |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|for 5V-USB Solar panels|
-|Pipe ends + Pipe|~1.34|~1.34|~1.34|
-|Solar panel Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|3.07|
-|Battery holder 18650|0.45|0.45| |
+|[Pipe ends](https://www.aliexpress.com/item/1005009185005978.html) + Pipe|~1.34|~1.34|~1.34|
+|[Solar panel](https://www.aliexpress.com/item/1005009983374214.html) Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|3.07|
+|[Battery holder](https://www.aliexpress.com/item/32466174116.html) 18650|0.45|0.45| |
 |Battery 18650 Note capacities vary and many cells do not match label capacity|1.64|1.64| |
-|Booster - very fussy must be this one|0.45|0.45|0.45|
-|Charger 5v->Lithium|0.16| |0.16|
-|Charger CN3065 Solar->Lithium or voltage matched CN3791| |1.64| |
+|[Booster](https://www.aliexpress.com/item/1005007013856492.html) - very fussy must be this one|0.45|0.45|0.45|
+|[Charger](https://www.aliexpress.com/item/1005006610500821.html) 5v->Lithium|0.16| |0.16|
+|Charger [CN3065](https://www.aliexpress.com/item/1005006628444685.html) Solar->Lithium or voltage matched CN3791| |1.64| |
 |Cables|~0.20|~0.20|~0.20
 |**Total**|$7.31|$8.12|$5.26|
 
