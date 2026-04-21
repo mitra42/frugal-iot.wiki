@@ -68,12 +68,14 @@ Alternatively an external power bank - designed for IoT use, (not an off the she
 
 ### Construction of dev + sensors
 
+
+![IMG_0237](https://github.com/user-attachments/assets/e9fe37ad-e350-4a88-9cd2-c0343ec47784)
+
 Its fairly straightforward to build one of these. 
 
-There are three complications which make the soldering tricky.
+There are two complications which make the soldering tricky.
 1. The DS18b20 needs an approximate 4.7kΩ r1. esistor between 3.3V and data. Some have this already built in, but most do not. 
 1. The battery sensor needs a voltage divider, typically a pair of 100k resistors.
-1. The are multiple connections to 3.3V (I2C + One Wire + Resistor + Soil ) and to Ground (I2C + One Wire + Soil).
 
 #### DS18b20 pullup resistor
 
@@ -115,7 +117,7 @@ Prototype 2 used a Lolin S2 mini, which does not have battery charging on board.
 
 Prototype 3 is USB powered, with no onboard battery.
 
-Prototype 4 has a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
+Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
 
 ## Programming 
 
