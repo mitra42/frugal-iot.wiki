@@ -89,37 +89,19 @@ For the voltage divider, the best place to put it is on the Input of the booster
 
 ### Four different approaches to prototypes
 
-#### Prototype 1
+I went through anumber of designs, and will probably evolve it more, but this is the current version and is replicable enough to recommend others to try!
 
-On the first prototype I soldered the sensors directly to the Lolin C3 Pico - this worked but:
-* fault-finding on the multi-wire joints was tricky.  
-* if something is faulty it is hard to isolate whether the problem is the sensor, the dev board, the code, or the wiring, 
+The previous versions - and what to avoid:
 
-TODO - image needed
+1. Wires soldered direct to a Lolin C3 Pico - multiple wires on the 3v3 and Gnd where hard to debug
+1. Daughter board (proto board) attached by a ribbon, still hard to debug
+1. Powered sensors from digital pins, removed the debug challenges, but sensors plugged onto header pins on board, made it hard to fit in a low profile box. 
+1. Plug/socket on board BUT too much stiffness on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) so hard to enclose
+1. Sensors direct to board, as in the first, but now powering from digital pins.
+1. As #5, but with strain releaf on adjecent holes.
 
-#### Prototype 2
+<img width="640" height="527" alt="Prototype 5" src="https://github.com/user-attachments/assets/b82b664b-af77-4b7b-bbdd-e1d2bb64c618" />
 
-On the second prototype I allowed parts to be isolated by adding a daughter board which is plugged into the dev board via a ribbon cable and has sockets for the 3 different sensors. 
-
-The challenge was making the daughter board, and again this was hard to fault find. 
-
-If I did this again, I would use strip board - I wanted to use it last time, but could not find any to purchase locally. Here is a source on [Ali Express](https://www.aliexpress.com/item/1005006236993083.html), and the image shows how each signal is a strip rather than individual holes, which is how most prototype boards work. Even better is [this pattern](https://www.aliexpress.com/item/1005004527118199.html) as the power pins are brought alongside sensor pins - you would get multiple daughters out of each $1 piece. 
-
-
-#### Prototype 3 
-
-[![Agri3 construction](https://github.com/user-attachments/assets/68513c7c-5181-4ad3-9468-52655ba4a577)](https://github.com/user-attachments/assets/0eeb6f6e-439b-46ae-b7e0-dcf7472201e3)
-
-The third prototype, on the C3 Super Mini, was the first one powering sensors from digital pins. The board had header pins already soldered to the board, I could add the equivalent socket to the sensors, BUT it was really hard to fit this into the box I had available, because it really wanted a box with more depth. 
-
-#### Prototype 4
-
-![IMG_0237](https://github.com/user-attachments/assets/e9fe37ad-e350-4a88-9cd2-c0343ec47784)
-
-I wired female connectors directly to the board and the male connectors to the sensors. This works fine from a wiring perspective, but the challenge is that this adds a relatively stuff tail on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) 
-
-
-For my next prototype, I intent to go back to the idea of soldering sensors directly to the board, allowing much easier mounting in enclosures. With each sensor on separate power and ground pins, this should make it a lot more reliable. 
 
 ## Construction of power options
 
