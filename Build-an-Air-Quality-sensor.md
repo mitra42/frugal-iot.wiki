@@ -59,7 +59,7 @@ I obtained mine for €6.37 but they are currently on sale for €3.28 including
 
 Any box should work - depending on the physical situation of the sensor. I’ve been using Vange Moulding’s ABS boxes because ABS has some (though not perfect) UV resistance. For this project I use either [61x36x22mm at €0.31](https://www.aliexpress.com/item/1005008685113834.html) which has a mounting hole; or the same size box [without the mounting](https://www.aliexpress.com/item/1005006279556501.html). 
 
-If you want to mount the sensor inside the box, you'll need to experiment adding holes to get decent air flow, if you get good results, I would appreciate pictures. 
+The hard part is both protecting the sensor, while getting air-flow, holes in the enclosure may be sufficient for slowly changing values (e.g. hourly readings) but not for readings every minute.
 
 #### USB cable 
 
@@ -68,6 +68,8 @@ I leave a USB cable plugged into the device. You’ll want one that is data+powe
 #### USB power supply
 
 For the simplest project plug into a wall-mounted USB charger, any you have handy should work fine 
+
+See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for affordable solar powered solutions.
 
 ## Construction
 
