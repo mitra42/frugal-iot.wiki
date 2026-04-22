@@ -119,7 +119,8 @@ Prototype 2 used a Lolin S2 mini, which does not have battery charging on board.
 
 Prototype 3 is USB powered, with no onboard battery.
 
-Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
+Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine.
+ 
 <img width="481" height="640" alt="IMG_0261" src="https://github.com/user-attachments/assets/2eb4e37a-8f9a-4ef8-91cb-6fb0a574fad0" />
 
 
