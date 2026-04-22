@@ -68,6 +68,7 @@ An onboard battery works well, as power requirements are low since it will be in
 
 Alternatively an external power bank - designed for IoT use, (not an off the shelf one for charging phones), will work. See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design). Note that the power-bank design may actually be less expensive since it makes it possible to use almost any dev board. The prototype below uses the Lolin S2 [€1.50-€2](https://www.aliexpress.com/item/1005006863750804.html). One of the prototypes was built using the minimalist [C3 SuperMini](https://www.aliexpress.com/item/1005006599545782.html) which also worked fine.
 
+
 ### Construction of dev + sensors
 
 
@@ -119,6 +120,8 @@ Prototype 2 used a Lolin S2 mini, which does not have battery charging on board.
 Prototype 3 is USB powered, with no onboard battery.
 
 Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
+<img width="481" height="640" alt="IMG_0261" src="https://github.com/user-attachments/assets/2eb4e37a-8f9a-4ef8-91cb-6fb0a574fad0" />
+
 
 ## Enclosure
 
