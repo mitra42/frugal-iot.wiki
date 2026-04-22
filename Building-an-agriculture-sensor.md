@@ -2,6 +2,8 @@
 
 This document gives you an idea for how you could build a simple agriculture sensor. 
 
+<img width="462" height="640" alt="IMG_0314" src="https://github.com/user-attachments/assets/54a4ca77-29ed-4a6a-8099-c5deec1e62ef" />
+
 The sensor measures soil temperature & moisture; and ambient temperature & humidity; it should be trivial to add a light sensor. 
 
 This version is appropriate for running in a garden, or somewhere else close to infrastructure because it depends on WiFi, though it would also be possible to build using LoRa dev boards for more dispersed use cases (Mitra will help if you choose to try this). 
@@ -74,7 +76,7 @@ Alternatively an external power bank - designed for IoT use, (not an off the she
 Its fairly straightforward to build one of these. 
 
 There are two complications which make the soldering tricky.
-1. The DS18b20 needs an approximate 4.7kΩ r1. esistor between 3.3V and data. Some have this already built in, but most do not. 
+1. The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
 1. The battery sensor needs a voltage divider, typically a pair of 100k resistors.
 
 #### DS18b20 pullup resistor
@@ -102,8 +104,7 @@ The previous versions - and what to avoid:
 1. Sensors direct to board, as in the first, but now powering from digital pins.
 1. As #5, but with strain releaf on adjecent holes.
 
-<img width="640" height="527" alt="Prototype 5" src="https://github.com/user-attachments/assets/b82b664b-af77-4b7b-bbdd-e1d2bb64c618" />
-
+<img width="640" height="566" alt="IMG_0313" src="https://github.com/user-attachments/assets/ee92183c-e9eb-4e4d-8413-9e9387828c95" />
 
 ## Construction of power options
 
@@ -118,6 +119,12 @@ Prototype 2 used a Lolin S2 mini, which does not have battery charging on board.
 Prototype 3 is USB powered, with no onboard battery.
 
 Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine. 
+
+## Enclosure
+
+With an included battery, the most cost effective solution I have found is using plumbing pipe with end caps, they are easily available and avoid the cost of shipping which usually exceeds the cost of any box. 
+
+See the image above, in this particular case the end pipes were a little loose, and we added some tape.
 
 ## Programming 
 
