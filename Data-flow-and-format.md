@@ -123,6 +123,31 @@ The client (HTML, Javascript, CSS) subscribes to MQTT topics, as shown above, it
 ```
 The graphs in the client read CSV files, as shown above, when displaying historical data.
 
+### Flow of messages....
+
+TODO add a diagram
+
+* client changes a value - sends e.g. dev/lotus/esp32-1234/set/xx = yyy
+  * TODO check set messages with qos=1 retain=false
+* MQTT server relays this message when it sees the node next
+* Node receives and queues it:
+  * `System_MQTT::messageReceived()` -> `System_Messages::queueIncoming()` -> System_Messages.incoming
+* Queue sent to each module
+  * `System_Messages::dispatchIncomingQueued` -> `System_Message.dispatch` -> System_Frugal::dispatchTwig -> System_Group::dispatchTwig
+* Module processes, writes and echoes (as non-set)
+  * <module>::dispatchTwig -> System_Base::writeConfigToFSandEcho -> write to FS, and send dev/lotus/esp32-1234/xx=yy retain=true qos=1
+
+TODO also goes to logger
+
+TODO - cover
+* parameters
+* new reading from sensor
+* read from fs
+* restart server
+* restart device
+* loramesher up and down
+* loopback & captive
+
 ### See also 
 
 * wiki
