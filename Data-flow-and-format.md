@@ -129,24 +129,79 @@ TODO add a diagram
 
 * client changes a value - sends e.g. dev/lotus/esp32-1234/set/xx = yyy
   * TODO check set messages with qos=1 retain=false
-* MQTT server relays this message when it sees the node next
+* MQTT Broker passes to Logger
+* Logger currently stores in CSV, and sends to Forwarders, in future will ignore `set` messages
+* Broker relays this message when it sees the node next
 * Node receives and queues it:
   * `System_MQTT::messageReceived()` -> `System_Messages::queueIncoming()` -> System_Messages.incoming
 * Queue sent to each module
   * `System_Messages::dispatchIncomingQueued` -> `System_Message.dispatch` -> System_Frugal::dispatchTwig -> System_Group::dispatchTwig
 * Module processes, writes and echoes (as non-set)
-  * <module>::dispatchTwig -> System_Base::writeConfigToFSandEcho -> write to FS, and send dev/lotus/esp32-1234/xx=yy retain=true qos=1
+  * (module)::dispatchTwig -> System_Base::writeConfigToFSandEcho -> write to FS, and send dev/lotus/esp32-1234/xx=yy retain=true qos=1
+* System_Messages::send -> sendRemote & queueLoopback
+  * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message
+  * System_Messages::queueLoopback puts in incoming queue, handled as above, but note since `!isSet` will only be picked up by Controls wired to this topic
+* System_Messages::sendOutgoingQueued -> System_Message::queuedMessage 
+* System_Message::queuedMessage, sends via MQTT/WiFi or LoRaMesher to MQTT Broker
+* Broker retains it
+* Broker does NOT send it back to nodes as they are only subscribed to e.g. dev/lotus/esp32-1234/set/#
+* Broker sends it on to any connected UX clients which now has confirmation
+* TODO - expand detail of handling on client
+* Broker sends to logger
+* Logger stores in a file,
+* Logger passes to Forwarders
+* Forwarders e.g. Google Sheets or Firebase send to those outside apps
 
-TODO also goes to logger
+A new reading from a sensor
+* OUTxxx::set -> IO::send -> System_Messages::send
+* System_Messages::send ... see above
 
-TODO - cover
-* parameters
-* new reading from sensor
-* read from fs
-* restart server
-* restart device
-* loramesher up and down
-* loopback & captive
+Restart of device
+* Restart creates modules and calls readConfigFromFS and subscribe e.g. dev/lotus/esp32-1234/set/#
+* System_Base::readConfigFromFS -> (module)::dispatchTwig
+* (module)::dispatchTwig see above, note flagged as `isSet`
+* note this cause a message to be sent, and retained 
+* Subscription to set/# may get messages retained from broker (in future these should be !retain qos=1)
+* if those messages previously received will be same as stored on disk so not change anything
+
+Connection of client
+* subscribes to e.g. dev/lotus
+* gets config file and subscribes to nodes in it e.g. dev/lotus/esp32-1234/#
+* or sees discovery message e.g. dev/lotus/esp32-1234
+* Broker sends retained state which is used to populate UX
+
+Restart of Server & Logger
+* Shouldn't effect above except currentValue{} will be cleared and need repopulating as devices restart
+
+Deletion of MQTT Broker memory
+* removes all retained messages, 
+* nodes will have state stored on disk but will not resend to broker until restart
+* so broker will not send current state on new UX client connection.
+
+Captive portal
+* HTTP POST / with params like frugal_iot/name = "My device"
+* -> System_Messages::queueFromCaptive( set/frugal_iot/name = "My device")-> System_Messages::queue_incoming
+* see above
+
+Parameters e.g. set/sht/temperature/max=123
+* (module)::dispatchTwig -> (all OUT*)::dispatchLeaf
+* OUT*::dispatchLeaf -> OUT*::set and writeConfigToFS
+* OUT*::set -> IO::send -> System_Messages::send 
+* see above
+
+LoraMesher - upstream
+* System_Message::queuedMessage -> System_Loramesher::publish -> buildAndSend -> Loramesher::send
+* queued and sent inside LoraMesher
+* System_Loramesher::processReceivedPacket -> System_Messages::send
+* see above
+
+LoraMesher - downstream
+* System_Message::dispatch -> Frugal::dispatchPath -> 
+* System_Loramesher::dispatchPath checks if matches any subscription from node, if so -> relayDownstream -> buildAndSend -> 
+* Loramesher;:send -> queued and sent inside LoraMesher
+* System_Loramesher::processReceivedPacket -> System_Messages::queueIncoming
+* see above
+
 
 ### See also 
 
