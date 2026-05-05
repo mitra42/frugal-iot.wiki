@@ -163,6 +163,8 @@ Restart of device
 * note this cause a message to be sent, and retained 
 * Subscription to set/# may get messages retained from broker (in future these should be !retain qos=1)
 * if those messages previously received will be same as stored on disk so not change anything
+* Since doneFullAdvertise=false at start does a discovery ...
+* System_Discovery::infrequently -> fullAdvertise -> frugal_iot.discover -> (own name, description)+Group.discover -> (modules).discover -> own values + outputs/inputs.discover -> e.g. OUTint.discover -> send max and min + IO.discover -> send wired + color
 
 Connection of client
 * subscribes to e.g. dev/lotus
