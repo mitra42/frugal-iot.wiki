@@ -18,6 +18,7 @@ To be covered below:
 * Processors - including adding new ones
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
+* [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 
 ### Loops, periodic and infrequent 
 
