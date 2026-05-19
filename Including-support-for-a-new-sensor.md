@@ -93,6 +93,10 @@ void Sensor_BH1750::setup() {
 
 There is a function`readValidateCalibrateSet()` which follows the typical pattern, and if your sensor is simple you can override just the things unique to it - specifically 
 
+#### bool isConnected() 
+
+If the library has a way to tell if the sensor is connected then return true if connected else false. Default in System_Base returns true which really means we don't know. 
+
 #### float Sensor_Xyz::readFloat() or int Sensor_Xyz::readInt() or uint16_t Sensor_Xyz::readUint16()
 
 Read is overridden for almost all sensors, it should (usually) read the sensor and return a value of the same type (`float` or `uint16_t`) as your sensor will return.  Here's an example from `sensor_bh1750`.
