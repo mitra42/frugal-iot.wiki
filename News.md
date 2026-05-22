@@ -22,9 +22,15 @@ This is a great model scenario for Frugal-IoT, a locally identified need, and a 
 
 #### 14 May 2026 - Manor House tech for agroecology gathering
 
-Mitra presented today to an excellent gathering  on technology for agro-ecology organized by IDEMS and INODEMS in Kitale in North-East Kenya. The gathering brought together a select variety of practitioners from across Africa, and from NGO, activist, and government sectors, along with a few internationals. The gathering focused on issues such as how to effectively support farmers in under-resourced settings, on data sovereignty and on responsible use of AI. Mitra presented on Frugal IoT which generated a lot of interest. There are a couple of Kenyan developers now starting to experiment with Frugal IoT who I'll announce later. 
+Mitra presented today to an excellent gathering  on technology for agroecology organized by IDEMS and INODEMS in Kitale in North-East Kenya. The gathering brought together a select variety of practitioners from across Africa, and from NGO, activist, and government sectors, along with a few internationals. The gathering focused on issues such as how to effectively support farmers in under-resourced settings, on data sovereignty and on responsible use of AI. Mitra presented on Frugal IoT which generated a lot of interest. There are a couple of Kenyan developers now starting to experiment with Frugal IoT who I'll announce later. 
 
 Here's the [presentation](https://docs.google.com/presentation/d/1tKss5P7j9kcccj8IyUrATOYzi71bvyRgMlt8BhCgWNM/edit?usp=drive_link), though it would make more sense with the audio which wasn't recorded. 
+
+#### 1 May 2026 - new LoRaMesher integrated
+
+Jamie at LoRaMesher has been working on an improved version, that uses TDMA for a much more resilient mesh. We've collaborated closely with him to make sure it works well with Frugal IoT, which has a slightly different set of requirements to his test cases. 
+
+The 0.0.19 version of the Frugal IoT library now integrates a beta version of LoRaMesher 1.0.0 and will integrate the release version soon. It is noticeably better than previous LoRaMesher versions. 
 
 #### 5 March 2026 - New home page
 
