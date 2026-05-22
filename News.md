@@ -10,8 +10,25 @@ A rolling log of news from Frugal IoT.
 -->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
+#### 18 May 2026 - An example application in drying compost toilet waste 
+
+Mitra was in Kisumu Kenya to meet with KIYA as a potential application for Frugal IoT.  
+
+[KIYA](https://www.kiyainitiative.org/) take waste from compost toilets (the result of a successful WASH program by "Fresh Start" in the area). They dry the solid waste in a two-stage process, pyrolise it into biochar. They precipitate Struvite out of the liquid waste, and use it to charge the biochar with nutrients.  This is not well understood process, but it needs instrumentation to be both effective and safe, since they are dealing potentially with human pathogens. 
+
+We also identified a local technically capable partner [Fablab Winam](https://fablabwinam.org/) who have the skills necessary to build sensors and are already doing good work, for example with a smart waste bin. 
+
+This is a great model scenario for Frugal-IoT, a locally identified need, and a local technically capable partner.  Its still early days, but hopefully we can announce a first installed sensor soon. 
+
+#### 14 May 2026 - Manor House tech for agroecology gathering
+
+Mitra presented today to an excellent gathering  on technology for agro-ecology organized by IDEMS and INODEMS in Kitale in North-East Kenya. The gathering brought together a select variety of practitioners from across Africa, and from NGO, activist, and government sectors, along with a few internationals. The gathering focused on issues such as how to effectively support farmers in under-resourced settings, on data sovereignty and on responsible use of AI. Mitra presented on Frugal IoT which generated a lot of interest. There are a couple of Kenyan developers now starting to experiment with Frugal IoT who I'll announce later. 
+
+Here's the [presentation](https://docs.google.com/presentation/d/1tKss5P7j9kcccj8IyUrATOYzi71bvyRgMlt8BhCgWNM/edit?usp=drive_link), though it would make more sense with the audio which wasn't recorded. 
+
 #### 5 March 2026 - New home page
-<img width="33%" alt="Frugal IoT new homepage" src="https://github.com/user-attachments/assets/2901d2d8-6f11-4bcd-b773-d1ec129c1a2d" />
+
+<img width="195" height="147" alt="FrugalIot_home" src="https://github.com/user-attachments/assets/d6ad7bf6-a52a-4f1f-ba30-3f15cb55852b" />
 
 The ugly home page is now gone :-) Replaced by a more aesthetic design
 
