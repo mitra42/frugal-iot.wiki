@@ -9,7 +9,7 @@ Currently there is no particular order to these, I am just trying to bring docum
 To be covered below: 
 
 * System Architecture
-* Messages - the core of Frugal IoT
+* [Messages - the core of Frugal IoT](#messages---the-core-of-frugal-iot)
 * Naming - how messages are addressed
 * LoRa - how we'll handle longer range communications outside of WiFi range
 * Control - how parts are hooked together into control systems
@@ -26,7 +26,7 @@ To be covered below:
 
 
 ### Messages - the core of Frugal IoT
-(in progress, needs editing)
+
 * Messages are the core of Frugal IoT. 
 * All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
   - To-do: check for any exceptions and document here. 
