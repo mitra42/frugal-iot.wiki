@@ -38,9 +38,23 @@ To be covered below:
 * The messaging module then pulls each module to see if it can handle the message. 
 Each module checks for module-specific things, for example, names and/or description, and then polls each of its inputs and outputs to see if they can inform the message. 
 
-set
-LoRa packing
-LoRa gateway
+#### Set versus normal messages
+
+* Generally speaking, messages come in two variants: with or without a set. 
+* For example, `/dev/lotus/esp32-1234/set/temperature/max=100` this is an incoming message from the UX setting on this technology. 
+* After the module handles this, it will echo back `/dev/lotus/esp32-1234//temperature/max=100`
+
+#### The LoRa pathway
+
+* The LoRa pathway works slightly differently. 
+* The LoRa messages are just strings, so you cannot put an MQTT packet directly into it. 
+* Instead, a LoRa message is encoded with a leading byte that indicates the QoS and retain, then a string for the topic, a separator, and a string for the message. 
+
+#### LoRa gateway
+* Upstream (node to server) LoRa messages then arrive at a gateway, which packs them into a message structure and puts them in the outgoing message queue to go up to the MQTT server. 
+* Incoming messages from WiFi/MQTT are passed to the LoRa module the same as to any other module. 
+* If the LoRa module has recorded a subscription to that topic, then it turns the message into a LoRa string as above and sends it over LoRa.
+* At the receiving node, it's turned back from LoRa to a message again and then is queued to go through the same path as any other incoming message. 
 
 ### Loops, periodic and infrequent 
 
