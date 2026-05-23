@@ -4,6 +4,8 @@
 
 This document is intended to give a high level overview of some of the concepts in Frugal IoT for developers, so its a good place to start and there should be links to more detailed versions. 
 
+Currently there is no particular order to these, I am just trying to bring documentation together on concepts that in many cases bridge nodes, logger/server and client. 
+
 To be covered below: 
 
 * System Architecture
@@ -19,6 +21,26 @@ To be covered below:
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
+* Data Structures on Client
+* Graphing
+
+
+### Messages - the core of Frugal IoT
+(in progress, needs editing)
+* Messages are the core of Frugal IoT. 
+* All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
+  - To-do: check for any exceptions and document here. 
+* On the node, the messages are all run through the messages module. 
+* Outgoing messages are queued by the messaging model, which then decides whether it has a connection to Wi-Fi. In which case it's sent via Wi-Fi to the MQTT broker, or, if not, if it has a LoRa connection, it sends by LoRaMesher. In the future, this is where we'll add GSM service. 
+
+#### Incoming
+* Incoming messages are received either by the Wi-Fi MQTT interface or the LoRa interface and added to the queue in the messaging module. 
+* The messaging module then pulls each module to see if it can handle the message. 
+Each module checks for module-specific things, for example, names and/or description, and then polls each of its inputs and outputs to see if they can inform the message. 
+
+set
+LoRa packing
+LoRa gateway
 
 ### Loops, periodic and infrequent 
 
