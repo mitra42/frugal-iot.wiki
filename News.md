@@ -32,6 +32,12 @@ Jamie at LoRaMesher has been working on an improved version, that uses TDMA for 
 
 The 0.0.19 version of the Frugal IoT library now integrates a beta version of LoRaMesher 1.0.0 and will integrate the release version soon. It is noticeably better than previous LoRaMesher versions. 
 
+#### 19 April 2026 - Roll ups
+
+The node UI now shows what I call roll-ups, where the data from a module is simplified in its title. For example
+
+<img width="266" height="52" alt="image" src="https://github.com/user-attachments/assets/be3e3b51-f125-4c97-9c41-1b475bfcf8e6" />
+
 #### 5 March 2026 - New home page
 
 <img width="195" height="147" alt="FrugalIot_home" src="https://github.com/user-attachments/assets/d6ad7bf6-a52a-4f1f-ba30-3f15cb55852b" />
