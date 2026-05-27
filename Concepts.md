@@ -14,7 +14,6 @@ To be covered below:
 * LoRa - how we'll handle longer range communications outside of WiFi range
 * Control - how parts are hooked together into control systems
 * Back Data / Logging - how we keep track of, and serve, old data
-* File System - the node's disk storage - and other memory retention (broker, logger, RTC)
 * Interrupts
 * Power
 * Processors - including adding new ones
@@ -23,7 +22,8 @@ To be covered below:
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * Data Structures on Client
 * Graphing
-
+* State retention - Node File System; MQTT broker, logger, RTC
+* multilingual
 
 ### Messages - the core of Frugal IoT
 
@@ -69,5 +69,38 @@ In the definition of the
 * periodic() is run once for each period we define in the power setup so here it would be every 10 minutes. If we are sleeping, this is always once every time after we wake up 
 * infrequent()  is run every time the loop goes round but it should check a timer to see whether it should run. Generally avoid using the timers unless necessary. See System_Discovery::infrequently() for an example.
 
+### State retention - Node File System; MQTT broker, logger, RTC
 
+State is stored in several places in the system. Wherever it's stored, it is conceptually following the message naming scheme '/<org>/<project>/<device>/<module>/<leaf>[/<parameter>]' for its hierarchy. 
 
+`parameter` is optional, and in structures that cannot handle a variable number of fields the special parameter `value` is used for the value of the `leaf`.
+
+#### Node File System
+
+* Each node has its own file system in the `LittleFS` file format. 
+* (We previously used `SPIFFS`, and you might still find references to this). 
+* It's stored in a standard file hierarchy with the top level being the module, the next being the leaf, and the file name being the parameter or `value`. 
+* There is an exception where the directory `wifi` has files, each of which is the SSID of a WiFi network, and the content is the password.
+* This file system can be programmed if you're using platform I/O, and in particular I use this to store the Wi-Fi networks that I expect the node to encounter. 
+* Each module uses `readConfigFromFS()` to read its directory during the `setup()` process.
+* Incoming `set` messages, are written to the file system with `writeConfigToFS` so the state is retained
+
+#### MQTT broker
+
+* Most state change messages sent using `retain=true`, 
+* which means the broker will keep a mapping between topic and value. 
+* The node doesn't see these echoed back because it only subscribes to set messages. 
+* UX gets the full copy of the state from these messages, but it has subscribed to the node. 
+
+Currently, `set` messages are also sent with `retain=true`, but this is likely to change. THis currently means that on startup a node subscribes to `.../node/set/#` and gets these messages sent again, but since they should have previously been received and stored on disk, there is no impact on node state.
+
+#### logger - see back data
+
+* The logger stores messages that are flagged in the schema as loggable into CSV files. See `back data storage` above. 
+* The logger typically also stores the current state of each node, although there is currently no way to access this. 
+
+#### RTC
+
+* During deep sleep, the RAM memory is cleared. 
+* A few specific values that change frequently are stored in RTC memory, which survives deep sleep. 
+* Currently, this includes just the timers and the total amount of time that sleep has happened for. 
