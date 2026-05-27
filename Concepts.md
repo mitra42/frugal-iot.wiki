@@ -22,7 +22,7 @@ To be covered below:
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * Data Structures on Client
 * Graphing
-* State retention - Node File System; MQTT broker, logger, RTC
+* [State retention - Node File System; MQTT broker, logger, RTC](#state-retention---node-file-system-mqtt-broker-logger-rtc)
 * multilingual
 
 ### Messages - the core of Frugal IoT
@@ -80,23 +80,23 @@ State is stored in several places in the system. Wherever it's stored, it is con
 * Each node has its own file system in the `LittleFS` file format. 
 * (We previously used `SPIFFS`, and you might still find references to this). 
 * It's stored in a standard file hierarchy with the top level being the module, the next being the leaf, and the file name being the parameter or `value`. 
-* There is an exception where the directory `wifi` has files, each of which is the SSID of a WiFi network, and the content is the password.
+* There is an exception where the directory `wifi` has files, each of which is the SSID of a WiFi network, and the content is the password, e.g. `/wifi/myhome = secret`
 * This file system can be flashed if you're using `platformio`, and in particular I use this to store the Wi-Fi networks that I expect the node to encounter. 
 * Each module uses `readConfigFromFS()` to read its directory during the `setup()` process.
 * Incoming `set` messages, are written to the file system with `writeConfigToFS` so the state is retained
 
 #### MQTT broker
 
-* Most state change messages sent using `retain=true`, 
+* Most state change messages are sent using `retain=true`, 
 * which means the broker will keep a mapping between topic and value. 
-* The node doesn't see these echoed back because it only subscribes to set messages. 
-* UX gets the full copy of the state from these messages, but it has subscribed to the node. 
+* The node doesn't see these echoed back because it only subscribes to `set` messages. 
+* UX gets the full copy of the state from these messages, since it has subscribed to the `.../node/#`
 
-Currently, `set` messages are also sent with `retain=true`, but this is likely to change. THis currently means that on startup a node subscribes to `.../node/set/#` and gets these messages sent again, but since they should have previously been received and stored on disk, there is no impact on node state.
+Currently, `set` messages are also sent with `retain=true`, but this is likely to change. This currently means that on startup a node subscribes to `.../node/set/#` and gets these messages sent again, but since they should have previously been received and stored on disk, there is no impact on node state.
 
 #### logger - see back data
 
-* The logger stores messages that are flagged in the schema as loggable into CSV files. See `back data storage` above. 
+* The logger stores messages that are flagged in the `schema/modules.yaml` as`log=true` into CSV files. See `back data storage` above. 
 * The logger typically also stores the current state of each node, although there is currently no way to access this. 
 
 #### RTC
