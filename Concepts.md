@@ -81,7 +81,7 @@ State is stored in several places in the system. Wherever it's stored, it is con
 * (We previously used `SPIFFS`, and you might still find references to this). 
 * It's stored in a standard file hierarchy with the top level being the module, the next being the leaf, and the file name being the parameter or `value`. 
 * There is an exception where the directory `wifi` has files, each of which is the SSID of a WiFi network, and the content is the password.
-* This file system can be programmed if you're using platform I/O, and in particular I use this to store the Wi-Fi networks that I expect the node to encounter. 
+* This file system can be flashed if you're using `platformio`, and in particular I use this to store the Wi-Fi networks that I expect the node to encounter. 
 * Each module uses `readConfigFromFS()` to read its directory during the `setup()` process.
 * Incoming `set` messages, are written to the file system with `writeConfigToFS` so the state is retained
 
