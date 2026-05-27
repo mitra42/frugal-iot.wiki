@@ -71,7 +71,7 @@ In the definition of the
 
 ### State retention - Node File System; MQTT broker, logger, RTC
 
-State is stored in several places in the system. Wherever it's stored, it is conceptually following the message naming scheme '/<org>/<project>/<device>/<module>/<leaf>[/<parameter>]' for its hierarchy. 
+State is stored in several places in the system. Wherever it's stored, it is conceptually following the message naming scheme /`orgid`/`projectid`/`nodeid`/`moduleid`/`leaf`[/`parameter`] for its hierarchy. 
 
 `parameter` is optional, and in structures that cannot handle a variable number of fields the special parameter `value` is used for the value of the `leaf`.
 
