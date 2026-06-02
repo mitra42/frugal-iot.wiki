@@ -86,6 +86,12 @@ State is stored in several places in the system. Wherever it's stored, it is con
 * Each module uses `readConfigFromFS()` to read its directory during the `setup()` process.
 * Incoming `set` messages, are written to the file system with `writeConfigToFS` so the state is retained
 
+#### Server
+
+The server does not retain any state about nodes - though the Logger module it runs does. 
+It does retain state about cookies for logged in users. 
+Restarting the server clears this, so users have to login again.
+
 #### MQTT broker
 
 * Most state change messages are sent using `retain=true`, 
@@ -95,13 +101,24 @@ State is stored in several places in the system. Wherever it's stored, it is con
 
 Currently, `set` messages are also sent with `retain=true`, but this is likely to change. This currently means that on startup a node subscribes to `.../node/set/#` and gets these messages sent again, but since they should have previously been received and stored on disk, there is no impact on node state.
 
+Restarting the broker does NOT clear state, as its stored in a database, to remove it ...
+```
+pushd /var/lib/mosquitto
+service mosquitto stop. # Stop mosquitto first, so it writes out its status
+sudo rm mosquitto.db.save; sudo mv mosquitto.db mosquitto.db.save # Save a copy, just in ccase
+service mosquitto start # Start mosquitto, will recreate `.db` 
+service frugaliot restart # Reconnect to this mosquitto
+```
+
 #### logger - see back data
 
 * The logger stores messages that are flagged in the `schema/modules.yaml` as`log=true` into CSV files. See `back data storage` above. 
 * The logger typically also stores the current state of each node, although there is currently no way to access this. 
+* Restarting the logger loses that state, but it will reload when it connects to the MQTT server
 
 #### RTC
 
 * During deep sleep, the RAM memory is cleared. 
 * A few specific values that change frequently are stored in RTC memory, which survives deep sleep. 
 * Currently, this includes just the timers and the total amount of time that sleep has happened for. 
+* Power cycle clears this memory
