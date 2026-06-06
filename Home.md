@@ -47,6 +47,7 @@ Then ... some deeper dives
 * [Data flow and format](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format)
 * [How nodes/logger/server/broker/client find each other](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 * [File structure for nodes](https://github.com/mitra42/frugal-iot/wiki/File-structure)
+* [Pin usage on various dev boards](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards)
 * [Power design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 * [Power reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
 * [OTA - Over The Air updates](https://github.com/mitra42/frugal-iot/wiki/OTA-%E2%80%90-Over-The-Air-Update)
