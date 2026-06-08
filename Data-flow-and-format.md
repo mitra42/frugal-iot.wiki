@@ -125,7 +125,13 @@ The graphs in the client read CSV files, as shown above, when displaying histori
 
 ### Flow of messages....
 
-TODO add a diagram
+<img width="600" height="300" alt="diagram_1_mqtt_pipeline_v3" src="https://github.com/user-attachments/assets/9d83e51f-a392-454f-860d-a855658ccdfb" />
+
+And adding detail to the node
+
+<img width="600" height="548" alt="diagram_2_node_architecture_v3" src="https://github.com/user-attachments/assets/6c6bc26c-bf02-4def-a6f2-1e0ee00aa399" />
+
+
 
 * client changes a value - sends e.g. dev/lotus/esp32-1234/set/xx = yyy
   * TODO check set messages with qos=1 retain=false
