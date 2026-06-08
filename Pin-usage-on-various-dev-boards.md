@@ -28,4 +28,15 @@ I2C is SCL=D1/5 SDA=D2/4
 * SPI is SCK=2 MISO=3 MOSI=4 SS=5 so clashes with the GPIO Analog/Digital
 * LED = 7 and is multicolor
 
+#### Lolin S2 Mini
+
+This is my current favorite board, affordable and with lots of pins. 
+* Best for analog or digital are on 6,8,10,13,14,15 
+* also 7,9,11,12 but they are also used for SPI and I've seen issues on pin 11; 
+* also Digital but not analog on 28,37..44
+* ADC2 is shared with WiFi pins 16..19,21..24, so better not to use it 
+* I2C: SDA=33 SCL=35 (Other docs saying 13 & 14 are probably wrong)
+* avoid TX=39 RX=37 
+* avoid SPI 7,9,11,12 (other docs say 38..41 which are probably wrong)
+
 #### TODO add more boards - especially S2
