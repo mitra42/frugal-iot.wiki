@@ -1,7 +1,8 @@
 
-# DRAFT !! Frugal IoT - functions high level
+# Frugal IoT - functions high level
 
-This is a high level view of the functions that occur on lots of classes of Frugal IoT
+This is a high level view of the functions that occur on lots of classes of Frugal IoT. Its intentionally a summary that glosses over the details. 
+
 
 Abbreviations | Means
 --------------|-------
@@ -22,6 +23,8 @@ A.act()| Reads from INxxx.value etc and takes action (such as changing outputs)
 As for Actuators:
 
 mqtt.dispatch => (if isSet) Sensor.dispatchTwigAll -> s.dispatchTwig -> OUTxxx.dispatchLeaf but doesnt call act
+
+See also [Including support for a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor) for a breakdown of Sensor functions.
 
 #### Outgoing sensor readings
 
@@ -62,8 +65,8 @@ in the code below, this e.g `Group::setup`
   * _configure mqtt & power & buttons & Loramesher & OLED_
   * _configure app specific things - sensors, actuators & controls_
   * `frugal_iot::setup`
-    * Group::`setup`
-      * each module should, where appropriate
+    * Group::`setup` - runs for each group
+      * Module::`setup` - each module should, where appropriate  
         * `readConfigFromFS`
         * power up and initialize sensor
     * `OTA::setup_after_mqtt_setup`. 
@@ -78,14 +81,14 @@ in the code below, this e.g `Group::setup`
 
 Loops are split into three concepts - `loop` which runs frequently, `periodic` running once per period (which if sleeping is once between sleeps), and 'infrequent` which is based on a timer, and could be more or less often than `periodic` 
 * main::loop
-  * ?periodic
+  * - only run if `periodic` timer expired
     * _app specific code_
   * `frugal_iot.loop`
-    * ?periodic
+    * - only run if `periodic` timer expired
       * `periodically`
-        * Group:`periodically`
+        * Each Group::`periodically`
       * `infrequently`
-        * Group `infrequently`
+        * Each Group::`infrequently`
     * Group::`loop`
     * `maybe_sleep`
       * `prepare`
@@ -111,20 +114,9 @@ Deep Sleep changes things a liitle as the `sleep` call never returns. It runs ma
   * `Sensor_HT::setup` = `Sensor::setup`
     * `readCongigFromFS`
   * `sht->begin` - start sensor
-  * sht->requestData - TODO move this
+  * `sht->requestData` - dummy request as first reading usually wrong
 * periodically = `Sensor::periodically`
   * readValidateConvertSet
     * ...
-    * sht->requestData(); TODO move this
-
-#### DS18B20
-
-* constructor
-* setup
-  * `Sensor_Float::setup` = `Sensor::setup`
-    * `readCongigFromFS`
-  * powerUp
-  * sensor begin and set resolution - not sure if this will be retained after power cycle during sleep
-* readFloat
-  * trigger & read
+    * sht->requestData();
 
