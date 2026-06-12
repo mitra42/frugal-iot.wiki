@@ -54,19 +54,3 @@ Then ... some deeper dives
 * [Configuration](https://github.com/mitra42/frugal-iot/wiki/Configuration)
 * [Controls](https://github.com/mitra42/frugal-iot/wiki/Controls)
 
-
-
-
-## Stories, articles, updates etc. 
-
-* Google Drive: [Enabling low cost sensor networks](https://docs.google.com/document/d/1hOeTFgbbRpiKB_TN9R2a2KtBemCyeMDopw9q_b0-m2I) - the original white paper.
-* Google Drive: [First batch of prototypes](https://docs.google.com/document/d/1kNnfi0J3IAN-lO_gQQv339tNrJpA-Tbus36ZT2CSPWk)
-* Regular Updates: [December 2024](https://www.naturalinnovation.org/?id=3416); [March 2025](https://www.naturalinnovation.org/?id=3419); [September 2025](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-Update-September-2025);
-* Profiles of organizations and their needs 
-* [Who else is doing interesting stuff relevant to Frugal IoT](https://docs.google.com/document/d/12s8VLSPirDKpUOIWLY2na792cmqfA4maqb0Wm8ItTmk)
-
-## OBSOLETE DOCS THAT NEED UPDATING
-
-TO be written or ported from Google Drive - some may be obsolete
-* Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
-* [Functions high level overview](https://github.com/mitra42/frugal-iot/wiki/Functions-high-level-overview)
