@@ -68,7 +68,5 @@ Then ... some deeper dives
 ## OBSOLETE DOCS THAT NEED UPDATING
 
 TO be written or ported from Google Drive - some may be obsolete
-* Other parts of the architecture - server; logger; local node etc
-* [How & where to add your own code](https://github.com/mitra42/frugal-iot/wiki/Including-your-own-code)
 * Google Drive: [Development plan for the Sensor Nodes](https://docs.google.com/document/d/1WYyJVIf0C_o3kLItPGr6FdfdUds3jvk-vCcCcStiPd0)
 * [Functions high level overview](https://github.com/mitra42/frugal-iot/wiki/Functions-high-level-overview)
