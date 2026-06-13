@@ -15,10 +15,10 @@ D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | E
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | 16M/160K | Y | Y | N | Y | N | N | (green) Add antenna for €0.53
 Node MCU Wroom32 | [€3.57](https://www.aliexpress.com/item/1005007050459447.html) [Rs343](https://robocraze.com/products/nodemcu-32-wifi-bluetooth-esp32-development-board30-pin?variant=42268194046176) | ESP32 | 4M/520K | N | N | N | N | N | N | Tested by GDT
 S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | ESP32 S2| 4M/320K/2M | N | N | N | N | N | N | Lots of GPIO (including A2D and D2A)
-Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| 4M/512K/2M | Y | Y | N | Y | Y | Y | 
-Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 (S3?)| 4M/520k/? | Y | Y | N | Y | Y | Y | 
-Lilygo Tbeam| [??](???) | ESP32 S3 | ? | Y | Y | N | Y | 1.3" | Y | GPS - unsure which model tested
-Heltec V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ESP32 S3| 8M/512K++? | N | Y | N | Y | Y | Y | Has a really nice case
+Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| 4M/512K/2M | Y | Y | N | Y | Y | 0.96" 128x64 | 
+Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 (S3?)| 4M/520k/? | Y | Y | N | Y | Y | 0.96" 128x64 | 
+Lilygo Tbeam| [??](???) | ESP32 S3 | ? | Y | Y | N | Y | Y | 1.3" | Oled depends on model; has GPS - unsure which model tested
+Heltec V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ESP32 S3| 8M/512K++? | N | Y | N | Y | Y | 0.96" 128x64 | Has a really nice case
 
 Which to choose ....
 
