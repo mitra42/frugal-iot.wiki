@@ -3,6 +3,10 @@
 A rolling log of news from Frugal IoT. 
 (Note some of the more recent developments might not yet be in current release) 
 
+#### 13 Jun - Support a carousel of displays
+
+Added a simple structure `control_carousel` which, when hooked to a button and two alternative displays will cycle through them, for example I have a Heltec device setup with the default display being the temperature and humidity from another device, but pushing the button switches to the Loramesher debug display. 
+
 <!--
 ## Updates in this top group are not yet pushed to the latest library versions or server
 
