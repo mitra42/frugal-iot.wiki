@@ -9,6 +9,8 @@ This is a, hopefully, simple guide to building, configuring, and using, a simple
 
 Its primary limitations is that it requires WiFi and USB power, there will be other solutions without those constraints. 
 
+In particular - look at [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design)
+
 With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 * Parts needed
@@ -19,15 +21,15 @@ With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 ## Parts needed (details below)
 
-| Part             |Typical cost|
-|------------------|------------|
-| Dev board        | €1.76-4.07 |
-| SHT30 sensor     | €0.90-2.67 |
-| Enclosure        | €0.31      |
-| USB cable        | €0.80      |
-| USB Power supply | €0.50      |
-| ================ | ========== |
-| Total.           | €4.27-8.34 | 
+| Part                      |Typical cost|
+|---------------------------|------------|
+| Dev board                 | €1.76-4.07 |
+| SHT30 or SHT4x sensor     | €0.90-2.67 |
+| Enclosure                 | €0.31      |
+| USB cable                 | €0.80      |
+| USB Power supply          | €0.50      |
+| ========================= | ========== |
+| Total.                    | €4.27-8.34 | 
 
 ## Tools needed 
 
@@ -43,21 +45,26 @@ My current favourite is the D1 mini Pro v4, there are a number of boards calling
 
 See the full list in [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware), which also has suggestions on which board to choose for which use. I have built almost identical sensors using the D1 mini V0 and V4 boards; and the C3 pico and S2 mini and the D1 pro V2 (which needs a larger box).
 
-#### SHT30 Sensor
+#### SHT30 or SHT4x Sensor
 
-The SHT30 is ubiquitous and comes in a lot of different forms.
+The SHT3x & SHT4x sensors are ubiquitous and come in a lot of different forms
 
-Most sensors come with a default address, and a way to change that to something different. 0x44 and 0x45 are both common.
+Most sensors come with a default address of 0x44, though some of the D1 Shield boards come as 0x45, but these are also more expensive for no good reason.
 
-So far I've tested and like - for different reasons - 3 SHT30 sensors.
+So far I've tested and like - for different reasons - a number of SHT3x and SHT4x sensors. Unless its for use in a protected environment, I typically pick one of the Deeley, or similar, sensors on a 1M cord. 
+
+<img width="293" height="183" alt="image" src="https://github.com/user-attachments/assets/711f05bb-4558-45b2-8664-91551ba382b9" />
 
 | Sensor | Purchase | Connection | I2C Addr | Protected | Notes |
 |--------|----------|------------|----------|-----------|-------|
-| [Lolin shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
 | SZHJW  | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
 | Deeley | [~€2.67 at 10x](https://www.aliexpress.com/item/1005008100316660.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall |
 
-I’m also going to try out some other ones in protective housing, and will report back.
+There is a longer list at [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware#sht---temperature-and-humidity-sensors). 
+
+The difference between different models is for the temperature range they support. For most (atmospheric temp/humidity) they all work, but check the specifications if pushing the limits either hot or cold. 
+
+Note, for some reason, the SHT series are in fairly short supply, so prices vary a lot. 
 
 #### Enclosure
 
@@ -71,11 +78,15 @@ I leave a USB cable plugged into the device. You’ll want one that is data+powe
 
 For the simplest project plug into a wall-mounted USB charger, any you have handy should work fine 
 
+#### Solar and battery power
+
+See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) if you want to power with solar and a battery. 
+
 ## Construction
 
 #### Enclosure preparation
 
-The box needs three cutouts.
+If you use the ABS box, then it needs three cutouts.
 * A notch for the USB cable to exit through, I cut a small notch in the box, and then cut back the lip of the lid.  I use a box-cutter heated over a gas burner, but it can also be done cold. 
 * A tiny notch in the opposite end for the SHT30 cable, again cut back the lip of the lid. 
 * A hole for the antenna - select a drill just slightly larger than the screw shaft.
@@ -87,12 +98,12 @@ The box needs three cutouts.
 
 The SHT has to be connected by 4 wires to the dev board as in the following table. The actual pins on the SHT30 varies depending on which you use, but are always labeled. 
 
-| SHT30 | D1 Mini Pro | 
-|--------|-------------|
-| 3V3.   | 3.3V | 
-| GND    | GND  |
-| SCL    | D1   |
-| SDA    | D2   |
+| SHT30  | D1 Mini Pro | or S2 mini |
+|--------|-------------|------------|
+| 3V3.   | 3.3V        | 3v3        |
+| GND    | GND         | GND        |
+| SCL    | D1          | 35         |
+| SDA    | D2          | 33         |
 
 
 It may not be necessary but notice how I use adjacent holes for strain relief. 
@@ -116,6 +127,18 @@ The parts fit together as in the photo.
 
 ### Programming. 
 Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
+
+### Trouble shooting
+
+I see a number of common mistakes (and have made all of them myself).
+
+First thing is to recompile while defining `-D SENSOR_SHT_DEBUG` then watching the terminal. Unfortunately the most common three issues all look the same in the console i.e. no response from the sensor. 
+
+* Forgetting to `-D SENSOR_SHT4x`. While if you have any of the SHT_3x the library will detect which it is, it cannot spot the SHT_4x so this has to be defined in your platformio.ini 
+
+* Wrong wiring. The documentation is often not clear, and there are almost identical products with different wires. If you reverse SCL and SDA you will get no data.
+
+* Bad wiring. Check and recheck the connections, and dab with the soldering iron if unsure. 
 
 ### Getting help
 
