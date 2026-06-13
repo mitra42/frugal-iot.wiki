@@ -10,6 +10,20 @@ A rolling log of news from Frugal IoT.
 -->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
+#### 6 Jun - Power management improvements
+
+There have been some significant improvements to power usage, most sensors now allow for the definition of power pins, so that the sensor can be powered up before the reading is taken and then powered down after. Especially in "deep sleep" this significantly reduces consumption. 
+
+Adding this should be as easy as for example defining in `platformio.ini`
+```
+    -D SENSOR_SHT_POWER0_PIN=38
+    -D SENSOR_SHT_POWER3v3_PIN=21
+```
+Not all the examples are updated to do this, but wee `examples/agri` for the most complete example.
+
+In addition, there is now a battery sensing component to power management. When a device powers up (for example, from deep sleep), it will check the battery level. If it is below a certain threshold, it will go back into deep sleep for another hour. This is to make sure that devices don't lock up into what's called a brown-out condition as the battery slowly discharges. 
+
+
 #### 18 May 2026 - An example application in drying compost toilet waste 
 
 Mitra was in Kisumu Kenya to meet with KIYA as a potential application for Frugal IoT.  
