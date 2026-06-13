@@ -6,12 +6,22 @@ This is a high level view of the data flow at different points in the architectu
 
 See [System Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-%E2%80%90-Systems-Architecture-%E2%80%90-top-level) for a high level description of this architecture, which won't be repeated here. 
 
+### Message Passing
+
+* Messages are the core of Frugal IoT. 
+* All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
+  - To-do: check for any exceptions and document here. 
+* On the node, the messages are all run through the messages module. 
+* Outgoing messages are queued by the messaging model, which then decides whether it has a connection to Wi-Fi. In which case it's sent via Wi-Fi to the MQTT broker, or, if not, if it has a LoRa connection, it sends by LoRaMesher. In the future, this is where we'll add GSM service. 
+
 ### Message structure
 
 #### Topic, value pairs
 Most messages consist of a regular pattern, for example `dev/lotus/esp32-1234/sht30/temperature`=`30.1`
 
-There are two variations of this:
+#### Set versus normal messages
+
+There are two variants of this:
 
 `dev/lotus/esp32-1234/sht30/temperature/max`=`100` is the SHT30 reporting that the maximum temperature is `100`. This is not a guarantee, its a hint to the UX. At startup, the node informs the MQTT broker of these values. 
 
@@ -131,24 +141,37 @@ And adding detail to the node
 
 <img width="600" height="548" alt="diagram_2_node_architecture_v3" src="https://github.com/user-attachments/assets/6c6bc26c-bf02-4def-a6f2-1e0ee00aa399" />
 
-
+#### Client changes
 
 * client changes a value - sends e.g. dev/lotus/esp32-1234/set/xx = yyy
   * TODO check set messages with qos=1 retain=false
 * MQTT Broker passes to Logger
 * Logger currently stores in CSV, and sends to Forwarders, in future will ignore `set` messages
 * Broker relays this message when it sees the node next
-* Node receives and queues it:
+
+#### Incoming to node
+
+Incoming messages from any source are queued and then sent to each module and IN/OUT. 
+
+* Node receives via WiFi or LoRa and queues it:
   * `System_MQTT::messageReceived()` -> `System_Messages::queueIncoming()` -> System_Messages.incoming
-* Queue sent to each module
+* Messages from queue are sent to each module
   * `System_Messages::dispatchIncomingQueued` -> `System_Message.dispatch` -> System_Frugal::dispatchTwig -> System_Group::dispatchTwig
 * Module processes, writes and echoes (as non-set)
   * (module)::dispatchTwig -> System_Base::writeConfigToFSandEcho -> write to FS, and send dev/lotus/esp32-1234/xx=yy retain=true qos=1
+
+#### Echo back from Node
+
+Incoming `set` messages change the node, the node echos back its current status.
+
 * System_Messages::send -> sendRemote & queueLoopback
   * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message
   * System_Messages::queueLoopback puts in incoming queue, handled as above, but note since `!isSet` will only be picked up by Controls wired to this topic
 * System_Messages::sendOutgoingQueued -> System_Message::queuedMessage 
 * System_Message::queuedMessage, sends via MQTT/WiFi or LoRaMesher to MQTT Broker
+
+#### Broker retentention, and logging
+
 * Broker retains it
 * Broker does NOT send it back to nodes as they are only subscribed to e.g. dev/lotus/esp32-1234/set/#
 * Broker sends it on to any connected UX clients which now has confirmation
@@ -158,11 +181,13 @@ And adding detail to the node
 * Logger passes to Forwarders
 * Forwarders e.g. Google Sheets or Firebase send to those outside apps
 
-A new reading from a sensor
+#### A new reading from a sensor
+
 * OUTxxx::set -> IO::send -> System_Messages::send
 * System_Messages::send ... see above
 
-Restart of device
+#### Restart of device
+
 * Restart creates modules and calls readConfigFromFS and subscribe e.g. dev/lotus/esp32-1234/set/#
 * System_Base::readConfigFromFS -> (module)::dispatchTwig
 * (module)::dispatchTwig see above, note flagged as `isSet`
@@ -172,41 +197,60 @@ Restart of device
 * Since doneFullAdvertise=false at start does a discovery ...
 * System_Discovery::infrequently -> fullAdvertise -> frugal_iot.discover -> (own name, description)+Group.discover -> (modules).discover -> own values + outputs/inputs.discover -> e.g. OUTint.discover -> send max and min + IO.discover -> send wired + color
 
-Connection of client
+#### Connection of client
 * subscribes to e.g. dev/lotus
 * gets config file and subscribes to nodes in it e.g. dev/lotus/esp32-1234/#
 * or sees discovery message e.g. dev/lotus/esp32-1234
 * Broker sends retained state which is used to populate UX
 
-Restart of Server & Logger
+#### Restart of Server & Logger
 * Shouldn't effect above except currentValue{} will be cleared and need repopulating as devices restart
 
-Deletion of MQTT Broker memory
+#### Deletion of MQTT Broker memory
 * removes all retained messages, 
 * nodes will have state stored on disk but will not resend to broker until restart
 * so broker will not send current state on new UX client connection.
 
-Captive portal
+#### Captive portal
 * HTTP POST / with params like frugal_iot/name = "My device"
 * -> System_Messages::queueFromCaptive( set/frugal_iot/name = "My device")-> System_Messages::queue_incoming
 * see above
 
-Parameters e.g. set/sht/temperature/max=123
+#### Parameters e.g. set/sht/temperature/max=123
 * (module)::dispatchTwig -> (all OUT*)::dispatchLeaf
 * OUT*::dispatchLeaf -> OUT*::set and writeConfigToFS
 * OUT*::set -> IO::send -> System_Messages::send 
 * see above
 
-LoraMesher - upstream
+#### LoraMesher - upstream
+
+The LoRaMesher pathway works slightly differently. LoRaMesher messages are just strings, so you cannot put an MQTT packet directly into it. Instead, a LoRaMesher message is encoded with a leading byte that indicates the QoS and retain, then a string for the topic, a separator, and a string for the message. 
+
+#### LoRaMesher outgoing
+
 * System_Message::queuedMessage -> System_Loramesher::publish -> buildAndSend -> Loramesher::send
 * queued and sent inside LoraMesher
+
+#### LoRaMesher upstream gateway
+
+Upstream (node to server) LoRa messages then arrive at a gateway, which packs them into a message structure and puts them in the outgoing message queue to go up to the MQTT server. 
+
 * System_Loramesher::processReceivedPacket -> System_Messages::send
 * see above
 
-LoraMesher - downstream
+#### LoraMesher - downstream gateway
+
+Incoming messages from WiFi/MQTT are passed to the LoRa module the same as to any other module. 
+If the LoRa module has recorded a subscription to that topic, then it turns the message into a LoRa string as above and sends it over LoRa.
+
 * System_Message::dispatch -> Frugal::dispatchPath -> 
 * System_Loramesher::dispatchPath checks if matches any subscription from node, if so -> relayDownstream -> buildAndSend -> 
 * Loramesher;:send -> queued and sent inside LoraMesher
+
+#### LoRaMesher Downstream at destination Node
+
+At the receiving node, it's turned back from LoRa to a message again and then is queued to go through the same path as any other incoming message. 
+
 * System_Loramesher::processReceivedPacket -> System_Messages::queueIncoming
 * see above
 
