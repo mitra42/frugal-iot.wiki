@@ -10,6 +10,16 @@ A rolling log of news from Frugal IoT.
 -->
 ## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
 
+#### 9 Jun - Support for common I2C LCD 
+
+<img width="302" height="290" alt="image" src="https://github.com/user-attachments/assets/4a0c3a22-d7f5-491c-adce-ccf19fd3cfc7" />
+
+I've added support for this common LCD display - at around [USD 3](https://www.aliexpress.com/item/1005006100081942.html) it works well where a high visibility LCD is needed and where a OLED might be too small, or too expensive. 
+
+Support consists of the usual `actuator_lcd` files and `examples/lcd` which adds a simple control that displays temperature and humidity from another device. 
+
+I would love to see someone develop a simple UX based on this and the `sensor_button`
+
 #### 6 Jun - Power management improvements
 
 There have been some significant improvements to power usage, most sensors now allow for the definition of power pins, so that the sensor can be powered up before the reading is taken and then powered down after. Especially in "deep sleep" this significantly reduces consumption. 
