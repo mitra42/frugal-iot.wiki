@@ -39,4 +39,14 @@ This is my current favorite board, affordable and with lots of pins.
 * avoid TX=39 RX=37 
 * avoid SPI 7,9,11,12 (other docs say 38..41 which are probably wrong)
 
-#### TODO add more boards - especially S2
+#### Tenstar ESP32-C3 Supermini
+
+* See the board definition used in the `agri` and `lcd_sht` examples.
+* It only exposes 0..10, 20 and 21
+* 2 and 9 are involved with boot - 9 can be used as an output, but avoid as input
+* 8 is connected to the onboard LED, only really use if want to external the LED.
+* Typically I2C SDA=4 SCL=5 but these need to be defined as defaults are 8 and 9, interfering with LED
+* Only 0..4 can be used for analog, so if need an extra Analog, move I2C to 5/6
+
+
+#### TODO add more boards
