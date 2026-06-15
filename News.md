@@ -1,18 +1,23 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
-(Note some of the more recent developments might not yet be in current release) 
+
+### This first group of updates are pushed to the repos, but not yet in the latest release. 
+
+#### 15 Jun - GPS support
+
+TODO add photo
+
+I have added support for GPS. There is are `[sensor_gps.cpp](https://github.com/mitra42/frugal-iot/blob/main/src/sensor_gps.cpp),[.h](https://github.com/mitra42/frugal-iot/blob/main/src/sensor_gps.h)` files and [examples/gps](https://github.com/mitra42/frugal-iot/tree/main/examples/gps) that just reads the GPS and displays on the OLED.
+
+For now it is only tested on the Heltec WiFi LoRa V4 which comes with an optional Quectel L76K GPS. The communication looks standardish and the library looks like it would support other devices.
+
 
 #### 13 Jun - Support a carousel of displays
 
 Added a simple structure `control_carousel` which, when hooked to a button and two alternative displays will cycle through them, for example I have a Heltec device setup with the default display being the temperature and humidity from another device, but pushing the button switches to the Loramesher debug display. 
 
-<!--
-## Updates in this top group are not yet pushed to the latest library versions or server
-
-... nothing currently, its all live
--->
-## Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub
+### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release.
 
 #### 9 Jun - Support for common I2C LCD 
 
@@ -21,6 +26,8 @@ Added a simple structure `control_carousel` which, when hooked to a button and t
 I've added support for this common LCD display - at around [USD 3](https://www.aliexpress.com/item/1005006100081942.html) it works well where a high visibility LCD is needed and where a OLED might be too small, or too expensive. 
 
 Support consists of the usual `actuator_lcd` files and `examples/lcd` which adds a simple control that displays temperature and humidity from another device. 
+
+There is a new tutorial at [Build a remote LCD display](https://github.com/mitra42/frugal-iot/wiki/Building-a-remote-LCD-display)
 
 I would love to see someone develop a simple UX based on this and the `sensor_button`
 
