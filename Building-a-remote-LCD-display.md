@@ -8,6 +8,8 @@ This page describes how to build a remote LCD display using the Frugal-IoT syste
 
 ### Construction
 
+Total time to build this is probably an hour the first time, or 5-10 minutes per item if building multiple.
+
 #### Prerequisites (tools)
 
 * PlatformIO or Arduino IDE and basic understanding of using it. Though I will provide instructions they may not be suitable for total beginners.
@@ -32,16 +34,22 @@ The LCD I2C backpack uses the I2C protocol, which requires only 4 connections:
 |---------------------|--------------|
 | VCC | 5V (or 3.3V — see note) |
 | GND | GND |
-| SDA | GPIO8 (default SDA) |
-| SCL | GPIO9 (default SCL) |
+| SDA | 4 |
+| SCL | 5 |
 
-> **Note on voltage:** The 1602 LCD backlight works best at 5V, but the I2C logic runs at 3.3V. On the C3 Supermini, use the 5V pin if available via USB power; the I2C lines should be fine at 3.3V logic. If using a different dev board, check pin definitions and update `main.cpp` or `platformio.ini` accordingly.
+Note that on a Supermini, the default pins for I2C are SDA=8 SCL=9 but pin 8 conflicts with the LED so the pins need defining in platformio.ini 
+```
+    -D I2C_SDA=4
+    -D I2C_SCL=5
+```
 
-You can use other I2C pin combinations, but if so you'll need to define `LCD_SDA_PIN` and `LCD_SCL_PIN` in either `platformio.ini` or `main.cpp`.
+If you use a different board, see [Pin Usage on various dev boards](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards) for pointers as to which pins to use. 
 
-There is no enclosure specified for this build. <!-- TODO: Suggest an enclosure if one is identified later -->
+**Note on voltage:** The 1602 LCD backlight works best at 5V, but the I2C logic runs at 3.3V. On the C3 Supermini, use the 5V pin if available via USB power; the I2C lines should be fine at 3.3V logic, BUT I have seen problems that might have been caused by using 5V and my current version uses 3.3V.
 
-<!-- TODO: Add wiring photo here -->
+### Enclosure
+
+The LCD modules are designed to be bolted behind a face-plate, so I am not suggesting an enclosure for this. 
 
 ### Programming
 
@@ -53,12 +61,12 @@ Check the pin definitions in `examples/lcd_i2c/main.cpp` and `platformio.ini` ma
 
 ### Troubleshooting
 
-* **Blank display (backlight on):** The I2C address may differ from the default. Common addresses are `0x27` and `0x3F`. Use an I2C scanner sketch to find yours and set it in the configuration.
+* **Blank display (backlight on):** The I2C address may differ from the default. Common addresses are `0x27` and `0x3F`. If you define `ACTUATOR_LCD_DEBUG` in platformio.ini then it will use an I2C scanner sketch to find the device. 
 * **No backlight at all:** Check VCC and GND connections; verify the board is powered.
-* **Garbled characters:** Usually a contrast issue — adjust the small potentiometer on the I2C backpack with a small screwdriver.
+* **Backlight but no, or just garbled characters:** Usually a contrast issue — adjust the small potentiometer on the I2C backpack with a small screwdriver. Note that some lower quality boards do not seem to allow adjusting as far as you would like. 
 * **Display not updating:** Check MQTT broker connectivity and that the topic the display subscribes to matches what is being published.
 
-Compile with `-DSENSOR_LCD_DEBUG` in PlatformIO for additional serial output to help diagnose issues.
+Compile with `-DACTUATOR_LCD_DEBUG` in PlatformIO for additional serial output to help diagnose issues.
 
 ### Getting help
 
