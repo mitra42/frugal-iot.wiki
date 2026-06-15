@@ -54,7 +54,7 @@ If you use a different board, see [Pin Usage on various dev boards](https://gith
 
 ### Enclosure
 
-The LCD modules are designed to be bolted behind a face-plate, so I am not suggesting an enclosure for this. 
+The LCD modules are designed to be bolted behind a face-plate, so I am not suggesting an enclosure for this. To stop any potential shorts between the dev board and the back of the LCD panel, I've enclosed the dev board in some heat shrink sleeving, which I'll shrink to finalize the project. 
 
 ### Programming
 
