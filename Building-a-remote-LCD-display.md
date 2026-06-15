@@ -2,6 +2,8 @@ DRAFTING
 
 # Building a remote LCD display
 
+<img width="320" height="135" alt="IMG_0558" src="https://github.com/user-attachments/assets/2cf418cf-ab11-4499-ab46-02e373df6811" />
+
 This page describes how to build a remote LCD display using the Frugal-IoT system. The display connects over WiFi/MQTT and can show sensor readings or messages from elsewhere on the network.
 
 <!-- TODO: Add photo of completed display here -->
@@ -46,6 +48,9 @@ Note that on a Supermini, the default pins for I2C are SDA=8 SCL=9 but pin 8 con
 If you use a different board, see [Pin Usage on various dev boards](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards) for pointers as to which pins to use. 
 
 **Note on voltage:** The 1602 LCD backlight works best at 5V, but the I2C logic runs at 3.3V. On the C3 Supermini, use the 5V pin if available via USB power; the I2C lines should be fine at 3.3V logic, BUT I have seen problems that might have been caused by using 5V and my current version uses 3.3V.
+
+<img width="320" height="128" alt="IMG_0559" src="https://github.com/user-attachments/assets/90981a84-78aa-4ed3-a080-4956c331ca6a" />
+
 
 ### Enclosure
 
