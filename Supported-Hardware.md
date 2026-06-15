@@ -18,7 +18,8 @@ S2 Mini V1| [€2.45](https://www.aliexpress.com/item/1005006291119196.html) | E
 Lilygo T3 S3| [€20.04](https://www.aliexpress.com/item/1005004627139838.html) | ESP32 S3| 4M/512K/2M | Y | Y | N | Y | Y | 0.96" 128x64 | 
 Lilygo TTGO| [€19.17](https://www.aliexpress.com/item/32872078587.html) | ESP32 (S3?)| 4M/520k/? | Y | Y | N | Y | Y | 0.96" 128x64 | 
 Lilygo Tbeam| [??](???) | ESP32 S3 | ? | Y | Y | N | Y | Y | 1.3" | Oled depends on model; has GPS - unsure which model tested
-Heltec V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ESP32 S3| 8M/512K++? | N | Y | N | Y | Y | 0.96" 128x64 | Has a really nice case
+Heltec WiFi LoRa V3| [€21.88](https://www.aliexpress.com/item/100500828947240.html) | ESP32 S3| 8M/512K++? | N | Y | N | Y | Y | 0.96" 128x64 | Has a really nice case
+Heltec WiFi LoRa V4| [€31.94](https://www.aliexpress.com/item/1005010348038583.html) | ESP32 S3| 16M/2M | N | Y | ? | Y+Solar | Y | 0.96" 128x64 | Optional GPS
 
 Which to choose ....
 
@@ -46,6 +47,7 @@ Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
 Load Cell | HX711 2kg | [€1.69](https://www.aliexpress.com/item/1005007818014643.html) | Custom | Single load sensor
 Load Cell | HX711 200kg | [€4.29](https://www.aliexpress.com/item/1005006593556468.html) | Custom | Get the version with the brackets
+GPS | Quectel L76K GPS | ... | Custom | Optional with Heltec WiFi LoRa V4
 
 #### SHT - Temperature and Humidity Sensors
 
