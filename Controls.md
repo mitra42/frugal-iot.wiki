@@ -47,7 +47,7 @@ you can connect the `Out`, to for example the Relay on the Sonoff.
 To include an existing control in an app, see examples/sht/sht.ino or examples/sonoff/sonoff.ino
 ```
 // Create a new Control_Hysterisis, set its value, number of decimal points, min and max
-Control_Hysterisis* cb = new Control_Hysterisis("Control_Hysterisis", "Control", 50, 1, 0, 100);
+Control_Hysterisis* cb = new Control_Hysterisis("cpntrol_hysterisis", "My Control", 50, 1, 0, 100);
 
 // Add it to the `controls` so it will get messages etc
 frugal_iot.controls->add(cb);
@@ -150,7 +150,14 @@ If you have written your own control, feel free to submit a PR to add your contr
 
 ## Controls and buttons (as in examples/sonoff)
 
-TODO - write this
+Controls and buttons work well together. For example
+```
+Sensor_Button* button = new Sensor_Button("button", "Button", BUTTON_BUILTIN, "red");
+frugal_iot.buttons->add(button);
+button->singleClick->wireTo(frugal_iot.messages->setPath("carousel/select/cycle"));
+```
+adds a Button to the project, then wires it to a `carousel/select/cycle`
+which has a single input and selects one of a list of displays.
 
 ## Time and Deep sleep for Controls
 
