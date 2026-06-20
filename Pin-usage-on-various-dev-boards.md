@@ -1,6 +1,5 @@
 # Pins usage on various boards
 
-TODO add pointers to pins files 
 Which pins to use on which dev boards is an inexact science. A lot of the documentation easily available seems to be wrong, maybe auto-generated or something.
 
 The recommendations below match our experience, we welcome additions and corrections.
@@ -9,6 +8,8 @@ Note that the pin number on the board and for pin selects differ in most board a
 
 #### Lolin D1 mini, D1 mini pro etc (not `D1`)
 
+The pins on all the D1 range are supposedly the same. I have not found significant differences.
+
 See .platformio/packages/framework-arduinoespressif8266/variants/d1_mini/pins_arduino.h
 
 * The only analog pin is A0/3
@@ -16,6 +17,8 @@ See .platformio/packages/framework-arduinoespressif8266/variants/d1_mini/pins_ar
 * Safe appear to be D0/16 D5/14 D6/12 D7/13 D4/2
 D8/15 boot fails if this pulled high
 I2C is SCL=D1/5 SDA=D2/4 
+
+Lolin pages for [D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) [D1 Mini Pro (V2 Green)](https://www.wemos.cc/en/latest/d1/d1_mini_pro.html)
 
 #### Lolin C3 Pico (and C3 Mini)
 
@@ -28,6 +31,9 @@ I2C is SCL=D1/5 SDA=D2/4
 * SPI is SCK=2 MISO=3 MOSI=4 SS=5 so clashes with the GPIO Analog/Digital
 * LED = 7 and is multicolor
 
+[Lolin official C3 mini page](https://www.wemos.cc/en/latest/c3/c3_mini.html)
+[Mischianti's mapping](https://mischianti.org/wemos-lolin-esp32-c3-mini-v2-1-high-resolution-pinout-and-specs/)
+
 #### Lolin S2 Mini
 
 This is my current favorite board, affordable and with lots of pins. 
@@ -39,8 +45,11 @@ This is my current favorite board, affordable and with lots of pins.
 * avoid TX=39 RX=37 
 * avoid SPI 7,9,11,12 (other docs say 38..41 which are probably wrong)
 
+[Lolin official S2 mini page](https://www.wemos.cc/en/latest/s2/s2_mini.html)
+
 #### Tenstar ESP32-C3 Supermini
 
+This is a very small, cheap and simple board, 
 * See the board definition used in the `agri` and `lcd_sht` examples.
 * It only exposes 0..10, 20 and 21
 * 2 and 9 are involved with boot - 9 can be used as an output, but avoid as input
@@ -48,5 +57,8 @@ This is my current favorite board, affordable and with lots of pins.
 * Typically I2C SDA=4 SCL=5 but these need to be defined as defaults are 8 and 9, interfering with LED
 * Only 0..4 can be used for analog, so if need an extra Analog, move I2C to 5/6
 
+Note Pinouts online for this are in some cases wrong ... 
+
+[Artronshops pinout](https://dl.artronshop.co.th/ESP32-C3%20SuperMini%20datasheet.pdf) looks correct except need to move SDA away from pin 8.
 
 #### TODO add more boards
