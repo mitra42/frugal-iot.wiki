@@ -13,7 +13,7 @@ There are different levels of engagement with Controls, depending on whether you
 
 <img width="158" height="267" alt="image" align="right" src="https://github.com/user-attachments/assets/1453c934-5854-464c-bd4e-6b6c620192f5" />
 
-Some of the examples have Controls built in. For example if you have a `Sonoff`, or a `SHT` then `examples/sonoff` and `examples/sht` boith include a `Control_Hysterisis` (yes, this is miss-spelled, and awaiting a global fix across multiple repos! TODO)
+Some of the examples have Controls built in. For example if you have a `Sonoff`, or a `SHT` then `examples/sonoff` and `examples/sht` both include a `Control_Hysterisis` (yes, this is miss-spelled, and awaiting a global fix across multiple repos! TODO)
 
 To use this control, you can adjust the settings, so that for example when the value `Now` is `greater than` `25` then the Output turns on.
 
