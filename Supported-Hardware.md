@@ -26,7 +26,8 @@ Which to choose ....
 * For absolute budget, I would until recently have suggested D1 Mini V4, but C3 boards like the Supermini are edging them out. 
 * If WiFi range is the concern then the D1 Mini Pro V3 clone
 * If you need lots of ports then the S2 Mini V1
-* If you want the plug and play of a I2C port (for developing) I prefer the C3 Pico.
+* If you want a tiny display - either remote, or on the sensor, the SX C3 with its 0.42" OLED is hard to beat. 
+* If you want the plug and play of a I2C port (for developing) and/or built in charger, I prefer the C3 Pico.
 * If your devices need to be out of range of WiFi and mesh to a gateway (via LoRa) choose the LilyGo T3S3 or Heltec, they are similar and the Heltec has the advantage of a nice 3D-printed case which may work well. 
 
 For pricing - generally check the official stores, especially to check for current models etc, then compare prices and model numbers on resellers. [Lilygo](https://www.aliexpress.com/store/2090076); [Lolin/Wemos](https://www.aliexpress.com/store/1331105); [Heltec](https://www.aliexpress.com/store/1102192678)
