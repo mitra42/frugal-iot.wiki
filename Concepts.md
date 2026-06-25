@@ -22,10 +22,10 @@ To be covered below:
 * multilingual
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * [State retention - Node File System; MQTT broker, logger, RTC](#state-retention---node-file-system-mqtt-broker-logger-rtc)
-* [Graphing](https://github.com/mitra42/frugal-iot/wiki/Concepts#graphing)
 
 And in other documents
 
+* [Graphing](https://github.com/mitra42/frugal-iot/wiki/Graphing-%E2%80%90-how-it-is-implemented-and-used)
 * [Messages - the core of Frugal IoT](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-passing)
 * [Naming - how messages are addressed](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-structure)
 
