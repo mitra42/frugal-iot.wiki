@@ -258,6 +258,8 @@ At the receiving node, it's turned back from LoRa to a message again and then is
 
 The client is a browser page loading `webcomponents.js`. It connects to the MQTT broker over WebSocket and builds up a hierarchy of web components, then keeps them live as messages arrive.
 
+<img width="600" height="388" alt="client_messages" src="https://github.com/user-attachments/assets/5c7d5fb0-75a3-4a47-aac6-da5f4140162c" />
+
 #### Connection and subscription
 
 - Page loads, `<mqtt-wrapper>` (or `<mqtt-admin>`) calls `GET /config.json` to fetch the server configuration including the list of known nodes.
