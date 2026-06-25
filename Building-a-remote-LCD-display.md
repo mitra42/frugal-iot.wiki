@@ -1,5 +1,3 @@
-DRAFTING
-
 # Building a remote LCD display
 
 <img width="320" height="135" alt="IMG_0558" src="https://github.com/user-attachments/assets/2cf418cf-ab11-4499-ab46-02e373df6811" />
@@ -64,6 +62,10 @@ The example to use for this display is `examples/lcd_i2c`.
 
 Check the pin definitions in `examples/lcd_i2c/main.cpp` and `platformio.ini` match the pins where you have connected your display.
 
+### Connecting to a sensor
+
+The default `lcd_sht.ino` connects to one of my sensors, but you can connect it to anything. Open up the [dashboard](https://frugaliot.naturalinnovation.org), register if you have not already done so, then look in the `dev` organization and `dev` project and you should find your device. Click the dropdown and it will let you pick a pair of sensors to connect to. 
+
 ### Troubleshooting
 
 * **Blank display (backlight on):** The I2C address may differ from the default. Common addresses are `0x27` and `0x3F`. If you define `ACTUATOR_LCD_DEBUG` in platformio.ini then it will use an I2C scanner sketch to find the device. 
@@ -71,7 +73,7 @@ Check the pin definitions in `examples/lcd_i2c/main.cpp` and `platformio.ini` ma
 * **Backlight but no, or just garbled characters:** Usually a contrast issue — adjust the small potentiometer on the I2C backpack with a small screwdriver. Note that some lower quality boards do not seem to allow adjusting as far as you would like. 
 * **Display not updating:** Check MQTT broker connectivity and that the topic the display subscribes to matches what is being published.
 
-Compile with `-DACTUATOR_LCD_DEBUG` in PlatformIO for additional serial output to help diagnose issues.
+Compile with `-D ACTUATOR_LCD_DEBUG` in PlatformIO for additional serial output to help diagnose issues.
 
 ### Getting help
 
