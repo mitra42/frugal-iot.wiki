@@ -39,7 +39,7 @@ For example if you want to add /data/mysensor/myvalue
 * Optionally add to the portal 
 
 To look at values on inputs or outputs eg.  sht/temperature/max
-* Inputs should TODO-153 recognize values that can be changed - e.g. for INfloat it should recongize min and max
+* Inputs should recognize values that can be changed - e.g. for INfloat it should recognize min and max (TODO-153)
 * Check that system_sht::dispatchTwig (or its superclass system_ht::disptachTwig) has the call to `writeConfigToFS()`, (this may be done for all sensors at system_base at some point. 
 * Add a `Sensor_Mysensor::captiveLines()` method, this will add it to the captive portal - (see System_mqtt.cpp for an example)
 * Optionally add to the `advertisement` so it appears on the client UX (I haven't done this yet).
