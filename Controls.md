@@ -1,4 +1,3 @@
-# WORK IN PROGRESS 
 # Frugal IoT - Controls
 
 Frugal IoT intrinsically deals with the idea of a `Control`, an module that has `inputs`, `wired` to sensors, performs some calculations, and sets its `outputs` which are `wired` to actuators. 
