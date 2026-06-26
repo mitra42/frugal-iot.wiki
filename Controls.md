@@ -159,7 +159,40 @@ button->singleClick->wireTo(frugal_iot.messages->setPath("carousel/select/cycle"
 adds a Button to the project, then wires it to a `carousel/select/cycle`
 which has a single input and selects one of a list of displays.
 
-## Time and Deep sleep for Controls
+## Time and Controls
 
-TODO - relationship to Deep Sleep
-TODO - relationship to time
+Controls can also interact with time - for example `control_blinken.cpp` you find
+```
+// In the constructor ... 
+  blink_next_ms(0)  // Not sleep-safe timer
+  // timer_index(frugal_iot.powercontroller->timer_next()) // For deep sleep safe timer - grab one of the RTC timers
+
+
+void Control_Blinken::timer_set(unsigned long secs) {
+  blink_next_ms = millis() + secs*1000;
+  //frugal_iot.powercontroller->timer_set(timer_index, secs); // Alternative if want sleep safe timer
+}
+bool Control_Blinken::timer_expired() {
+ return millis() >= blink_next_ms;  // Non sleep safe
+ // return frugal_iot.powercontroller->timer_expired(timer_index); // Sleep safe 
+}
+
+void Control_Blinken::act() {
+  // If calling act, then we know blinkSpeed changed
+  blinkOn = inputs[0]->floatValue();
+  blinkOff = inputs[1]->floatValue();
+  timer_set( outputs[0]->boolValue() ? blinkOn : blinkOff);
+}
+
+void Control_Blinken::loop() {
+  if (timer_expired()) {
+    bool next = !outputs[0]->boolValue();
+    ((OUTbool*)outputs[0])->set(next); // Will send message
+    timer_set(next ? blinkOn : blinkOff);
+  }
+}
+
+```
+The `act` changes the on and off times of the blink in response to inputs, while the `loop` flips state if the timer is up, and sends the message.
+
+Be careful ... `millis()` resets during Deep Sleep, if your control cares about times across sleeping, instead use the RTC-saved timers, (see the commented out lines above)
