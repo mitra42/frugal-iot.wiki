@@ -31,6 +31,8 @@ Note: The system is under continuous development, steps may not always work exac
 * Expect to see MQTT console messages e.g. `Received dev/lotus   esp32-242fd2`
   * If not then unsure what is going on.
 
+TODO add image of dashboard with console
+
 #### Diagnosing Firebase
 * Switch "Organization" to Varta and Project to "Developers" 
 * Expect to see one device grey - it only reports intermittently
