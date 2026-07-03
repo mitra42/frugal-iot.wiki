@@ -4,6 +4,11 @@ A rolling log of news from Frugal IoT.
 
 ### This first group of updates are pushed to the repos, but not yet in the latest release. 
 
+TODO add the tiny OLED board
+TODO add mDNS (still needs testing)
+TODO add KIYA
+TODO add 0.1.0 directories; BAse/IO; Power Pins
+
 #### 15 Jun - GPS support
 
 TODO add photo
