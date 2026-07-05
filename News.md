@@ -9,6 +9,16 @@ TODO add mDNS (still needs testing)
 TODO add KIYA
 TODO add 0.1.0 directories; BAse/IO; Power Pins
 
+#### 5 July - Admin tools 
+
+There have been a number of improvements to the Administration interface.  On the dashboard, anyone with administration permissions should now see the ability to upload OTA files, manage permissions, and see a list of nodes in their project (with more admin options to be added to that table of nodes later). 
+
+#### 2 July - Dashboard examples
+
+<img width="319" height="385" alt="dashboard" src="https://github.com/user-attachments/assets/99c889f3-2c33-405d-a16e-85fedfb36385" />
+
+I've built a simple, but very different, dashboard as an example of what can be done, its accessibility from the [front page](https://frugaliot.naturalinnovation.org) down at the bottom.
+
 #### 15 Jun - GPS support
 
 TODO add photo
