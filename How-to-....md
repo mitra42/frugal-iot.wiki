@@ -73,11 +73,12 @@ To add an Organization: Select
 Note: A longer name, and a description are likely to be required for organizations in future.
 
 * Add permissions for this organization
-  * At least .... add "1 ADMIN abc" and "0 READ abc" or "1 READ abc" (for some TBD reason it wont allow login if just admin permissions)
+  * At least .... add `1 ADMIN abc` and `0 READ abc` or `1 READ abc` (for some TBD reason it wont allow login if just admin permissions)
     * At the moment (and it needs fixing) I can only do this offline by downloading the frugal-iot.db using sql to add then ...
     * service frugaliot stop; sftp frugal-iot.db; service frugaliot start; // order is important as server will write the db while stopping 
   * Edit permissions using dashboard/admin.html to add org's admins
 
+* Add OTA directory: `frugal-iot-server/ota/abc`
 
 
 #### Adding a project
