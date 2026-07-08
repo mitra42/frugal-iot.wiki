@@ -4,6 +4,8 @@ This is a top-level document on how to do various things - a bit like a FAQ.
 
 Absence of a link typically means the necessary document has not been written yet.
 
+Note ... much of the admin section will be out of date, as functionality is gradually getting added to the Admin Dashboard.
+
 ## Index (including pointers to other documents) 
 
 #### Build a ...
@@ -83,16 +85,15 @@ Note: A longer name, and a description are likely to be required for organizatio
 
 #### Adding a project
 
-** Last updated Feb 2026.**
-** Almost certainly requires admin priviliges you don't have! **
+Navigate to the "Admin" tab of the Dashboard (if you do not see this, it is because you do not have Admin priviliges for any Organization).
 
-This needs adding to the config file for the organization in `config.d`, this controls what gets logged about the project and also makes sure that the
-project shows up in the dropdown on `index.html`
+You should see a (possibly empty) list of projects for the organization.  
 
-The config.d file doesn't appear in the git because it may contain private passwords for the mqtt broker so
-- for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
+Enter a short, all lower case, no spaces, name for the project (latin alphabet only), and a longer mixed case with spaces name and click "Add"
 
 #### Moving a device to a new project
+
+This can be done on the device itself, or the UX .
 
 If you have physical access follow the following steps - in order! 
 * Access the device's captive portal - connect to it its WiFi
@@ -100,4 +101,6 @@ If you have physical access follow the following steps - in order!
 * Restart the device - which you can do from the captive portal. 
 * Check anything that might be wired to this device - controls etc, they will need updating in the UX. 
 
-Note this is currently (Feb2026) being worked on to make it possible to do without physical access to the device, see [issue#205](https://github.com/mitra42/frugal-iot/issues/205)
+If you have admin privileges, you can click on the Nodes tab, to see a list of nodes, the project id is actually a drop-down.  
+
+Note, that whichever way you change the node it may show up in the old project as well until the server reboots, data there will be out of date, and changes made to the old version will not propogate to the device. (This will get fixed, but is low priority). 
