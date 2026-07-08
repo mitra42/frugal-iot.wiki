@@ -14,6 +14,9 @@ Note ... much of the admin section will be out of date, as functionality is grad
   * [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor)
   * [WiFi relay - programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
   * [Flashing any project to a device](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
+  * [Remote LCD display](https://github.com/mitra42/frugal-iot/wiki/Building-a-remote-LCD-display)
+  * [Solar power agriculture sensor - temperature, humidity, soil temperature and moisture.](https://github.com/mitra42/frugal-iot/wiki/Building-an-agriculture-sensor)
+  * [Solar powered power bank for a device](https://github.com/mitra42/frugal-iot/wiki/Power-design)
 
 #### [Configuring almost anything](https://github.com/mitra42/frugal-iot/wiki/Configuration)
 
