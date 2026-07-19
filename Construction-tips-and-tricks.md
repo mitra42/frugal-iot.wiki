@@ -36,3 +36,13 @@ Alternatively, I use 40mm PVC pipe, with [end caps](https://www.aliexpress.com/i
 * Bring cables out next to screws if box only screwed diagonal
 
 #### Cables and pipes
+
+The pipe solution can be a good option because they are cheap; available everywhere; and can always be cut to fit the project.  Downsides are that they need properly sealing, and do not have easy mounting points. 
+
+Typically I cut a notch in the end-cap and the pipe, so that the cap and pipe together squeeze the cable's insulation to improve the seal. I'll use some scrap foam to stop parts rattling around inside the pipe
+
+<img width="213" height="154" alt="IMG_0071 (1)" src="https://github.com/user-attachments/assets/aab0cbcf-96b9-4d56-b28d-f63520de8306" />
+
+TODO - image of final item needed
+
+
