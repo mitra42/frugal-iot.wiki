@@ -41,15 +41,17 @@ With practice it takes me around 5 or 10 minutes to make AND flash each sensor.
 
 I’ve built these with a variety of boards. 
 
-My current favourite is the D1 mini Pro v4, there are a number of boards calling themselves D1 mini Pro other than the one from Lolin, and I like [this clone for €4.07](https://www.aliexpress.com/item/1005006291119196.html) because of the external antenna (note the newer [Lolin D1 mini Pro V4 €3.35](https://www.aliexpress.com/item/1005006646556156.html?) does not have external antenna). 
+My current favourite is the S2 Mini or the SuperMini, both of these also have good performance when running in power-minimizing situations, such as on solar or battery. 
 
-See the full list in [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware), which also has suggestions on which board to choose for which use. I have built almost identical sensors using the D1 mini V0 and V4 boards; and the C3 pico and S2 mini and the D1 pro V2 (which needs a larger box).
+I've also built a few on D1 mini Pro v4, which is as ESP8266 board that used to be cheaper than ESP32s. There are a number of boards calling themselves D1 mini Pro other than the one from Lolin, and I like [this clone for €4.07](https://www.aliexpress.com/item/1005006291119196.html) because of the external antenna (note the newer [Lolin D1 mini Pro V4 €3.35](https://www.aliexpress.com/item/1005006646556156.html?) does not have external antenna). 
+
+See the full list in [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware), which also has suggestions on which board to choose for which use. I have built almost identical sensors using the D1 mini V0 and V4 boards; and the C3 pico and S2 mini, the Supermini and the D1 pro V2 (which needs a larger box).
 
 #### SHT30 or SHT4x Sensor
 
 The SHT3x & SHT4x sensors are ubiquitous and come in a lot of different forms
 
-Most sensors come with a default address of 0x44, though some of the D1 Shield boards come as 0x45, but these are also more expensive for no good reason.
+Most sensors come with a default address of 0x44, though Lolin's D1 Shield boards default to 0x45, but these are also more expensive for no good reason.
 
 So far I've tested and like - for different reasons - a number of SHT3x and SHT4x sensors. Unless its for use in a protected environment, I typically pick one of the Deeley, or similar, sensors on a 1M cord. 
 
@@ -110,18 +112,25 @@ It may not be necessary but notice how I use adjacent holes for strain relief.
 
 The USB cord is just plugged in, it’s half in place by the walls of the box. Use blob from hot glue gun to seal the hole if you like, but I haven’t found it necessary. 
 
+This one is a D1, and I did the strain relief by threading the wires through adjacent unused holes. 
+
 ![IMG_1912](https://github.com/user-attachments/assets/5f0ab9c4-862f-4efb-bafd-7eb560365ec8)
 
+This is dependent on wire and hole size, so for this one on a S2 mini, I looped the wire back and secured with a twist-tie. 
+
+DO NOT SKIP STRAIN RELIEF - its the most common cause of failures.
+
+<img width="320" height="259" alt="IMG_0621" src="https://github.com/user-attachments/assets/5099e102-4b14-4268-a5dd-09509f6fbac6" />
 
 #### Mount parts
 
 The parts fit together as in the photo. 
 
-* If you use the Deeley SHT30 then its cord runs through the enclosure and extends to the sensing point. 
+* If you use the Deeley SHT30 or SHT40 then its cord runs through the enclosure and extends to the sensing point. Here you see a loop for the USB cord as well.
 
-<< Picture needed >> 
+<img width="320" height="169" alt="IMG_0620" src="https://github.com/user-attachments/assets/2f70b0c5-d5bf-43eb-94b3-eba38262a13d" />
 
-* With the board mounted sensors, they need to be mounted externally. This can be affixed however convenient, I find that tying a knot in the wiring just inside the enclosure can be sufficient, but I haven’t done this in a location exposed to moisture.. 
+* With the board mounted sensors, they need to be mounted externally. This can be affixed however convenient, I find that tying a knot in the wiring just inside the enclosure can be sufficient, but I haven’t done this in a location exposed to moisture. I have tried mounting inside with holes in the lid, but I have not succeeded in having sufficient ventilation to ensure temperature inside matches the outside, while still protecting from the elements. 
 
 ![IMG_1914](https://github.com/user-attachments/assets/ce41bfc4-4d5b-4eec-a0cc-ab3037c7a24a)
 
