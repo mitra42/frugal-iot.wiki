@@ -4,10 +4,25 @@ A rolling log of news from Frugal IoT.
 
 ### This first group of updates are pushed to the repos, but not yet in the latest release. 
 
-TODO add the tiny OLED board
-TODO add mDNS (still needs testing)
 TODO add KIYA
-TODO add 0.1.0 directories; BAse/IO; Power Pins
+
+#### 21 July - mDNS 
+
+mDNS is a method where devices on the same WiFi network can find and communicate directly without going to a server. I've added mDNS support so if a device spots another on the local network it will automatically forward any relevant subscriptions or messages directly over WiFi as well as sending them to the server over either MQTT or LoRaMesher.  This is particularly useful in the case where the MQTT server might be down or your Wi-Fi connection to the Internet is down, and you still want to have, for example, a control algorithm or remote display work locally. 
+
+### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release.
+
+#### 9 July - Small OLED display
+
+There is a super cheap, and small OLED display that is 72x40 pixels.  It is too small for most uses, but allows an affordable way to have a local reading on a sensor.  Its software interface is however bizarre, requiring writing at somewhere other than the usual X=0 Y=0 coordinates. The OLED drivers have been rewritten to handle this. I have seen these boards as cheap as €3.34 including shipping making it feasible to add a local display. One point to note these boards have really poor WiFi antennas so need to be operated somewhere with good WiFi strength.  There are multiple clones of the board so shop around, and as usual see "[Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware)" for the full list. 
+
+<img width="237" height="303" alt="image" src="https://github.com/user-attachments/assets/e1da2116-7e36-4027-99d6-3bee8a73b916" />
+
+#### 7 July - BH1750 light sensor
+
+The BH1750 sensor code has been in Frugal-IoT for a while, but this release improves it and also adds an exponential display for it on the UX.
+
+<img width="171" height="145" alt="image" src="https://github.com/user-attachments/assets/6df7a0af-f93c-4915-8f77-fb06b296d2bf" />
 
 #### 5 July - Admin tools 
 
@@ -32,7 +47,6 @@ For now it is only tested on the Heltec WiFi LoRa V4 which comes with an optiona
 
 Added a simple structure `control_carousel` which, when hooked to a button and two alternative displays will cycle through them, for example I have a Heltec device setup with the default display being the temperature and humidity from another device, but pushing the button switches to the Loramesher debug display. 
 
-### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release.
 
 #### 9 Jun - Support for common I2C LCD 
 
@@ -49,6 +63,16 @@ I would love to see someone develop a simple UX based on this and the `sensor_bu
 #### 6 Jun - Power management improvements
 
 There have been some significant improvements to power usage, most sensors now allow for the definition of power pins, so that the sensor can be powered up before the reading is taken and then powered down after. Especially in "deep sleep" this significantly reduces consumption. 
+
+For example using 
+```
+frugal_iot.configure_power(Power_Deep, 600000, 30000) # Reading every 10 minutes, staying alive 30 seconds to send and receive data. 
+```
+instead of 
+```
+frugal_iot.configure_power(Power_Loop, 10000, 10000) # Reading every 10 seconds
+```
+in your main.cpp can reduce power consumption by a factor of about 20, making it feasible to use really small batteries.
 
 Adding this should be as easy as for example defining in `platformio.ini`
 ```
@@ -166,7 +190,7 @@ Ongoing: [Issue#187](https://github.com/mitra42/frugal-iot/issues/187) add UX so
 
 #### 18 Dec 2025 Sensor validations
 
-In field trials we notice sometimes some odd readings, often this is just after a device has power-cycled and the sensor has not stabilized yet.  There has been a hook in the code so sensors can check readings, but not widely implemented. DS18B20 (soil temperature)and BS1750 (light) and SHT (Temperature and Humidity) now ignore obviously bad readings. 
+In field trials we notice sometimes some odd readings, often this is just after a device has power-cycled and the sensor has not stabilized yet.  There has been a hook in the code so sensors can check readings, but not widely implemented. DS18B20 (soil temperature)and BH1750 (light) and SHT (Temperature and Humidity) now ignore obviously bad readings. 
 
 #### 15 Dec 2025 - field demonstration of Varta device
 
