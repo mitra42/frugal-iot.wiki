@@ -8,9 +8,9 @@ Note that for most parts, we have listed a supplier - usually the one for the un
   | EURO | Processor | Flash/SRam/PSRam | I2C socket | Antenna socket | Color LED | Battery | LoRa | OLED |  
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 D1 Mini V4 | [€1.76](https://www.aliexpress.com/item/1005004541279992.html) | ESP8266 | 4M/160K | N | N | N | N | N | N |
-C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32 | 4M/400K | Y | N | Y | Y | N | N |  
-C3 Supermini | [€1.47](https://www.aliexpress.com/item/1005007729799179.html) | ESP32 | 4M/400K | N | N | Y | N | N | N |
-SX C3 OLED | [€3.34](https://www.aliexpress.com/item/1005008079598101.html) | ESP32 | 4M/400K | N | N | ? | N | N | 0.42" |
+C3 Pico | [€5.30](https://www.aliexpress.com/item/1005004866531117.html) | ESP32C3 | 4M/400K | Y | N | Y | Y | N | N |  
+C3 Supermini | [€1.47](https://www.aliexpress.com/item/1005007729799179.html) | ESP32C3 | 4M/400K | N | N | Y | N | N | N |
+SX C3 OLED | [€3.34](https://www.aliexpress.com/item/1005008079598101.html) | ESP32C3 | 4M/400K | N | N | ? | N | N | 0.42" |
 D1 pro V3 | [€3.64](https://www.aliexpress.com/item/1005006291119196.html) | ESP8266 | 16M/160K | N | Y | N | N | N | N | (blue) Add antenna for €0.53
 D1 pro V2 | [€6.63](https://www.aliexpress.com/item/32724692514.html) | ESP8266 | 16M/160K | Y | Y | N | Y | N | N | (green) Add antenna for €0.53
 Node MCU Wroom32 | [€3.57](https://www.aliexpress.com/item/1005007050459447.html) [Rs343](https://robocraze.com/products/nodemcu-32-wifi-bluetooth-esp32-development-board30-pin?variant=42268194046176) | ESP32 | 4M/520K | N | N | N | N | N | N | Tested by GDT
