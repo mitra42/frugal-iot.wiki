@@ -31,6 +31,9 @@ Which to choose ....
 * If your devices need to be out of range of WiFi and mesh to a gateway (via LoRa) choose the LilyGo T3S3 or Heltec, they are similar and the Heltec has the advantage of a nice 3D-printed case which may work well. 
 
 For pricing - generally check the official stores, especially to check for current models etc, then compare prices and model numbers on resellers. [Lilygo](https://www.aliexpress.com/store/2090076); [Lolin/Wemos](https://www.aliexpress.com/store/1331105); [Heltec](https://www.aliexpress.com/store/1102192678)
+
+See the [Pin usage guide](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards) for more info on specific boards.
+
 ### Sensors 
 
 
