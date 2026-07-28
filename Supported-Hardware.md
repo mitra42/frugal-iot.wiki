@@ -64,7 +64,13 @@ So far I've tested and like - for different reasons - 3 SHT30 and 1 SHT40 sensor
 
 #### Next up: Not necessarily in this order:
 
-**Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?);  **UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html); **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html); *GPS* [ATGM336H](https://www.aliexpress.com/item/1005004862529455.html); *Soil Resistive*; *Salinity*; *Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ; [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
+**Air Quality**: [SGP30](https://www.aliexpress.com/item/1005004410104058.html?);
+**UV** [GUVA-S125D 3528](https://www.aliexpress.com/item/1005006339839716.html);
+**Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html);
+*Soil Resistive*; 
+*Salinity*; 
+*Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ;
+[BMP180](https://www.aliexpress.com/item/1005006223885039.html)
 
 ### Actuators
 
@@ -72,7 +78,7 @@ So far I've tested and like - for different reasons - 3 SHT30 and 1 SHT40 sensor
 -- | -- | -- |
 Relay shield | 2.67 | |
 Monochrome LED | built in | |
-OLED display | builtin | on Heltecs and Lilygo LoRa's, still working on the tiny OLEDs on some generic C3s |
+OLED display | builtin | on Heltecs and Lilygo LoRa's, and the tiny 0.42" ones |
 LCD-I2C display | [€1.47](https://www.aliexpress.com/item/1005006100081942.html) | Shop around, quality varies |
 
 Next Up (not necessarily this order); RGB LEDs
