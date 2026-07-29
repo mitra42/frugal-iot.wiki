@@ -20,7 +20,7 @@ To be covered below:
 * UX (both its ugliness and composability)
 * Captive Portal
 * Data Structures on Client
-* multilingual
+* [Internationalization and Multilingual](#multilingual)
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * [State retention - Node File System; MQTT broker, logger, RTC](#state-retention---node-file-system-mqtt-broker-logger-rtc)
 
