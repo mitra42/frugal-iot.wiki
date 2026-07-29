@@ -18,6 +18,7 @@ To be covered below:
 * Processors - including adding new ones
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
+* Captive Portal
 * Data Structures on Client
 * multilingual
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
@@ -29,6 +30,45 @@ And in other documents
 * [Messages - the core of Frugal IoT](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-passing)
 * [Naming - how messages are addressed](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-structure)
 
+### Multilingual 
+
+Frugal-IoT is architected to be multi-lingual. 
+
+Note that there are no strings created on the Node and translated on the Client, or vica-versa.
+
+#### Nodes. 
+
+On the node, the only text, that is human read, is in the Captive portal. 
+
+The user can switch languages using the dropdown in that Captive Portal, and the preference is remembered on the node.
+
+To use an internationalized string, instead of putting, for example: `F("Soil Moisture Tare")` into the code you would use `T->SoilMoistureTare`
+
+Available strings are listed in`struct Texts` in `system/language.h`. To add a new string, add it at the bottom of `struct Texts` and to each set of translated strings in `system/language.cpp`. 
+
+To add a new language, add it to `Language_t` in system/language.h and add a new table, following the same format, at the bottom of `system/language.cpp`
+
+Typically new strings are obtained by asking an AI for "please give me the following strings in English, French, Spanish, German, Dutch, Bahasa Indonesia, and Hindi", so, there are bound to be mistakes - if you are a native speaker of any of the languages please feel free to edit and submit a PR. 
+
+#### Client
+
+The user chooses languages through a dropdown at the top-right of the Dashboard, and is passed in the URL. To remember the language bookmark the URL which looks something like `https://frugaliot.naturalinnovation.org/dashboard/?lang=EN` 
+
+Strings used in `webcomponents.js` translated automatically if they appear in places that are listed in `i8ntags`. 
+
+Note the `textContent` so `el('p',{},[ "Hello World" ])` will not get translated, but `el('p',{textContent: "Hello World"},[])` will be.
+
+In other places, `getString("Hello World")` will also get the translated version.
+
+To turn off translation for something that would otherwise be translated, add an attribute `i8n:false`. So for example `el('option', {value: "OTAUPDATE", textContent: "OTAUPDATE", selected: false, i8n: false})` will not be translated. 
+
+To add strings, add to the bottom of each section of `languages` (Note, this may move to its own file at some point) 
+
+To add a language, add a new table to `languages` and translate the English one. (Most AI's will translate the table in one go, while retaining the format.) 
+
+#### Limitations
+
+Strings used for messaging are not assumed to be read by humans (except when debugging) and so are not translated. So for example, there is no need for a French or Hindi version of `sht/temperature`
 
 ### Loops, periodic and infrequent 
 
