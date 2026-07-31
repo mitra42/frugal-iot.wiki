@@ -6,11 +6,12 @@ A rolling log of news from Frugal IoT.
 
 TODO add KIYA
 
+### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 30 July 2026
+
 #### 21 July - mDNS 
 
 mDNS is a method where devices on the same WiFi network can find and communicate directly without going to a server. I've added mDNS support so if a device spots another on the local network it will automatically forward any relevant subscriptions or messages directly over WiFi as well as sending them to the server over either MQTT or LoRaMesher.  This is particularly useful in the case where the MQTT server might be down or your Wi-Fi connection to the Internet is down, and you still want to have, for example, a control algorithm or remote display work locally. 
 
-### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release.
 
 #### 9 July - Small OLED display
 
