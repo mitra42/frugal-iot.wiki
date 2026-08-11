@@ -20,21 +20,21 @@ These SHOULD be in the `Boards Manager` already, if not then go to (on Mac) `Ard
 
 There is a big on Arduino where it times out in a short time, which will most likely trigger unless you are on a really fast internet connection. For some reason Arduino developers are unkeen to fix this, and the workaround is posted [here](https://forum.arduino.cc/t/downloading-esp32-3-3-5-fails/1420739/6) look for comment #7.  Editing the `arduino-cli.yaml` as suggested worked for me. 
 
-#### Partition scheme
+#### Partitions
 
-The default partition scheme is a 1.2Mb app, and 1.5Mb spiffs.   Some of the Frugal-IoT builds can be bigger than 1.2Mb, especially if using LoRaMesher, none of the other partition options are appropriate (don't use any of the `No OTA` options, as it will stop your board auto-updating). 
+If compiling gives "text section exceeds available space in board"
 
-Theoretically you can copy a file into `partitions.csv` in your Sketch directory - As of Feb 2026 I have not been able to get this to work.
-```
-# Name,   Type, SubType, Offset,  Size, Flags
-nvs,      data, nvs,     0x9000,  0x5000,
-otadata,  data, ota,     0xe000,  0x2000,
-app0,     app,  ota_0,   0x10000, 0x1E0000,
-app1,     app,  ota_1,   0x1F0000,0x1E0000,
-spiffs,   data, spiffs,  0x3D0000,0x20000,
-coredump, data, coredump,0x3F0000,0x10000,
-```
-I'm working from info at `https://www.reddit.com/r/esp32/comments/1gnlp9h/esp32s3_partition_tables_and_optimizing_memory/` and elsewhere. But it does not seem to work. 
+Your board's default flash layout does not leave enough room for this sketch. Two steps:
+
+Sketch > Show Sketch Folder, and rename min_spiffs.csv to partitions.csv.
+Tools > Partition Scheme > choose "No OTA (2MB APP/2MB SPIFFS)".
+Compile again and it will fit.
+
+Despite that menu option's name, over-the-air updates still work. Step 1 is what sets the real flash layout, and it keeps both OTA slots. The menu choice only raises the size limit the IDE checks your sketch against — every other option on these boards caps it too low to allow a sketch this size, even though it fits.
+
+Shortcut: if your board's Partition Scheme menu already lists "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)", select that and skip step 1.
+
+If you never see the error, do nothing — boards with more flash (such as the 8 MB Heltec V3) have room with their default settings.
 
 #### platform.h
 
