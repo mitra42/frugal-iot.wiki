@@ -6,7 +6,28 @@ A rolling log of news from Frugal IoT.
 
 TODO add KIYA
 
-### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 30 July 2026
+### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
+
+#### 15 Aug - Raspberry Pi Installation
+
+There is a longstanding project to create a fully local server, while not complete yet this has been moved forward with documented instructions `INSTALLATION.md` and some support scripts to support Raspberry Pi's (4 or later and possibly Zero series).  
+
+#### 12 Aug - better Arduino IDE support
+
+While we still recommend using PlatformIO (A VScode plugin) this release has better support for Arduino IDEs and includes `script/arduino_compile.bash` for testing Arduino compiles without the Arduino environment. 
+
+#### 10 Aug - more sensors
+
+Support has been added for a number of sensors including:
+* Ultrasonic range e.g. for depth measurement;
+* BME280 (temperature, humidity, pressure); 
+* Dissolved Oxygen; 
+* INA219 (voltage/current/load monitor) 
+* examples for a number of analog connected sensors added to the commonroom example (TDS & PH);
+
+To add the Ultrasonic sensor required adding modbus support, which should make it easy to add Modbus based devices. 
+
+All of these have been added without access to the physical hardware, and I would appreciate any reports of problems, or success.
 
 #### 21 July - mDNS 
 
