@@ -15,7 +15,6 @@ To be covered below:
 * Back Data / Logging - how we keep track of, and serve, old data
 * Interrupts
 * Power
-* [Processors](#processors) - including adding new ones
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
 * Captive Portal
@@ -23,6 +22,7 @@ To be covered below:
 * [Internationalization and Multilingual](#multilingual)
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * [State retention - Node File System; MQTT broker, logger, RTC](#state-retention---node-file-system-mqtt-broker-logger-rtc)
+* [Processors](#processors---including-adding-new-ones) - including adding new ones
 
 And in other documents
 
@@ -137,6 +137,8 @@ service frugaliot restart # Reconnect to this mosquitto
 * Power cycle clears this memory
 
 #### Processors - including adding new ones
+
+See [Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for a comprehensive list of boards that the code has been tested on. 
 
 In general Frugal IoT is intended to be processor agnostic, in practice it is tested and developed on a variety of ESP32 boards. 
 
