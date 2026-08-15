@@ -15,7 +15,7 @@ To be covered below:
 * Back Data / Logging - how we keep track of, and serve, old data
 * Interrupts
 * Power
-* Processors - including adding new ones
+* [Processors](#processors) - including adding new ones
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
 * Captive Portal
@@ -136,3 +136,18 @@ service frugaliot restart # Reconnect to this mosquitto
 * Currently, this includes just the timers and the total amount of time that sleep has happened for. 
 * Power cycle clears this memory
 
+#### Processors - including adding new ones
+
+In general Frugal IoT is intended to be processor agnostic, in practice it is tested and developed on a variety of ESP32 boards. 
+
+All the code should work on ESP8266 based boards, but as ESP32's have gotten cheaper there is no longer a strong cost advantage with the older  ESP8266. 
+
+Other processor candidates include STM, RPI and Arduino (ARM).
+
+* STM - generally do not include communications (WiFi, BLE)
+* Arduino (ARM) - currently more expensive than equivalent ESP32 boards and only really used by hobbyists.
+* RPI - More expensive than ESP32, even for the smallest RPIs. 
+
+So far - we haven't seen demand for anything except ESP32 and ESP8266, but would be happy to include support. Generally searching the code for "ESP32" would find places where there is currently board dependent code.  
+
+Most likely the biggest challenge will be libraries that are specific to a processor, even between ESP8266 and ESP32 there are differences, in many cases because the ESP8266 libraries are often unmaintained. 
