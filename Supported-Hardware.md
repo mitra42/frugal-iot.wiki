@@ -53,17 +53,21 @@ Load Cell | HX711 2kg | [€1.69](https://www.aliexpress.com/item/10050078180146
 Load Cell | HX711 200kg | [€4.29](https://www.aliexpress.com/item/1005006593556468.html) | Custom | Get the version with the brackets
 GPS | Quectel L76K GPS | ... | Custom | Optional with Heltec WiFi LoRa V4
 
-#### SHT - Temperature and Humidity Sensors
+#### SHT - Temperature, Humidity, Pressure Sensors
 
-So far I've tested and like - for different reasons - 3 SHT30 and 1 SHT40 sensor.
+So far I've tested and like - for different reasons - the Protected SHT30 or SHT40; the DS18B20 (for soil temperature); and AHT20+BMP280 if you need pressure, BME280 is waiting testing but should replace AHT20+BMP280.  
 
-| Sensor | Purchase | Connection | I2C Addr | Protected | Notes |
-|--------|----------|------------|----------|-----------|-------|
-| [Lolin SHT30 shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
-| SZHJW SHT30 | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
-| Protected SHT30 | [~€0.83 at 10x](https://www.aliexpress.com/item/1005004105448773.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall - multiple suppliers, shop around |
-| Protected SHT40 | [€1.56](https://www.aliexpress.com/item/1005009249847895.html) | 1 metre cable | 0x44 | Yes |  |
-| Waterproof DS18B20 | [€0.74 at 10x](https://www.aliexpress.com/item/1005008024174225.html) | 1 meter cable | OneWire | Yes | Only does temperature, but waterproof |
+| Sensor | THP | Purchase | Connection | I2C Addr | Protected | Notes |
+|--------|-----|----------|------------|----------|-----------|-------|
+| [Lolin SHT30 shield](https://www.wemos.cc/en/latest/d1_mini_shield/sht30.html) | TH | [€3.38](https://www.aliexpress.com/item/32762136940.html) | Shield or Socket | 0x45 | No | Standard shield, good for developing |
+| SZHJW SHT30 | TH | [SHT30-D for €0.90](https://www.aliexpress.com/item/1005005142437608.html) | holes | 0x44 | No | Cheapest I have found |
+| Protected SHT30 | TH | [~€0.83 at 10x](https://www.aliexpress.com/item/1005004105448773.html) | 1 metre cable | 0x44 | Yes | Really nice for remote probe or through wall - multiple suppliers, shop around |
+| Protected SHT40 | TH | [€1.56](https://www.aliexpress.com/item/1005009249847895.html) | 1 metre cable | 0x44 | Yes |  |
+| Waterproof DS18B20 | T | [€0.74 at 10x](https://www.aliexpress.com/item/1005008024174225.html) | 1 meter cable | OneWire | Yes | Only does temperature, but waterproof |
+| AHT20 or AHT21 | TH | | board | I2C | No | Often on a [board with BMP280](https://www.aliexpress.com/item/1005007702473893.html) |
+| BMP280 | T P | | board | I2C | No | Often on a [board with AHT20](https://www.aliexpress.com/item/1005007702473893.html) |
+| BME280 | THP | | board | I2C | No | Better replacement for AHT20+BMP280 board (untested) |
+| BME680 | THP+gas | | board | I2C | No | untested |
 
 #### Next up: Not necessarily in this order:
 
@@ -72,7 +76,6 @@ So far I've tested and like - for different reasons - 3 SHT30 and 1 SHT40 sensor
 **Pressure(( [MS5803](https://www.aliexpress.com/item/1005002282142016.html);
 *Soil Resistive*; 
 *Salinity*; 
-*Temperature/Humidity/Pressure* [AHT20+BHP280](https://www.aliexpress.com/item/1005007702473893.html) ;
 [BMP180](https://www.aliexpress.com/item/1005006223885039.html)
 
 ### Actuators
