@@ -13,7 +13,7 @@ Note: The system is under continuous development, steps may not always work exac
 
 * New window on browser
 * Open browser console (Chrome: View->Developer Tools -> Console) 
-* errors other than as noted bekiow could be an indication of some problem other than those identified below.
+* errors other than as noted below could be an indication of some problem other than those identified below.
 
 * Access frugaliot.naturalinnovation.org
   * Refresh page 
@@ -31,7 +31,7 @@ Note: The system is under continuous development, steps may not always work exac
 * Expect to see MQTT console messages e.g. `Received dev/lotus   esp32-242fd2`
   * If not then unsure what is going on.
 
-TODO add image of dashboard with console
+<img width="397" height="184" alt="Dashboard with console" src="https://github.com/user-attachments/assets/7290554d-8a30-4648-be4d-2d7f3d4ba23c" />
 
 #### Diagnosing Firebase
 * Switch "Organization" to Varta and Project to "Developers" 
