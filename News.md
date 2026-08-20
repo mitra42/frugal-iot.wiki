@@ -19,15 +19,15 @@ While we still recommend using PlatformIO (A VScode plugin) this release has bet
 #### 10 Aug - more sensors
 
 Support has been added for a number of sensors including:
-* Ultrasonic range e.g. for depth measurement;
-* BMP280 (temperature, pressure);
+* Ultrasonic range e.g. for depth measurement
+* BMP280 (temperature, pressure)
 * BME280 (temperature, humidity, pressure); (untested)
 * BME680 (temoperature, humidity, pressure, VOC); (untested)
-* AHT20 (temperature, humidity);
-* AHT21 (temperature, humidity); (untested)
+* AHT20 (temperature, humidity)
+* AHT21 (temperature, humidity)
 * Dissolved Oxygen;  (untested)
 * INA219 (voltage/current/load monitor)  (untested)
-* examples for a number of analog connected sensors added to the commonroom example (TDS & PH);
+* examples for a number of analog connected sensors added to the commonroom example (TDS & PH)
 
 To add the Ultrasonic sensor required adding modbus support, which should make it easy to add Modbus based devices. 
 
