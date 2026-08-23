@@ -8,6 +8,10 @@ TODO add KIYA
 
 ### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
 
+#### 22 Aug - SD card wear on server
+
+SD cards are the normal storage mechanism for small devices, like Raspberry Pi, so version 1.1.19 of the logger significantly reduces the wear on the SD by caching in memory. 
+
 #### 15 Aug - Raspberry Pi Installation
 
 There is a longstanding project to create a fully local server, while not complete yet this has been moved forward with documented instructions `INSTALLATION.md` and some support scripts to support Raspberry Pi's (4 or later and possibly Zero series).  
