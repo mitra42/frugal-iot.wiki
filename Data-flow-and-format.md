@@ -175,7 +175,7 @@ Incoming `set` messages change the node, the node echos back its current status.
 * Broker retains it
 * Broker does NOT send it back to nodes as they are only subscribed to e.g. dev/lotus/esp32-1234/set/#
 * Broker sends it on to any connected UX clients which now has confirmation
-* TODO - expand detail of handling on client
+* See [More details on what happens with incoming messages in the client](#more-detail-on-what-happens-with-incoming-messages-in-the-client)
 * Broker sends to logger
 * Logger stores in a file,
 * Logger passes to Forwarders
@@ -253,7 +253,6 @@ At the receiving node, it's turned back from LoRa to a message again and then is
 
 * System_Loramesher::processReceivedPacket -> System_Messages::queueIncoming
 * see above
-
 ### More detail on what happens with incoming messages in the client
 
 The client is a browser page loading `webcomponents.js`. It connects to the MQTT broker over WebSocket and builds up a hierarchy of web components, then keeps them live as messages arrive.
@@ -262,54 +261,75 @@ The client is a browser page loading `webcomponents.js`. It connects to the MQTT
 
 #### Connection and subscription
 
-- Page loads, `<mqtt-wrapper>` (or `<mqtt-admin>`) calls `GET /config.json` to fetch the server configuration including the list of known nodes.
-- `MqttWrapper.connectedCallback` → creates `MqttClient` which calls `mqtt.connect(server)`.
-- On `connect` event, any previously registered subscriptions are replayed.
-- `MqttWrapper` creates a project-level `MqttTopic` for `<org>/<project>` and subscribes to `<org>/<project>/#` — this wildcard catches all messages for the project.
-- The broker immediately replays retained messages for every known topic under that path.
+- Page loads, `<mqtt-wrapper>` (or `<mqtt-admin>`) calls `GET /config.json` to fetch the server configuration - organizations, projects, their known nodes, and the schema of modules and topics.
+- `MqttWrapper::connectedCallback` -> `appendClient` creates `<mqtt-client>`, which connects with `mqtt.connect(server)` once it knows which organization's broker credentials to use (username is the organization id, password its `mqtt_password` from `/config.json`). Changing organization ends the connection, drops that organization's subscriptions, and reconnects.
+- On the `connect` event everything in `mqtt_subscriptions` is (re)subscribed, so subscriptions registered before the connection - or before a reconnect - are replayed.
+- `MqttWrapper::addProject` creates a project-level `MqttTopicProject` and subscribes to the bare project path e.g. `dev/lotus`. Messages on that path are *discovery* messages whose **value** is a node id.
+- Nodes already listed in `/config.json` are added immediately (`MqttProject::nodesFromConfig`, or in headless mode those with a `lastseen`), so the UX shows known nodes before any discovery message arrives.
+- Each node subscribes to its own wildcard e.g. `dev/lotus/esp32-1234/#` (`MqttTopicNode::topicSubscribePath`) - that single subscription carries every value and parameter for the node.
+- The broker immediately replays retained messages for every topic under that path.
 
-#### Discovery — new node or group seen for the first time
+#### Discovery - new node or group seen for the first time
 
-- Retained message arrives for a node not yet in the tree, e.g. `dev/lotus/esp32-1234/frugal_iot/name` = `"My Sensor"`.
-- `MqttProject.topicValueSet` sees a new `nodeId` → creates `MqttNode` DOM element + `MqttTopicNode` data-tree node → subscribes to `dev/lotus/esp32-1234/#`.
-- `MqttNode.topicValueSet` sees a new `groupId` within the node → `addGroupFromTemplate(groupId)`:
+- Discovery message arrives e.g. `dev/lotus` = `esp32-1234`.
+- `MqttTopicProject::topicValueSet` -> if the node is unknown `addNode(id)` -> creates the `MqttTopicNode` data-tree node, subscribes to `dev/lotus/esp32-1234/#`, and (not headless) `MqttProject::addNode` adds the paired `<mqtt-node>` element. If the node is already known it just `tickle()`s the watchdog that tracks whether the node is still online.
+- `MqttTopicNode::topicValueSet` sees a twig whose `groupId` is not yet in the tree -> `addGroupFromTemplate(groupId)`:
   - Looks up `groupId` in `server_config.schema.modules` to get the list of expected leaf topics.
-  - Creates `MqttTopicGroup` + one `MqttTopic` per leaf in the data tree.
-  - Creates the matching DOM elements (`<mqtt-bar>`, `<mqtt-toggle>`, etc.) and appends them to the group.
+  - Creates the `MqttTopicGroup` and one `MqttTopic` per leaf in the data tree; `MqttNode::addGroupFromTemplate` then creates the matching DOM elements (`<mqtt-bar>`, `<mqtt-toggle>` etc) on top.
   - If `groupId` starts with `control`, fires `frugaliot:controlgroup` so dashboards can populate their dropdowns.
-- `frugaliot:topicschanged` is fired so dashboards can retry wiring that failed earlier because the node hadn't arrived yet.
+- A leaf that is not in the module template (e.g. `..._now`, `..._setpoint`, `..._out`) is added on the fly from a topic template by `addTopicFromTemplate`, then the message is routed again.
+- `frugaliot:topicschanged` is fired so dashboards can retry wiring that failed earlier because the node had not arrived yet.
 
 #### Routing an incoming message to the right element
 
-All messages for a node arrive through a single wildcard subscription. The path from broker to DOM is:
+All messages for a node arrive through that one wildcard subscription. The path from broker to DOM is:
 
-- `mqtt_client.on('message')` → iterates `mqtt_subscriptions`, calls callback of every matching subscription.
-- Node-level callback: `MqttTopic.message_received` (subscribed at the node level) → `this.element.topicValueSet(topicPath, message)` → `MqttNode.topicValueSet` (or `MqttTopicNode.topicValueSet` in headless mode).
-- `MqttNode.topicValueSet` strips the `<org>/<project>/<node>/` prefix (and `set/` if present) to get the twig. Filters out known legacy twigs. Then:
-  - `sendMessageToMatchingTopics(topicPath, twig, message)` → splits twig on `/` to get `groupId` + `leaf`, looks up the `MqttTopic` directly in the data tree (O(1), no scan).
-  - Calls `leafMt.message_received(topicPath, message)` on the leaf topic.
-- Leaf `MqttTopic.message_received`:
-  - If the topic has a paired DOM element: `this.element.topicValueSet(topicPath, message)` → `MqttReceiver.topicValueSet` on e.g. `MqttBar`.
-  - If headless (no element): updates `this.data[]` and `this.state.value` directly, calls `setWired` for wired parameters, fires `frugaliot:groupchanged`.
-  - If the topic has a `graphdataset`: calls `graphdataset.dataChanged()` → `graph.dataChanged()` → `chart.update()`.
+- `mqtt_client.on('message')` -> iterates `mqtt_subscriptions`, calls the callback of every subscription whose topic matches.
+- Node-level callback: `MqttTopicNode::message_received` -> `MqttTopicNode::topicValueSet`.
+- `MqttTopicNode::topicValueSet` strips the `<org>/<project>/<node>/` prefix (and `set/` if present) to get the twig e.g. `sht/temperature`. Known legacy twigs are filtered out here. Then:
+  - `sendMessageToMatchingTopics(topicPath, twig, message)` -> splits the twig on `/` into `groupId` + `leaf` and looks the leaf `MqttTopic` up directly in the data tree - `groups["sht"].topics["temperature"]` - O(1), no scan.
+  - Calls `leafMt.message_received(topicPath, message)`.
+- Leaf `MqttTopic::message_received`:
+  - If the topic has a paired DOM element: `this.element.topicValueSet(topicPath, message)` -> `MqttReceiver::topicValueSet` on e.g. `MqttBar`.
+  - If headless (no element): updates the data tree directly - `this.data[]`, `this.state.value`, `setWired` for a `wired` parameter - and fires `frugaliot:groupchanged`.
+  - Either way, if the topic has a `graphdataset`: `graphdataset.dataChanged()` -> `graph.dataChanged()` -> `chart.update()`.
 
 #### Value update on a leaf element
 
-`MqttReceiver.topicValueSet` distinguishes three cases by comparing the incoming `topicPath` against the topic's known paths:
+`MqttReceiver::topicValueSet` distinguishes three cases by comparing the incoming `topicPath` against the topic's known paths:
 
-- **Own value** (`topicPath` matches `topicPath`, `topicSetPath`, or the wired source): calls `valueSet(value)` which updates the DOM element in place. Returns `false` to suppress a full re-render if the subclass handles it (e.g. `MqttBar` updates its bar width directly). Also rolls the value up to the parent group element via `groupElement.setAttribute(leafAttribute(topicPath), value)` so group summaries (e.g. temperature + humidity in `MqttGroupSht`) can stay current.
-- **Parameter subtopic** (`topicPath` starts with `topicPath + /` or `topicSetPath + /`): the last path segment names the parameter (e.g. `max`, `min`, `wired`). Calls `parameterSet(parameter, value)` which updates `this.mt.<parameter>` with type coercion, then re-renders the element. Also rolled up to the group: `groupElement.setAttribute(leafAttribute(topicPath), message)`.
-- **Wired parameter** (`parameter === "wired"`): calls `MqttTopic.setWired(value)` → subscribes to the wired source topic so future values from that topic route to this element too.
+- **Own value** (`topicPath` matches `mt.topicPath`, `mt.topicSetPath`, or `mt.wired`): calls `valueSet(value)` which updates the DOM element in place. `valueSet` returns `false` to suppress a full re-render when the subclass has handled it itself (e.g. `MqttBar` sets its bar width directly).
+- **Parameter subtopic** (`topicPath` starts with `mt.topicPath + /` or `mt.topicSetPath + /`): the last path segment names the parameter (e.g. `max`, `min`, `wired`). Calls `parameterSet(parameter, value)` which sets the attribute on the element (causing a re-render via `attributeChangedCallback`) and mirrors the value onto `mt.<parameter>` with type coercion.
+- **Wired parameter** (`parameter === "wired"`): calls `MqttTopic::setWired(value)` -> subscribes to the wired source topic, so values published by another node's topic arrive at this same leaf and are treated as its own value.
+- Anything else is ignored - the usual cause is a late message from a topic this leaf used to be wired to.
+
+#### Where the data ends up
+
+For `dev/lotus/esp32-1234/sht/temperature` = `30.1`, with `mt` the leaf `MqttTopic` and `el` its paired element:
+
+- `mt.data` - the history, `[{time, value}, ...]`, appended to on every message and used for graphing. Also back-filled from the logger's CSV files by `MqttTopic::addDataFrom` (see below).
+- `mt.state.value` and `el.state.value` - the current value, converted from the string by `mt.valueFromText` according to `mt.type` (`float`, `bool`, `text`, `yaml`...). `mt.state.value` is set in both the element and the headless path so getters like `usableName` and `wiredTopic` work either way.
+- `mt.groupMt.state.temperature`, and the `temperature` attribute on the group element `<mqtt-groupsht>` - the roll-up that lets a group's summary line show several leaves at once. The name comes from `leafAttribute(topicPath)`, so `temperature/max` becomes `temperature_max`.
+- Parameters land on the topic itself: `.../sht/temperature/max` = `100` -> `mt.max` and the `max` attribute on the element. `wired` is special-cased to `mt.wired` plus a subscription.
+- If the topic is being graphed, `mt.graphdataset` points at the `<mqtt-graphdataset>` and `mt.data` is the dataset the chart draws.
+- Nothing is stored per-message in the DOM beyond these attributes - the DOM is a rendering of `mt`, and the data tree (`projectMt.nodes[id].groups[groupId].topics[leaf]`) is the authoritative copy in the client.
+
+#### Historical data
+
+- Live messages only ever give the client values since the page was loaded. Graphs fill in the past from the logger's CSV files.
+- `MqttTopic::addDataFrom(filename)` fetches `${server_config.logger.url}/${topicPath}/<date>.csv`, parses it (tolerating a truncated final line from a power cut mid-write), and splices the records into the same `mt.data` array that live messages append to - so a graph is one continuous series of `{time, value}`.
+- A day with no usable file gets a single `{time, value: null}` marker so the graph draws a dotted line across the gap rather than joining the days either side.
 
 #### User changes a value
 
 - User interacts with e.g. `<mqtt-toggle>` or `<mqtt-text>`.
-- Element's `onChange` handler calls `MqttReceiver.publish(value)` → `mqtt_client.publish(topicSetPath, value, {retain, qos})`.
-- The broker relays the set message to the node (next time connected) and also back to any subscribed clients, so the UI updates even before the node echoes.
+- The element's change handler calls `MqttTopic::publish(value)` -> `mqtt_client.publish(mt.topicSetPath, value, {retain, qos})` e.g. `dev/lotus/esp32-1234/set/sht/temperature/max` = `100`.
+- Changing a wiring publishes to `mt.topicWiredPath` (`.../set/<group>/<leaf>/wired`) with `retain=true, qos=1`.
+- The broker relays the `set` message to the node, and the node echoes back its new state as a non-`set` message, which arrives back at this client by the route above - that echo, not the local change, is the confirmation.
 
 #### Headless mode and dashboard events
 
-In headless mode (`<mqtt-wrapper headless>`) the full data tree is built but no `<mqtt-node>`, `<mqtt-group>`, or leaf elements are created. Dashboards listen for document-level events instead:
+In headless mode (`<mqtt-wrapper headless>`) the full data tree is built but no `<mqtt-node>`, `<mqtt-group>` or leaf elements are created. Dashboards listen for document-level events instead:
 
 | Event | When fired | Detail |
 |---|---|---|
@@ -317,7 +337,7 @@ In headless mode (`<mqtt-wrapper headless>`) the full data tree is built but no 
 | `frugaliot:groupchanged` | any value or parameter arrives for a group | `{ nodeMt, groupId, groupMt, changed: [attrName] }` |
 | `frugaliot:topicschanged` | a new node or group appears in the tree | `{ project: MqttTopicProject }` |
 
-A dashboard calls `wrapper.projectMt.findTopic(fullPath)` to retrieve `MqttTopic` objects from the tree, then creates standalone display elements (e.g. `<mqtt-bar>`) and binds them: `barEl.mt = sensorMt; sensorMt.element = barEl;` — the element must be pre-bound before `appendChild` to prevent `connectedCallback` from creating a duplicate subscription.
+A dashboard calls `wrapper.projectMt.findTopic(fullPath)` to retrieve `MqttTopic` objects from the tree, then creates standalone display elements (e.g. `<mqtt-bar>`) and binds them: `barEl.mt = sensorMt; sensorMt.element = barEl;` - the element must be pre-bound before `appendChild` to prevent `connectedCallback` creating a duplicate subscription. Once bound, that leaf's messages take the element path above instead of the headless one.
 
 
 
