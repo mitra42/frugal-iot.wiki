@@ -54,8 +54,13 @@ This is a very small, cheap and simple board,
 * It only exposes 0..10, 20 and 21
 * 2 and 9 are involved with boot - 9 can be used as an output, but avoid as input
 * 8 is connected to the onboard LED, only really use if want to external the LED.
-* Typically I2C SDA=4 SCL=5 but these need to be defined as defaults are 8 and 9, interfering with LED
 * Only 0..4 can be used for analog, so if need an extra Analog, move I2C to 5/6
+* I2C is defined by defaults as 8 and 9, but that interferes with the LED and boot button. Typically I use
+```
+-D I2C_SDA=6
+-D I2C_SCL=5
+-D SENSOR_<name of sensor>_POWER3v3_PIN=7
+```
 
 Note Pinouts online for this are in some cases wrong ... 
 
