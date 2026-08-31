@@ -6,20 +6,31 @@ A rolling log of news from Frugal IoT.
 
 TODO add KIYA
 
-### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
-
 
 #### 30 Aug - Improved Admin controls
 
 As part of moving to the new UI, the admin process has been cleaned up into a new page - accessed by the gear icon at the top right of the page. The same functionality is there, but its easier to access, especially on a mobile. 
 
+<img width="168" height="174" alt="image" src="https://github.com/user-attachments/assets/e6afb530-fb08-4662-8b31-b704a35f7c8c" />
+
+
 #### 29 Aug - Improved login process on server
 
 The login screen for the server is now improved, previous it was just a name, password and registration tab, now it also has a "Forgot Password" process that uses the email address for a typical dialog the user should be familiar with. 
 
+<img width="184" height="174" alt="image" src="https://github.com/user-attachments/assets/cf90bf3a-7ea6-4370-82b6-a4a58dd9d64d" />
+<img width="129" height="174" alt="image" src="https://github.com/user-attachments/assets/2d389e2c-b274-4a1e-b268-231237948606" />
+
+### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
+
 #### 28 Aug - New UI 
 
 The UI has been completely updated, it now shows a bank of cards in summary, a card can be clicked to get the bar displays etc, and then flipped over to the back where settings can be adjusted. 
+
+<img width="202" height="174" alt="image" src="https://github.com/user-attachments/assets/b50c54b3-5c5d-4d60-ac28-44d2ee39f114" />
+<img width="202" height="174" alt="image" src="https://github.com/user-attachments/assets/0efe2f16-3a40-4fba-89ea-03149282d5ee" />
+<img width="117" height="174" alt="image" src="https://github.com/user-attachments/assets/97d6ee5d-ce85-4949-8b00-2979346c32cd" />
+
 
 TODO add photos
 
