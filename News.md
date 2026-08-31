@@ -8,6 +8,27 @@ TODO add KIYA
 
 ### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
 
+
+#### 30 Aug - Improved Admin controls
+
+As part of moving to the new UI, the admin process has been cleaned up into a new page - accessed by the gear icon at the top right of the page. The same functionality is there, but its easier to access, especially on a mobile. 
+
+#### 29 Aug - Improved login process on server
+
+The login screen for the server is now improved, previous it was just a name, password and registration tab, now it also has a "Forgot Password" process that uses the email address for a typical dialog the user should be familiar with. 
+
+#### 28 Aug - New UI 
+
+The UI has been completely updated, it now shows a bank of cards in summary, a card can be clicked to get the bar displays etc, and then flipped over to the back where settings can be adjusted. 
+
+TODO add photos
+
+#### 26 Aug - Raspberry Pi Bridging
+
+The local RPI based server can now bridge to a production server like frugaliot.naturalinnovation.org, this means a site could install a bunch of sensors and a RPI and operate locally while still sending data, and receiving commands, over the net when the net is up. 
+
+Note: This does *not* store and forward sensor readings, so its not a remote logging setup (yet)
+
 #### 22 Aug - SD card wear on server
 
 SD cards are the normal storage mechanism for small devices, like Raspberry Pi, so version 1.1.19 of the logger significantly reduces the wear on the SD by caching in memory. 
