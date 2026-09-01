@@ -65,5 +65,18 @@ This is a very small, cheap and simple board,
 Note Pinouts online for this are in some cases wrong ... 
 
 [Artronshops pinout](https://dl.artronshop.co.th/ESP32-C3%20SuperMini%20datasheet.pdf) looks correct except need to move SDA away from pin 8.
+#### ESP32-C3-Zero
+
+This board is similar to the ESP32-C3-Supermini, but not the same - it exposes more pins (9 on each side) and comes from multiple manufacturers with differences I'm not sure about. 
+
+* It exposes GPIO 0..10, 18,19,20,21
+* ADC1 is on GPIO 0..4, there is also ADC2/0 on pin 5, but I believe that is unusable on a C3 when WiFi is used.
+* GPIO 2,8 and 9 are involved with boot (a huge waste IMHO) so these can't be held low during boot.
+* SDA=8, SCL=9 is the default and probably a good choice since they should pull high. 
+* 10 is the build in LED, so only use if externalizing that LED. (Note some docs erroneously say Pin 8)
+* 18,19,20,21 are the USB and UART, so probably avoid them. 
+* Which leaves probably. ...... I2C on 8, 9 and maybe 2 as the Vcc output to power it. 
+* ADC on 0,1,3,4 (not 2 because if its low it could break a power cycle) 
+
 
 #### TODO add more boards
