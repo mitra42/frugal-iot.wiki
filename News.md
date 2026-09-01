@@ -55,10 +55,10 @@ While we still recommend using PlatformIO (A VScode plugin) this release has bet
 #### 10 Aug - more sensors
 
 Support has been added for a number of sensors including:
-* Ultrasonic range e.g. for depth measurement
+* Ultrasonic range e.g. for depth measurement (untested)
 * BMP280 (temperature, pressure)
 * BME280 (temperature, humidity, pressure); (untested)
-* BME680 (temoperature, humidity, pressure, VOC); (untested)
+* BME680 (temoperature, humidity, pressure, VOC);
 * AHT20 (temperature, humidity)
 * AHT21 (temperature, humidity)
 * Dissolved Oxygen;  (untested)
