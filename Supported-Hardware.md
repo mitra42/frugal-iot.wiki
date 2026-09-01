@@ -67,7 +67,7 @@ So far I've tested and like - for different reasons - the Protected SHT30 or SHT
 | AHT20 or AHT21 | TH | | board | I2C | No | Often on a [board with BMP280](https://www.aliexpress.com/item/1005007702473893.html) |
 | BMP280 | T P | | board | I2C | No | Often on a [board with AHT20](https://www.aliexpress.com/item/1005007702473893.html) |
 | BME280 | THP | | board | I2C | No | Better replacement for AHT20+BMP280 board (untested) |
-| BME680 | THP+gas | | board | I2C | No | untested |
+| BME680 | THP+gas | | board | I2C | No | Updated BME280 with gas test |
 
 #### Next up: Not necessarily in this order:
 
