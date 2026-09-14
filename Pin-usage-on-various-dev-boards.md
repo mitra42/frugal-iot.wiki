@@ -36,16 +36,21 @@ Lolin pages for [D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) [D1 Mi
 
 #### Lolin S2 Mini
 
-This is my current favorite board, affordable and with lots of pins. 
-* Best for analog or digital are on 6,8,10,13,14,15 
-* also 7,9,11,12 but they are also used for SPI and I've seen issues on pin 11; 
-* also Digital but not analog on 28,37..44
-* ADC2 is shared with WiFi pins 16..19,21..24, so better not to use it 
+This is my current favorite board, affordable and with lots of pins.  The boards are labeled by GPIO number which is the number I 
+use below, rather than a pin number in board order. 
+* Best for analog (ADC1) or digital are GPIO1..10
+  * but GPIO7,9 may also used for SPI (which also uses 11 and possibly 12) (other docs say 38..41, not sure which are correct)
+* also Digital but not analog on GPIO21,33..40
+* ADC2 is shared with WiFi pins GPIO11..18, so better not to use them for ADC (might be usable for digital)
+* DAC is on GPIO17 or GPIO18, note that GPIO18 has a 10k pullup. 
 * I2C: SDA=33 SCL=35 (Other docs saying 13 & 14 are probably wrong)
 * avoid TX=39 RX=37 
-* avoid SPI 7,9,11,12 (other docs say 38..41 which are probably wrong)
+* GPIO15 is the LED so only use to move LED external. 
 
-[Lolin official S2 mini page](https://www.wemos.cc/en/latest/s2/s2_mini.html)
+[Lolin official S2 mini page](https://www.wemos.cc/en/latest/s2/s2_mini.html) and [schematic](https://www.wemos.cc/en/latest/_static/files/sch_s2_mini_v1.0.0.pdf)
+These two sources are not in agreement, so I'm going from the schematic.
+[Letscontrolit](https://www.letscontrolit.com/forum/viewtopic.php?t=9759)
+[espboards](https://www.espboards.dev/esp32/lolin-s2-mini/). 
 
 #### Tenstar ESP32-C3 Supermini
 
