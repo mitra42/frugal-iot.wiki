@@ -11,7 +11,6 @@ To be covered below:
 
 * System Architecture
 * LoRa - how we'll handle longer range communications outside of WiFi range
-* Control - how parts are hooked together into control systems
 * Back Data / Logging - how we keep track of, and serve, old data
 * Interrupts
 * Power
@@ -26,6 +25,7 @@ To be covered below:
 
 And in other documents
 
+* [Controls](https://github.com/mitra42/frugal-iot/wiki/Controls) a core building block, wiring inputs to outputs via standard, or custom algorithms.
 * [Graphing](https://github.com/mitra42/frugal-iot/wiki/Graphing-%E2%80%90-how-it-is-implemented-and-used)
 * [Messages - the core of Frugal IoT](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-passing)
 * [Naming - how messages are addressed](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format#message-structure)
