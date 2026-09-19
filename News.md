@@ -6,6 +6,40 @@ A rolling log of news from Frugal IoT.
 
 TODO add KIYA
 
+#### 19 Sept - Actuator support in deep sleep
+
+Actuators are now supported in Deep Sleep, if they are on a supported pin, then they can optionally stay active during sleep. This has to be used with care, as for example a LED can stay on, or relay actuated. 
+
+#### 17 Sept - Watching battery level
+
+Nodes using Deep Sleep (`Power_Deep`) have, for a while, checked their battery level on waking and gone back to sleep for an hour if it is dangerously low and could cause brown-out.   This is now done for any node once per cycle, .
+
+#### 15 Sept - Sensor_Voltage
+
+Generic Analog sensors read the number returned by the `analogRead` function, however those values are not linear to the actual voltage.   ESP32’s include internal calibration of that curve which is then compensated for in the `analogReadMilliVolts(pin)` function. The new Sensor_Voltage class is probably a better class to use for sensors that return an analog value. 
+
+#### 13 Sept - Actuator_Analog 
+
+If you want to output a voltage, using either DAC (Digital To Analog Conversion) on boards that support it, 
+or PWM on boards that don’t.  
+
+* This is untested so far on physical hardware - feedback or bug reports are very welcome and will be prioritised.
+
+#### 11 Sept - Soil Modbus 
+
+Now that there is Modbus support, its fairly easy to add other modbus sensors, there is now support for common soil modes sensors.  
+
+In the case of multiple sensors, these can be auto-provisioned. 
+
+* This is untested so far on physical hardware - feedback or bug reports are very welcome and will be prioritised.
+
+#### 9 Sept - Time setting on offered nodes
+
+A node that can’t reach NTP - either because it is off-grid, or because it's on the LoRa Mesh, can now set its time through the captive portal  
+
+#### 7 Sept - Invalid sensor detection
+
+Sensors which were malfunctioning or not connected used to report invalid numbers - like 0°C, now they report “nan” which the User Interface should interpret and grey-out or otherwise indicate.
 
 #### 30 Aug - Improved Admin controls
 
