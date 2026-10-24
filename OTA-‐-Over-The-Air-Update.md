@@ -13,25 +13,25 @@ Appropriate controls are in place so that an Organization can control which of i
 
 ## From the device's perspective
 
-<img width="33%" align="right" alt="UX showing otakey" src="https://github.com/user-attachments/assets/eae61e91-e410-49e1-9aff-36bd58facc45" />
+<img width="33%" align="right" alt="UX showing otakey" src="https://github.com/user-attachments/assets/7de51baf-a21e-4429-ae0a-ffcd70efde74" />
 
 Each device has a unique Node id, e.g. `esp8266-fb94bb` that comes from the board manufacturer. 
 
 Each device also has an OTA key, which is a combination of its `SYSTEM_OTA_SUFFIX` (e.g. "sht" for the SHT based boards) and its `SYSTEM_OTA_PREFIX` which is usually the dev board used (either the `board` or `variant`).
 
-You can see both of these on the UX under the drop-down for the node name. 
+You can see both of these on the UX on the back-side of the devices card (click the card once to expand it, and then the gear icon `⚙`)
 
-During startup, and then again periodically, the device checks with the server. 
+During startup, and then again periodically (once an hour by default), the device checks with the server. 
 If the version of software the device is running is not the same as that on the server, then the device downloads a new version and restarts.
 
 These parameters are configurable (with care) in `platformio.ini`:
 
-* OTA_SERVER_MS: defaults to 3600000 which is 1 hour (60*60*1000 milliseconds)
+* OTA_SERVER_MS: defaults to 3600000 which is 1 hour (60 * 60 * 1000 milliseconds)
 * OTA_SERVER_PATH: defaults to `https://frugaliot.naturalinnovation.org/ota_update/` which you should only change if you have your own OTA server or clone of `frugal-iot-server`
 
 #### Exceptions
 
-* The Sonoff basic R2 is based on the `ESP8285` chip, which doesn't have enough memory to do an OTA. The basic R4 works fine.
+* Some significantly older devices (like the Sonoff basic R2) are based on the `ESP8285` chip, which doesn't have enough memory to do an OTA. The Sonoff basic R4 auto-updates like anything else and is recommended.
 * Devices connecting via the LoRa mesh cannot OTA, LoRa is not high enough bandwidth. They will however update if/when they are connected to a WiFi when they attempt to OTA.
 
 ## From the Developer's perspective.
@@ -65,7 +65,10 @@ Once the file is uploaded, within an hour, all active nodes should have download
 
 On the `OTA` tab, you can see a list of currently available files. 
 
-**Warning**: Its tricky to compile updates via a USB cord, and OTA.  If you flash from your laptop, and there is also an older OTA file then the device will download the old file and update.  The best way to manage this is to delete the existing OTA file from the `OTA` tab, and then upload your own file when done. 
+**Warning**: Its tricky to combine updates via a USB cord, and OTA.  If you flash from your laptop, and there is also an older OTA file then the device will download the old file and update. There are two ways to do this ....
+1: Delete the existing OTA file from the `OTA` tab, so neither the device (nor any others in the field with that ota_key) will self-update.
+2: Upload each version of your new code to the `OTA` tab, directed at the specific node-id.
+3: In your `platformio.ini` set `-D SYSTEM_OTA_PAUSE`, a device flashed with this code will not self-update. BUT make sure to flash a version without this flag before installing, otherwise it will never self-update.
 
 **Warning** If you muck up - for example uploading a file with the wrong SYSTEM_OTA_SUFFIX or something like that, the devices are quite capable of updating to that version and no-longer updating correctly. The best way out of this is either a: flash from the USB. or b: upload a file for the specific Node Id. 
 
@@ -103,7 +106,7 @@ All of these require the user has OTAUPDATE permissions.
 
 #### Client (administration)
 
-Client administration happens in `MqttAdmin` under the `OTA` tab. 
+Client administration happens in `admin.js` under the `OTA` section. 
 
 A form is presented for composing the information for a `POST /ota_update` and a list of files is presented, and these can be deleted.
 
