@@ -95,6 +95,18 @@ This is a very small, cheap and simple board,
 Note Pinouts online for this are in some cases wrong ... 
 
 [Artronshops pinout](https://dl.artronshop.co.th/ESP32-C3%20SuperMini%20datasheet.pdf) looks correct except need to move SDA away from pin 8.
+
+
+#### SONGXIN ESP32-C3 with 72x40 OLED 
+
+<img width="30%" alt="ESP32 C3 with OLED" align="right" src="https://github.com/user-attachments/assets/f6fe8ced-29a5-47dd-82fc-6d8e6baf28d5" />
+
+This is the smallest, cheapest board I know of with a display, albeit a tiny display.
+
+It exposes the same GPIO's as the Supermini above, but on different pins, the rational for which pins to use is the same. 
+
+The 72x40 OLED shares the I2C bus on GPIO SDA=5 & SCL=6. So its not quite clear what the SCL and SDA labels on the widely available pinout images are.
+
 #### ESP32-C3-Zero
 
 This board is similar to the ESP32-C3-Supermini, but not the same - it exposes more pins (9 on each side) and comes from multiple manufacturers with differences I'm not sure about. 
