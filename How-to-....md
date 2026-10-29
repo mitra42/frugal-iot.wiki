@@ -46,45 +46,10 @@ Note ... much of the admin section will be out of date, as functionality is grad
 
 #### How to add an organization
 
-** Note this may be out of date, and almost certainly requires admin priviliges you don't have ! **
+There is a script to do this, has to be run by someone with shell access to the server.
 
-Each group using Frugal IoT should have an `organization`
-- `organizations` will be used for controlling permissions etc
-- The organization's abbreviation is the first part of `topics`
-
-To add an Organization: Select
-* A short abbreviation - one word, all lower case e.g. "abc"
-* A password - typical password rules, no spaces e/.g. "mysecret!1234"
-  * (at the moment this isn't very secret, we'll fix this as part of [issue#89](https://github.com/mitra42/frugal-iot/issues/89)
-  
-* On `frugaliot.naturalinnovation.org` (currently only mitra can do this - create an issue):
-  * `mosquitto_passwd -b /etc/mosquitto/mosquitto_passwords` `abc` `mysecret!1234`
-    * its unclear if permissions on this file should be `-rwx------ mosquitto mosquitto`, or be owned by root as message says
-  * `service mosquitto restart`   # This might not be necessary, its unclear
-
-* Create a configuration file in [frugal-iot-server/config.d/organizations](https://github.com/mitra42/frugal-iot-server/tree/main/config.d/organizations)
-  * use the existing dev.yaml as a template
-  * In future: The config.d file will be removed from the git because it may contain private passwords for the mqtt broker so for now if using `frugaliot.naturalinnovation.org` this means contacting Mitra to get it posted to the server. 
-
-* Edit the code for the nodes. 
-  * Make sure your `main.cpp` sets the correct organization. e.g. 
-    * As first thing under the `include`s 
-      * `System_Frugal frugal_iot("abc", "developers", "SHT30", "SHT30 Temperature and Humidity Sensor");` 
-        * Note the project name in the code is usually `developers` and then later configured on devices on deployment      
-    * and in main.cpp:setup
-      * `frugal_iot.configure_mqtt("frugaliot.naturalinnovation.org", "abc", "notverysecret");
-        * (in future this information will come from the `data` directory so that it is not made public in git) 
-
-Note: A longer name, and a description are likely to be required for organizations in future.
-
-* Add permissions for this organization
-  * At least .... add `1 ADMIN abc` and `0 READ abc` or `1 READ abc` (for some TBD reason it wont allow login if just admin permissions)
-    * At the moment (and it needs fixing) I can only do this offline by downloading the frugal-iot.db using sql to add then ...
-    * service frugaliot stop; sftp frugal-iot.db; service frugaliot start; // order is important as server will write the db while stopping 
-  * Edit permissions using dashboard/admin.html to add org's admins
-
-* Add OTA directory: `frugal-iot-server/ota/abc`
-
+Usage: scripts/addorganization.zsh <org-id> <org-name> <email> <phone> <password>
+Example: scripts/addorganization.zsh abc "Clever People" foo@abc.org +61123456 "secret!123"
 
 #### Adding a project
 
@@ -96,14 +61,6 @@ Enter a short, all lower case, no spaces, name for the project (latin alphabet o
 
 #### Moving a device to a new project
 
-This can be done on the device itself, or the UX .
-
-If you have physical access follow the following steps - in order! 
-* Access the device's captive portal - connect to it its WiFi
-* Change the project, make sure to get the new name EXACTLY right, it will be lower case and is the id, NOT the name of the project (e.g. "lotus" not "Lotus Ponds"
-* Restart the device - which you can do from the captive portal. 
-* Check anything that might be wired to this device - controls etc, they will need updating in the UX. 
+While you could just change the defines and reflash the device, this will leave some inconsistent messages on the server. 
 
 If you have admin privileges, you can click on the Nodes tab, to see a list of nodes, the project id is actually a drop-down.  
-
-Note, that whichever way you change the node it may show up in the old project as well until the server reboots, data there will be out of date, and changes made to the old version will not propogate to the device. (This will get fixed, but is low priority). 
