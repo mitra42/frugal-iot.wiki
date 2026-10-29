@@ -4,7 +4,7 @@ If you want to program and configure a device ....
 
 ## Programming the device
 
-The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO.
+The board can be programmed using either the Arduino IDE or Visual Studio with PlatformIO, or if the code is already compiled using the web interface. 
 
 The instructions for using them are quite different.  We recommend PlatformIO for most developers, but Arduino IDE is simpler, especially if you just want to flash an existing example to a device.   
 
@@ -13,6 +13,16 @@ I have *not* had time to document installation instructions for these two progra
 Start with choosing what example you want to install.
 
 Notes below assume you picked the SHT temperature and humidity sensor, but instructions are the same for other sensors. 
+
+### Flash via the web User Interface
+* On a laptop (sorry, this can't work on a phone)
+* Log into the dashboard and select your organization
+* Click on the `⚙` icon to access the Admin page
+* Look for the `OTA` section, this gives a list of firmware images already uploaded. 
+* Click the `⚡` icon for the matching file, e.g. to flash an `SHT` on to a `S2 mini` the file is `sht_s2_mini`
+* If you don't see the `Flash over USB` section, then you need to ask an Admin for permissions to `OTAFLASH`
+* Plug the board into your USB and click `Connect board`
+* Click Flash - you should see it uploaded and then the board will reset and you'll see debugging information (if any)
 
 ### Flash an app on PlatformIO 
 * If anyone wants to create, or link to, a page on how to install PlatformIO please feel free to!
@@ -61,12 +71,12 @@ On the `S2 mini` which we use for a number of projects, we have found new ones w
 Your device should be live now, and you'll be watching it initialize and try (and fail) to connect to WiFi. 
 
 * On your phone or laptop - open the WiFi Settings,
-* Look for a new network like esp8266-abcdef or esp32-abcdef and connect to it
+* Look for a new network like `sht 1a2b3c` and connect to it
 * Your phone should put up a captive portal - this can take a minute (especially on iPhone) 
 ![Captive Portal](https://github.com/user-attachments/assets/1061b7d7-7eec-4e78-9fc1-082c86a308f9)
 * Pick your WiFi from the drop-down and enter its password
 * Enter the name of your project, pick `dev` for now unless you’ve arranged for a different project name.  
-* At the moment, if you want your own project, then we need to add it to the server manually, so please [open a new issue](https://github.com/mitra42/frugal-iot/issues/new) and request.
+* At the moment, if you want your own project, see [How to add a project](https://github.com/mitra42/frugal-iot/wiki/How-to-...#adding-a-project)
 * Give your device a short name, and a longer description
 * Hit `SAVE` - the portal should say `Settings Updated`
 
