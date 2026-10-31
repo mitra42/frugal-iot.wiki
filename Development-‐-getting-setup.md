@@ -1,6 +1,6 @@
-I have been asked what people need to participate in development, either of their own nodes, or of the library. 
+If you want to participate in development, either of your own nodes, or of the library ...
 
-What you need will depend on what you plan on doing - which I fit into about three categories i.e. do you want to.
+What you need will depend on what you plan on doing - which I fit into three rough categories i.e. do you want to.
 * Assemble an existing project, such as a Temperature sensor, or program a Sonoff. 
 * Develop a new node, for example you want to build a node with temperature, humidity soil and pressure. 
 * Work on the library and core itself. 
@@ -9,7 +9,7 @@ section                       | Assemble                   | Develop a node     
 ------------------------|----------------------------|--------------------------------------------------|----------------- 
 Tools                   | See the how-to guides      | Most of the tools below                          | Ditto
 Dev boards & sensors    | See the how-to-guides      | Just the dev board and sensor you are working on | A good range as suggested below
-Software platform (IDE) | Arduino IDE or Platform IO | Platform IO                                      | PlatformIO
+Software platform (IDE) | Arduino IDE or Platform IO | Platform IO though Arduino IDE might work        | PlatformIO
 Software configuration  | See how-to-guides          | See below                                        | See below
 
 
@@ -28,7 +28,7 @@ Drill and bit || If you want to add external aerials to boxes
 Multimeter | [€3.80](https://www.aliexpress.com/item/1005006866112136.html) | Doesnt have to be fancy, I prefer the non-auto-ranging type.
 USBC power measurement | [€5.65](https://www.aliexpress.com/item/1005007054185922.html) | if you want to test power requirements or work on power, I have the KWS-2302C
 Philips screwdriver | | 
-Heat shrunk + shrinker | [€7.84](https://www.aliexpress.com/item/1005007094068304.html) | heat shrunk is used to insulate solder joints, you can use a hair dryer if necessary but it tends to heat, and risk damaging, everything around it.  
+Heat shrink + heat gun | [€7.84](https://www.aliexpress.com/item/1005007094068304.html) | heat shrink is used to insulate solder joints, you can use a hair dryer if necessary but it tends to heat, and risk damaging, everything around it.  
 Solder sucker | [€2.35](https://www.aliexpress.com/item/1005006000431903.html) | Because we all make mistakes
 Cable/zip ties | [€1.16](https://www.aliexpress.com/item/4000811286458.html) | to hold things together, and relieve strain - get the smallest ones.  
 Velcro cable ties | [US7.65](https://www.amazon.com.au/VELCRO-Brand-Reusable-Fastening-Organizing/dp/B001E1Y5O6) | You can certainly get cheaper, but I keep coming back to these ones. 
@@ -42,37 +42,42 @@ Total      | ~€54.60 |
 ## Parts for sensors
 #### Development boards: 
 
-See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) where you will find a list of boards currently tested. There is a note at the bottom for recommended ones, and I would recommend getting a couple of each since there is nothing more annoying than frying a board, and not having a $5 replacement! Get three of the Lilygo T3S3 if you want to test LoRa mesh networking. I hope to source cheaper LoRa boards, and have a few brands on order, but nothing yet arrived and tested.
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) where you will find a list of boards currently tested. There is a note at the bottom for recommended ones, and I would recommend getting a couple of each since there is nothing more annoying than frying a board, and not having a $5 replacement!  My current go-to's for development are [Super Mini Pro](https://www.aliexpress.com/item/1005009897797706.html) because its antenna gives decent wifi range and the [Songxin C3 + OLED](https://www.aliexpress.com/item/1005008079598101.html) because the small OLED helps debugging, but any ESP32 dev board should work fine.
+
+Get three of the [Lilygo T3S3](https://www.aliexpress.com/item/1005004627139838.html) or [Heltec](https://www.aliexpress.com/item/1005008289472407.html) if you want to test LoRa mesh networking. 
 
 #### Sensors
-This will depend what you want to measure.  I generally develop and test on the SHT30. I work on the cheap ones but for deployment prefer the Deeley or equivalent with about a 1 meter cable.  ENS160AHT21 is also good for broader air quality 
+This will depend what you want to measure.  I generally develop and test on the [SHT30](https://www.aliexpress.com/item/1005009943087915.html). I often develop cheap ones but for deployment prefer this one, with about a 1 meter cable.
 
-You will want at least one sensor that returns analog. I test on the soil meter. 
+You will want at least one sensor that returns analog. I test on the [capacative soil moisture detector](https://www.aliexpress.com/item/1005007353966390.html). 
 
-I am currently working to get a load sensor (200kg) working for cheap networked scales. 
-
-See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for links
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for other options.
 
 #### Actuators
 
-I would recommend getting a few of the Sonoffs. The R2's work well, but are a small ESP8266 compatible chip, which has too small a memory so cannot be updated Over-The-Air, I have just bought some R4's which are ESP32 and will test.   R3's are apparently hard to program. 
+I would recommend getting a few of the [Sonoffs R4 Basic](https://www.aliexpress.com/item/1005006186414209.html). The R2 is too small for OTA, and the R3 is not easily programable. Note that the FTDI tool shown above is needed for programming.
 
-See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for links
+See  [supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware) for other options.
 
 #### Enclosures
 
 I have had good results with the range of ABS boxes from Vance. They come in different sizes, e.g. [61x36x22 for €0.30 plus shipping](https://www.aliexpress.com/item/1005008685113834.html) which is a good width for most development boards.  Because shipping costs more than the product on boxes, it might be worth looking locally, or buying a larger quantity. 
 
+More recently I've taken to using 40mm pipe with [end-caps](https://www.aliexpress.com/item/1005009467392619.html) because its available anywhere.  
+
 #### Power
 
-Building a power solution is an evolving task (solar, battery, etc), please ping me if you are interested, otherwise everything above will work off USB power.
+I have built a variety of power solutions - see [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for the breakdown. 
+
+For development, a USB cord to your laptop works fine. Do not assume nodes will work with power-banks, the banks turn off at the low current that a node draws, so rarely work. 
 
 ## Software etc.
 
-While the system works on Arduino IDE, for anything more than just flashing an existing application to a node, I recommend going directly to either PlatformIO or PIOArduino (but not both) which are (free), almost identical, plugins for Visual Studio (at the moment Frugal-IoT works with both).
- 
-There are tutorials online for installing Visual Studio, and adding PIOArduino, such as [this](https://randomnerdtutorials.com/vs-code-pioarduino-ide-esp32/).
+While the system works on Arduino IDE, for anything more than just flashing an existing application to a node, I recommend going directly to either PlatformIO which is (free).
 
+There are tutorials online for installing Visual Studio, and adding platformio, such as [this](https://randomnerdtutorials.com/vs-code-pioarduino-ide-esp32/). 
+
+Note that there is "Platformio" and "Pioarduino", they are almost identical, Frugal IoT should work with both, but we test on PlatformIO. Do *NOT* install both, they clash. 
 
 How you configure your code will depend on whether you want to develop a node, or work on the library itself.  
 Working on the library is slightly more complicated and the differences are flagged below. 
@@ -85,7 +90,9 @@ Open Visual Studio, click the Home icon (bottom left); `New Project`; call it wh
 
 If you want to test with Arduino IDE as well, then put it in `Documents/Arduino/` as it tends to be fussy about project location.
 
-Once the project opens, add files to `data/wifi` with the wifi routers you use frequently, you can flash this to each of your devices, and they survive flashing new code.
+Once the project opens, add files to `/data` for the wifi routers you use frequently, for example a file called `wifi.My Home` with content `foobar` will connect to your `My Home` WiFi with `foobar` as the password. 
+
+You can flash this to each of your devices, and it survives flashing new code.
 
 **Just for developing on the library**
 
@@ -105,20 +112,22 @@ git clone https://github.com/mitra42/frugal-iot
 
 This downloaded library will override the library automatically installed during builds.
 
-**For either working on your node, or on the library**
+**For working on your node**
 
-Copy an example e.g. `YourProjectName/lib/examples/sht30/sht30.ino` to `YourProjectName/src/main.cpp`, 
-you can edit this for your current application
+Copy an example e.g. all the files in `https://github.com/mitra42/frugal-iot/tree/main/examples/sht` to `YourProjectName`, 
+you can edit this for your current application.
 
-AND copy `YourProjectName/lib/examples/sht30/platformio.ini` to `YourProjectName` and edit it. 
-about line 21: `src_dir = .` should be commented out as `; src_dir = .`
+Sometimes its easier to clone the whole git repo and then copy the `examples/sht` directory from it. 
 
-Once done it should look somewhat like this ...
+**To work on your node, and the library, for example developing a sensor and its example**
+
+* Copy an example
+* Create a `lib` directory
+* `cd lib`; `git clone https://github.com/mitra42/frugal-iot Frugal-IoT`
 
 **YourProjectName** 
 * `data`       Top of tree of configuration flashed to file system on device - overwritten during operations
-  * `wifi`     Pre defined wifi access points - note these can be added to from captive portal
-    * `_HOME_` File containing password of a router with SSID=_HOME_
+  * `wifi.My Home`     Pre defined wifi access points - note these can be added to from captive portal
 * `lib`            Local copy of the library if you are developing the library.
   * `Frugal-IoT`     Cloned as noted above
     * `docs`           Obsolete and being merged into the wiki - ignore this directory
@@ -129,9 +138,13 @@ Once done it should look somewhat like this ...
     * `src`            The library source files - documented elsewhere **(TODO find where!)**
     * `library.json`   Update this if push a new version - used by PlatformIO
     * `library.properties` Update this if push a new version - used by Arduino IDE
-* `src`
-  * `main.cpp`       The app you are currently working on.
+* `yourproject.ino`  The main part of your project
+* `control_foo.cpp`  Additional files
 * `platformio.ini`   Configuration for the app you are working on, modified as noted above.
+* `platformio-local.ini` Additional configuration used while debugging 
+* `platformio-secrets-local.ini`  The enrolment secret for the project
+
+TODO add instructions for creating `platformio-local.ini` and `platformio-secrets-local.ini`
 
 Sorry it is this complex, I haven't found a better way of working on github libraries within platformIO.
 
@@ -141,7 +154,7 @@ These are necessarily brief answers, feel free to reach out if they are not clea
 
 Error   |Explanation|Solution
 --------|-----------|------------
-'esp_pm_config_t' or <br>'WL_STOPPED' was not declared in this scope | Platform or Libraries are out of date, they changed this and a few other fields|platform=espressif32 is not sufficient look at the platformio.ini in any of the examples. 
+| | 
 
 #### How to fix the cases above
 
@@ -149,7 +162,7 @@ Error   |Explanation|Solution
 
 While it is a lot less likely that you'll do development work on the server, it is necessary to have a server running if you want to develop on the client. 
 
-The documentation before is based on Visual Studio (and only tested on Macs), however personally I use JetBrain's WebStorm so feel free to reach out if that is what you want to use. 
+The documentation before is based on Visual Studio (and only tested on Macs), I used to use JetBrain's WebStorm and it should work fine in that, or your favorite IDE.
 
 #### Clone the repos and open it .... 
 <p>You can do this in Visual Studio directly:
@@ -173,35 +186,28 @@ Your tree should look like ....
 ```
 The server needs to know to use a local copy of the logger and client. 
 
-So go back to the server window and in `frugal-iot-server.js`, around line 85 you should see 
 ```
-// If you are developing comment out the Production line, and uncomment the Development line
-// Production
-import { MqttLogger } from "frugal-iot-logger";  // https://github.com/mitra42/frugal-iot-logger
-// Development of Logger
-// import { MqttLogger } from "../frugal-iot-logger/index.js";  // https://github.com/mitra42/frugal-iot-logger
+cd "Your Directory" 
+git clone "https://github.com/mitra42/frugal-iot-server"
+git clone "https://github.com/mitra42/frugal-iot-client"
+git clone "https://github.com/mitra42/frugal-iot-logger"
+# Install the server's dependencies
+cd frugal-iot-server
+npm install
+# Check it has installed second unneeded copies of frugal-iot-logger and frugal-iot-client
+ls -ald node_modules/frugal*
+cd ../frugal-iot-logger && npm link
+cd ../frugal-iot-client && npm link
+# Must do these in one step as it mucks up the other
+cd ../frugal-iot-server && npm link frugal-iot-logger frugal-iot-client
+# Now check the links are there
+ls -ald ~/git/github_mitra42/frugal-iot-server/node_modules/frugal*
 ```
-Follow the instructions so it looks like this ....
-```
-// If you are developing comment out the Production line, and uncomment the Development line
-// Production
-import { MqttLogger } from "frugal-iot-logger";  // https://github.com/mitra42/frugal-iot-logger
-// Development of Logger
-// import { MqttLogger } from "../frugal-iot-logger/index.js";  // https://github.com/mitra42/frugal-iot-logger
-```
-Now - to tell the server to use your edited client, rather than the distributed library, similarly, edit config.d/server.yaml so it has lines looking like:
-```
-#Production mode
-# nodemodulesdir: ./node_modules
-# htmldir: ./node_modules/frugal-iot-client
 
-# Development mode
-htmldir: ../frugal-iot-client
-nodemodulesdir: ../frugal-iot-client/node_modules
-```
-#### Starting the local server
-
-Visual Studio -> Run -> Start Debugging -> Node.js
+You should now be able to open the frugal-iot-server in a Visual Studio window, 
+`Run` -> `Add Configuration`
+You want `Node launch` and point it at `frugal-iot-server.js`
+Then `Run` -> `Run without Debugging`
 
 This should start a local server, talking to the MQTT broker at `frugaliot.naturalinnovation.org`, the window should show it connect and start receiving the topics that the logger needs access to.
 
@@ -209,17 +215,18 @@ This should start a local server, talking to the MQTT broker at `frugaliot.natur
 
 Navigate to the Visual Studio window you opened in `frugal-iot-client`
 
-Mostly you will probably be editing the file `webcomponents.js` 
-
 If you open a browser window - and I recommend using `Chrome`, you can navigate to `localhost:8080`. 
 I suggest also going to `Chrome`->`View`->`Developer`->`Developer Tools` where you'll see MQTT messages (and errors) in the Console
 
 This should prompt you to `login` or `register`. 
 
-Currently (and this will change) you can just `Register` and then `Login` with this new `Username` and `Password` (later there will be an approval step added). It is important to note, this is registering on your local box, not on the `frugaliot.naturalinnovation.org` server, which you need to do separately. 
+Currently (and this will change) you can just `Register` and then `Login` with this new `Username` and `Password` (later there will be an approval step added). It is important to note, this is registering on your local box, not on the `frugaliot.naturalinnovation.org` server. 
 
-If you make any changes to `webcomponents.js` and reload the browser window, these should show up immediately as the new file will be served by your local server. 
+For permissions to work properly - register on the server, then register with the SAME username and password on the local server.
+
+If you make any changes to client files and reload the browser window, these should show up immediately as the new file will be served by your local server. 
+
 
 ## Contributing your work back
 
-**TODO document contributing your work back -- please ask if this note hasn't been removed yet and you want to contribute**
+TODO To contribute back ... you'll need to do a GIT pull request and I need to document how ! 
