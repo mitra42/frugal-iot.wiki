@@ -229,4 +229,23 @@ If you make any changes to client files and reload the browser window, these sho
 
 ## Contributing your work back
 
-TODO To contribute back ... you'll need to do a GIT pull request and I need to document how ! 
+GitHub unfortunately has pretty poor work flow for contributing back. 
+
+* you need a github account (free) if you do not already have one; 
+* Go to the repo - lets say `https://github.com/mitra42/frugal-iot-client`
+* Click "Fork" to make a copy of this repo to your account.
+
+Now to link your existing work to this repo ..
+* At the command line
+* `git remote rename origin upstream`
+* `git remote add origin https://github.com/YOUR-USERNAME/frugal-iot-client.git`
+
+Now put your edits on your fork
+* `git add .`  # Add the files you have changed 
+* `git commit "Short description of change"`
+* `git push`   # Push the changes
+
+Now login to your fork of the repo 
+* https://github.com/YOUR-USERNAME/frugal-iot-client
+* You should see a banner saying your version is ahead of the main repo and a place to `contribute` 
+* This opens a PR, and triggers one of the admins to accept it
