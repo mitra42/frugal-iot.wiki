@@ -2,30 +2,147 @@
 
 A rolling log of news from Frugal IoT. 
 
-### This first group of updates are pushed to the repos, but not yet in the latest release. 
+### 5 Nov 2026 - Version 2.0.9
+Fixing bugs in OpenSearch, Grafana and Flashing.
+### 2 Nov 2026 - Version 2.0.8
+#### Config over USB
+The node can now be automatically, or manually, configured while flashing from the Web page. 
+#### Better Web flashing
+Web flashing works a lot better now, across multiple boards (ESP8266, ESP32 C3, ESP32 S2, ESP32 S6) and the transitions to monitoring etc are smoother. 
+#### Grafana support
+The server now supports Grafana, from the admin page you can get a token and then Grafana, running on your own laptop, can access the server and do all the usual Grafana graphing stuff.
+#### OpenSearch (ElasticSearch / Kibana)
+OpenSearch is the open source version of Elastic Search & Kibana, we now support forwarding to external OpenSearch servers, and are currently maintaining a production server. 
 
-TODO add KIYA
+Its a massive memory hog, so we may not continue to run our own server, and recommend you either set one up (Instructions are available) or use Grafana, or the Graph functionality in the UX.
 
-#### 19 Sept - Actuator support in deep sleep
+### 1 Nov 2026 - Lora Hardware board
+
+The first version of a design for a LoRa Hardware board is complete and ready for building. See [`frugal-iot-hw-lora`](https://github.com/mitra42/frugal-iot-hw-lora)- It is based on the design of the wifi board at [`frugal-iot-hw-sensor`](https://github.com/mitra42/frugal-iot-hw-sensor)
+
+Cost projections: We estimate USD 17.31 at 10x and USD 11.38 at 100x. 
+
+On top of that you'll need an antenna, which will depend on the distance between your nodes.  For the nodes this will be between [USD0.50](https://www.aliexpress.com/item/1005010384153076.html) and [USD1.32](https://www.aliexpress.com/item/1005008182646662.html) while for the gateway allow about USD20 for a good [antenna](https://www.aliexpress.com/item/1005012560449111.html) + USD3.60 for the [connector](https://www.aliexpress.com/item/1005004546386028.html).
+
+Status: Waiting for tests of WiFi board before building first batch.
+### 28 Oct 2026 - Version 2.0.7
+#### Simplified constructors
+As functionality got added, constructors got long - they now take sensible defaults for the DEFAULT min & max. 
+#### Captive Portal now has a descriptive SSID
+Devices previously showed up with address like `esp32-a1b2c3`, which gets confusing if you have a lot of devices. They now show up as `sht a1b2c3` using the ID of the example or project. 
+#### ESP-C6 support
+Added support for the ESP-C6 which has more pins than the ESP-C3
+#### Actuator_Digital_Expander
+Added support the chips that allow a single I2C address to be expanded to 8 pins. This is particularly useful if using an `ESP32-C3` in a context that needs more `GPIO`
+#### Irrigation - support hardware
+[`frugal-iot-irrigation`](https://github.com/mitra42/frugal-iot-irrigation) now supports a custom board, which is also in the REPO - note that hardware hasn't been built anywhere yet, but is a LOT cheaper than the FF based alternative. 
+#### Irrigation - refactoring
+To better support adaptation to different sectors, different groups of sensors (tank, power etc) [`frugal-iot-irrigation`](https://github.com/mitra42/frugal-iot-irrigation)  has been refactored into pairs of classes.
+### 17 Oct 2026 - Hardware - Sensor board
+
+A generic sensor board has been designed, it consists of an ESP32C3 with a power supply to charge an onboard battery. It supports I2C, OneWire, Analog, and Modbus/RS485 sensors in its standard configuration.
+
+Cost estimate is under USD12 per board at 10x, dropping to USD7.16 at 100x, plus shipping from China (cost depends a lot on speed). 
+
+Its key advantage over slightly cheaper dev boards is screw connectors to easily attach sensors.
+
+You are welcome to download and have them built from [`frugal-iot-hw-sensor`](https://github.com/mitra42/frugal-iot-hw-sensor)- or you can wait until we have tested the first batch bought from JLCPCB at the end of November.  Please contact us for help, or just so we know who is using it. 
+### 16 Oct 2026  - Version 2.0.6
+#### Templates for newbies
+Added templates for `platformio-local.ini` and `platformio-secrets-local.ini` to help new users.
+#### Add debugging to captive portal
+Some debugging info is added to Captive Portals so it is easier to see the node's state
+#### Node movement between projects
+Nodes can now be moved between projects, using the Admin UX, removing most traces of them in the old project. 
+### 11 Oct 2026  - Version 2.0.5
+#### MQTT qos and retain improved
+MQTT now only retains the state sent from the node. The `.../set/...` messages, are sent reliably to the node, (on next connection)
+#### LoraMesher nodes can now sleep
+LoraMesher is complicated, it can't do long deep sleeps like a WiFi node. The nodes now integrate with a new sleep functionality  quick-napping for ~500mS when told to do so by the LoraMesher library.
+#### Bridge (RPI) captive portal
+Added a captive portal to the Bridge, so that it can be moved to a new WiFi network without rebuilding the operating system.
+### 1 Oct 2026  - Version 2.0.4
+#### OTA now runs sooner
+Previously OTA ran later - typically after one sleep - now it runs at first start, and hourly as intended.
+#### Auto release for examples
+We've now added some scripts that make it easier to prepare and push releases. See [`frugal-iot-irrigation`](https://github.com/mitra42/frugal-iot-irrigation) for an example
+### 29 Sept 2026  - Version 2.0.3
+#### Ultrasonic
+Modbus based ultrasonic was previously added, we now support the classic mode of triggering and listening for an echo. Multiple Ultrasonic drivers are supported including: A01NYUB and HCSR04 which covers most in common use.
+#### Smart Power down
+The node is now smarter about when it goes to deep sleep, so it won't - for example - go into deep sleep if you are using the Captive Portal.  Each module gets to select when to block sleeping.
+#### PlatformIO now supports developer variables and secrets.
+PlatformIO now allows developers to add a `platformio-local.ini` file that holds, for example, defines of debugging variables, or short-term overrides of definitions. 
+
+It also supports `platformio-secrets-local.ini` for keeping the enrolment secret out of Git.
+#### SYSTEM_OTA_PAUSE
+When defined, `SYSTEM_OTA_PAUSE` will stop the node updating itself over OTA, this helps development when a node tends to regress to the last OTA version (put it in your `platformio-local.ini` and dont forget to compile and flash a version without it before installing)
+#### Bridge admin
+Bridges can now be added and administered through the UI
+### 28 Sept 2026 - Version 2.0.2
+#### Support enrolment through bridges
+A node can now enrol via a bridge.
+### 26 Sept 2026  - Version 2.0.1
+#### Arduino can select boards
+Arduino IDE users can now access any of the boards defined for a project.
+
+(We still recommend using Pioarduino in VS Code, instead of Arduino)
+#### Power control over peripherals
+Power can now be controlled at three levels, with it being automatically turned on before readings,  and back off after.
+* Sensors can be directly powered by specific pins - great for wiring sensors directly to screw terminals on small boards
+* I2C, OneWire, ModBus/RS485 buses are controlled at the bus level
+* The device can have an overall power control - this is typical the route a custom board would take.
+#### Admin cards now have refresh buttons
+You can now refresh an Admin card directly, without refreshing the entire page and your login.
+#### Graph improvements
+Graphs now have better handling of colors and legends.
+#### Logger - ignore retained
+The logger now ignores retained messages after a reconnection, as it doesn't know their time, and has probably already logged them.
+#### Frugal Irrigation - first version
+The first version of the [`frugal-iot-irrigation`](https://github.com/mitra42/frugal-iot-irrigation)  is available, it supports essentially the same functionality as OSPIT (a comparisom is available), so multiple sectors, fixed time or moisture based, gating on tank sensor or power. RS485/Modbus sensors etc. 
+
+It should run on the ff_openmppt board or on your own equivalent ESP32 based setup.  There are plans (See later in October) to develop our own board, or to run on boards like Tonx's
+#### Frugal Irrigation - MPPT - (Maximum Power Point Tracking)
+[`frugal-iot-irrigation`](https://github.com/mitra42/frugal-iot-irrigation)  includes an optional MPPT tracker for solar charging. It should run on the ff_openmppt board but is untested. Its main advantage is C++ rather than Lua
+
+Note we'll happily accept bug fixes, but don't expect to continue development as MPPT trackers are a commodity and we would recommend sourcing a much more affordable one locally. 
+### 22 Sept 2026 - Version 2.0.0
+Version 2.0.0 was a major release, from this point on, each of the repositories use the same version number, so you can be sure that they are compatible. 
+
+#### Major security upgrade
+There has been a major overhaul of security. Prior to this release, Frugal-IoT was pretty much wide-open. As of 2.0.0 there are many security enhancements, in particular:
+* MQTT should now only let humans do what they are authorised to do (READ or WRITE specific orgs and projects)
+* Nodes can only read and write within their own project.
+* Nodes have an enrolment process with a flashed key, so a new node from a hacker can't pretend to be in your project. 
+* Bridges (local RPI servers) handle this properly
+#### SHT30 / SHT40 auto-detect
+We now automatically detect SHT style sensors, so knowing whether you have a SHT3x or SHT40 is no longer necessary, nor do you have to know which address the manufacturer has set. 
+#### DS18B20 multiple sensors
+Multiple DS18B20's on a single OneWire are now automatically supported. 
+#### Examples now automatically support OLED
+All the examples should now automatically include an OLED if compiled on a board that has one. 
+For example the SHT example will put up the temperature and humidity on the display. 
+### Earlier Versions
+#### 19 Sept 2026  - Actuator support in deep sleep
 
 Actuators are now supported in Deep Sleep, if they are on a supported pin, then they can optionally stay active during sleep. This has to be used with care, as for example a LED can stay on, or relay actuated. 
 
-#### 17 Sept - Watching battery level
+#### 17 Sept 2026  - Watching battery level
 
 Nodes using Deep Sleep (`Power_Deep`) have, for a while, checked their battery level on waking and gone back to sleep for an hour if it is dangerously low and could cause brown-out.   This is now done for any node once per cycle, .
 
-#### 15 Sept - Sensor_Voltage
+#### 15 Sept 2026  - Sensor_Voltage
 
 Generic Analog sensors read the number returned by the `analogRead` function, however those values are not linear to the actual voltage.   ESP32’s include internal calibration of that curve which is then compensated for in the `analogReadMilliVolts(pin)` function. The new Sensor_Voltage class is probably a better class to use for sensors that return an analog value. 
 
-#### 13 Sept - Actuator_Analog 
+#### 13 Sept 2026  - Actuator_Analog 
 
 If you want to output a voltage, using either DAC (Digital To Analog Conversion) on boards that support it, 
 or PWM on boards that don’t.  
 
 * This is untested so far on physical hardware - feedback or bug reports are very welcome and will be prioritised.
 
-#### 11 Sept - Soil Modbus 
+#### 11 Sept 2026  - Soil Modbus 
 
 Now that there is Modbus support, its fairly easy to add other modbus sensors, there is now support for common soil modes sensors.  
 
@@ -33,31 +150,28 @@ In the case of multiple sensors, these can be auto-provisioned.
 
 * This is untested so far on physical hardware - feedback or bug reports are very welcome and will be prioritised.
 
-#### 9 Sept - Time setting on offered nodes
+#### 9 Sept 2026 - Time setting on offered nodes
 
 A node that can’t reach NTP - either because it is off-grid, or because it's on the LoRa Mesh, can now set its time through the captive portal  
 
-#### 7 Sept - Invalid sensor detection
+#### 7 Sept 2026 - Invalid sensor detection
 
 Sensors which were malfunctioning or not connected used to report invalid numbers - like 0°C, now they report “nan” which the User Interface should interpret and grey-out or otherwise indicate.
 
-#### 30 Aug - Improved Admin controls
+#### 30 Aug 2026 - Improved Admin controls
 
 As part of moving to the new UI, the admin process has been cleaned up into a new page - accessed by the gear icon at the top right of the page. The same functionality is there, but its easier to access, especially on a mobile. 
 
 <img width="168" height="174" alt="image" src="https://github.com/user-attachments/assets/e6afb530-fb08-4662-8b31-b704a35f7c8c" />
 
 
-#### 29 Aug - Improved login process on server
+#### 29 Aug 2026 - Improved login process on server
 
 The login screen for the server is now improved, previous it was just a name, password and registration tab, now it also has a "Forgot Password" process that uses the email address for a typical dialog the user should be familiar with. 
 
 <img width="184" height="174" alt="image" src="https://github.com/user-attachments/assets/cf90bf3a-7ea6-4370-82b6-a4a58dd9d64d" />
 <img width="129" height="174" alt="image" src="https://github.com/user-attachments/assets/2d389e2c-b274-4a1e-b268-231237948606" />
-
-### Updates below are live on frugaliot.naturalinnovation.org and pushed to GitHub in the latest release on 15 August 2026
-
-#### 28 Aug - New UI 
+#### 28 Aug 2026 - New UI 
 
 The UI has been completely updated, it now shows a bank of cards in summary, a card can be clicked to get the bar displays etc, and then flipped over to the back where settings can be adjusted. 
 
@@ -68,25 +182,25 @@ The UI has been completely updated, it now shows a bank of cards in summary, a c
 
 TODO add photos
 
-#### 26 Aug - Raspberry Pi Bridging
+#### 26 Aug 2026 - Raspberry Pi Bridging
 
 The local RPI based server can now bridge to a production server like frugaliot.naturalinnovation.org, this means a site could install a bunch of sensors and a RPI and operate locally while still sending data, and receiving commands, over the net when the net is up. 
 
 Note: This does *not* store and forward sensor readings, so its not a remote logging setup (yet)
 
-#### 22 Aug - SD card wear on server
+#### 22 Aug 2026 - SD card wear on server
 
 SD cards are the normal storage mechanism for small devices, like Raspberry Pi, so version 1.1.19 of the logger significantly reduces the wear on the SD by caching in memory. 
 
-#### 15 Aug - Raspberry Pi Installation
+#### 15 Aug 2026 - Raspberry Pi Installation
 
 There is a longstanding project to create a fully local server, while not complete yet this has been moved forward with documented instructions `INSTALLATION.md` and some support scripts to support Raspberry Pi's (4 or later and possibly Zero series).  
 
-#### 12 Aug - better Arduino IDE support
+#### 12 Aug 2026 - better Arduino IDE support
 
 While we still recommend using PlatformIO (A VScode plugin) this release has better support for Arduino IDEs and includes `script/arduino_compile.bash` for testing Arduino compiles without the Arduino environment. 
 
-#### 10 Aug - more sensors
+#### 10 Aug 2026 - more sensors
 
 Support has been added for a number of sensors including:
 * Ultrasonic range e.g. for depth measurement (untested)
@@ -103,34 +217,34 @@ To add the Ultrasonic sensor required adding modbus support, which should make i
 
 Some of these have been added without access to the physical hardware, and I would appreciate any reports of problems, or success.
 
-#### 21 July - mDNS 
+#### 21 July 2026 - mDNS 
 
 mDNS is a method where devices on the same WiFi network can find and communicate directly without going to a server. I've added mDNS support so if a device spots another on the local network it will automatically forward any relevant subscriptions or messages directly over WiFi as well as sending them to the server over either MQTT or LoRaMesher.  This is particularly useful in the case where the MQTT server might be down or your Wi-Fi connection to the Internet is down, and you still want to have, for example, a control algorithm or remote display work locally. 
 
 
-#### 9 July - Small OLED display
+#### 9 July 2026 - Small OLED display
 
 There is a super cheap, and small OLED display that is 72x40 pixels.  It is too small for most uses, but allows an affordable way to have a local reading on a sensor.  Its software interface is however bizarre, requiring writing at somewhere other than the usual X=0 Y=0 coordinates. The OLED drivers have been rewritten to handle this. I have seen these boards as cheap as €3.34 including shipping making it feasible to add a local display. One point to note these boards have really poor WiFi antennas so need to be operated somewhere with good WiFi strength.  There are multiple clones of the board so shop around, and as usual see "[Supported Hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware)" for the full list. 
 
 <img width="237" height="303" alt="image" src="https://github.com/user-attachments/assets/e1da2116-7e36-4027-99d6-3bee8a73b916" />
 
-#### 7 July - BH1750 light sensor
+#### 7 July 2026 - BH1750 light sensor
 
 The BH1750 sensor code has been in Frugal-IoT for a while, but this release improves it and also adds an exponential display for it on the UX.
 
 <img width="171" height="145" alt="image" src="https://github.com/user-attachments/assets/6df7a0af-f93c-4915-8f77-fb06b296d2bf" />
 
-#### 5 July - Admin tools 
+#### 5 July 2026 - Admin tools 
 
 There have been a number of improvements to the Administration interface.  On the dashboard, anyone with administration permissions should now see the ability to upload OTA files, manage permissions, and see a list of nodes in their project (with more admin options to be added to that table of nodes later). 
 
-#### 2 July - Dashboard examples
+#### 2 July 2026 - Dashboard examples
 
 <img width="319" height="385" alt="dashboard" src="https://github.com/user-attachments/assets/99c889f3-2c33-405d-a16e-85fedfb36385" />
 
 I've built a simple, but very different, dashboard as an example of what can be done, its accessibility from the [front page](https://frugaliot.naturalinnovation.org) down at the bottom.
 
-#### 15 Jun - GPS support
+#### 15 Jun 2026 - GPS support
 
 TODO add photo
 
@@ -139,12 +253,12 @@ I have added support for GPS. There is are `[sensor_gps.cpp](https://github.com/
 For now it is only tested on the Heltec WiFi LoRa V4 which comes with an optional Quectel L76K GPS. The communication looks standardish and the library looks like it would support other devices.
 
 
-#### 13 Jun - Support a carousel of displays
+#### 13 Jun 2026 - Support a carousel of displays
 
 Added a simple structure `control_carousel` which, when hooked to a button and two alternative displays will cycle through them, for example I have a Heltec device setup with the default display being the temperature and humidity from another device, but pushing the button switches to the Loramesher debug display. 
 
 
-#### 9 Jun - Support for common I2C LCD 
+#### 9 Jun 2026 - Support for common I2C LCD 
 
 <img width="302" height="290" alt="image" src="https://github.com/user-attachments/assets/4a0c3a22-d7f5-491c-adce-ccf19fd3cfc7" />
 
@@ -156,7 +270,7 @@ There is a new tutorial at [Build a remote LCD display](https://github.com/mitra
 
 I would love to see someone develop a simple UX based on this and the `sensor_button`
 
-#### 6 Jun - Power management improvements
+#### 6 Jun 2026 - Power management improvements
 
 There have been some significant improvements to power usage, most sensors now allow for the definition of power pins, so that the sensor can be powered up before the reading is taken and then powered down after. Especially in "deep sleep" this significantly reduces consumption. 
 
@@ -263,7 +377,7 @@ On an iPhone - click the "..." then "Share" then"..." then "Add to Home Screen".
 
 On Android - it appears to be "Add to" then "Home Screen" 
 
-#### 4 Jan - Icon for Frugal-IoT 
+#### 4 Jan 2026 - Icon for Frugal-IoT 
 
 <img width="192" height="192" alt="icon-192x192" align="right" src="https://github.com/user-attachments/assets/18caa911-42b1-4592-b4d9-192765f40c7d" />
 
