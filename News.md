@@ -2,6 +2,16 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 6 Nov 2026 - Version 2.0.10
+#### Particulate Sensor
+Added support for two particulate sensors. The Nova SDS011 and HM3301.
+
+#### Language refactor and added several
+Language support in the client has been refactore to make it easier to add languages. 
+
+Added: Spanish, Portugese, Arabic, Tagalog, Simplified Chinese, Swahili, German 
+#### OpenWRT Installation
+Added a script for installation on OpenWRT - its a work in progress, needs testing on more routers.
 ### 5 Nov 2026 - Version 2.0.9
 Fixing bugs in OpenSearch, Grafana and Flashing.
 ### 2 Nov 2026 - Version 2.0.8
