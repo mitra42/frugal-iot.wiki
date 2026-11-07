@@ -2,6 +2,9 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 7 Nov 2026 - Version 2.0.11
+#### Mapping and Location of devices
+Support a map of devices, and per-device location information. Uses Openstreetmaps with optional layers of imagery from providers (often regional governments). 
 ### 6 Nov 2026 - Version 2.0.10
 #### Particulate Sensor
 Added support for two particulate sensors. The Nova SDS011 and HM3301.
