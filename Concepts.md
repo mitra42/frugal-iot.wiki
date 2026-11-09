@@ -14,7 +14,7 @@ To be covered below:
 * Back Data / Logging - how we keep track of, and serve, old data
 * Interrupts
 * Power
-* Local Ops - own server on RPi etc
+* [Local Ops - own server on RPi etc](#local-ops---own-server-on-rpi-etc)
 * UX (both its ugliness and composability)
 * Captive Portal
 * [Data Structures on the Client](#data-structures-on-the-client)
@@ -106,6 +106,40 @@ MqttTopicProject     org/project                  one per project
 * `standaloneTopic(path)` builds a single topic for a widget embedded on a page with no tree.
 
 See `CLAUDE.md` in `frugal-iot-client` for the full list of events and getters.
+
+### Local Ops - own server on RPi etc
+
+Frugal IoT does not need the internet. There are three ways to run it locally, which can be combined.
+
+#### Standalone server on a Pi
+
+* A Raspberry Pi (Pi 4 easiest, Pi Zero W works but is slow to install) runs the whole stack: Mosquitto, the server, the logger and the dashboard.
+* Once installed it works offline - nodes talk to the Pi, and the dashboard is viewed from a phone or laptop on the same WiFi at `http://frugaliot.local:8080`.
+* Nodes are pointed at it at build time with `SYSTEM_MQTT_HOST` and `SYSTEM_MQTT_ENROL_URL` (and the org, project and enrolment secret) in `platformio-secrets-local.ini`.
+* Android phones generally cannot resolve `.local` names, so reserve an IP address for the Pi in the router and use that if in doubt.
+* If the Pi cannot find a WiFi network it knows, it raises its own, `frugaliot-bridge-setup`, so it can be moved to a new site without a login.
+* Limitations: no HTTPS, so no OTA updates; and the Pi has no battery-backed clock, so offline, logged data has the wrong time after a power cut.
+* An OpenWrt router (64 bit, 512MB+, USB storage) can do the same job - see `docs/OPENWRT.md`.
+
+See [Installing on a Raspberry Pi](https://github.com/mitra42/frugal-iot-server/blob/main/docs/INSTALLATION.md).
+
+#### Pi as a bridge to a production server
+
+* Mosquitto's bridge feature relays the Pi's topics to a production server, so the same nodes appear on both dashboards and can be controlled from either. The server, logger and nodes are unchanged.
+* The Pi carries on by itself while the link is down.
+* Readings taken during an outage are NOT forwarded - production timestamps on arrival, so a backlog would all claim the reconnect time. Production shows a gap instead.
+* Controls (`set/` messages) are queued, so a change made on production takes effect when the Pi reconnects.
+* An optional replica token lets the Pi pull the organization's logins and permissions from production every 15 minutes, so the same people can log in to the Pi.
+* Setup: an ADMIN of the organization adds the bridge on production's dashboard (gear icon → Bridges), which gives a broker password and replica token; then `frugal-iot-addbridge-pi` on the Pi. `frugal-iot-diagnostic` reports whether it is connected.
+
+#### mDNS directly between nodes
+
+* With `-D SYSTEM_MDNS_WANT` (ESP32 only), nodes on the same LAN talk to each other directly over HTTP, with no broker or server.
+* Each node advertises `_frugaliot._tcp` with its `nodeid` as its hostname, and periodically queries for others.
+* A `set/` message for another node is POSTed straight to that node.
+* A node subscribing to a topic on another node (e.g. a control wired to a sensor on another node) sends that node a `subscribe`, and the peer then POSTs each new value directly.
+* This runs in parallel with MQTT (or LoRaMesher), not instead of it - messages still go to the broker when it is reachable.
+* Code is in `system/mdns.cpp` in the `frugal-iot` library.
 
 ### Loops, periodic and infrequent 
 
