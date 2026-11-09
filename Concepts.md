@@ -17,7 +17,7 @@ To be covered below:
 * Local Ops - own server on RPi etc
 * UX (both its ugliness and composability)
 * Captive Portal
-* Data Structures on Client
+* [Data Structures on the Client](#data-structures-on-the-client)
 * [Internationalization and Multilingual](#multilingual)
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
 * [State retention - Node File System; MQTT broker, logger, RTC](#state-retention---node-file-system-mqtt-broker-logger-rtc)
@@ -69,6 +69,43 @@ To add a language, add a new table to `languages` and translate the English one.
 #### Limitations
 
 Strings used for messaging are not assumed to be read by humans (except when debugging) and so are not translated. So for example, there is no need for a French or Hindi version of `sht/temperature`
+
+### Data structures on the client
+
+The client keeps a tree of plain JavaScript objects that mirrors the MQTT topic hierarchy. 
+It has no DOM, so the same tree drives the cards, a custom dashboard, or a test. All of it is in `core.js`.
+
+```
+MqttTopicProject     org/project                  one per project
+  MqttTopicNode      org/project/node             one per device
+    MqttTopicGroup   org/project/node/group       one per module, e.g. sht
+      MqttTopic      org/project/node/group/leaf  one per value, e.g. sht/temperature
+```
+
+#### How it is built
+
+* `mqtt-wrapper` fetches `/config.json`, then creates the `MqttTopicProject`.
+* The project subscribes to `org/project`, where each node announces its id, and creates a `MqttTopicNode` for each new one.
+* Each node subscribes to `org/project/node/#`.
+* The first message for a group creates the group and all its topics from that module in `schema/modules.yaml`.
+* A leaf not in the module comes from `schema/topics.yaml`, or is guessed from its suffix (e.g. `_setpoint`), otherwise it is logged as unrecognised.
+
+#### What each holds
+
+* `MqttTopic` - the current value (`state.value`), its history (`data`, used for graphing), and its schema fields (type, min, max, rw etc).
+* `MqttTopicGroup` - its topics; and `summaryText()` for a one line summary of the module. A few modules (e.g. `relay`, `ota`, controls) have a subclass where a list of readings is the wrong shape.
+* `MqttTopicNode` - its groups; and what a card shows: `status` (learned from how often it reports), `deviceConfig` (from `schema/devices.yaml`), `frontRows`, `summaryChips`.
+* `MqttTopicProject` - its nodes.
+
+#### Using it
+
+* Derived values are getters on the tree - e.g. `mt.formatted`, `mt.usableName`, `mt.canWrite`, `mt.topicSetPath` - so a page reads them rather than walking the tree.
+* Find a topic with `projectMt.findTopic(path)`; never construct a new `MqttTopic` for one that may already exist.
+* Changes are announced as document events, e.g. `frugaliot:topicschanged` (a node or topic was added) and `frugaliot:groupchanged` (a value changed). 
+* Elements are created by the page and bound with `el.mt = mt`. `mt.element` is usually null.
+* `standaloneTopic(path)` builds a single topic for a widget embedded on a page with no tree.
+
+See `CLAUDE.md` in `frugal-iot-client` for the full list of events and getters.
 
 ### Loops, periodic and infrequent 
 

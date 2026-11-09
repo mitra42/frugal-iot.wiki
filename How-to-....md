@@ -3,9 +3,6 @@
 This is a top-level document on how to do various things - a bit like a FAQ.  
 
 Absence of a link typically means the necessary document has not been written yet.
-
-Note ... much of the admin section will be out of date, as functionality is gradually getting added to the Admin Dashboard.
-
 ## Index (including pointers to other documents) 
 
 #### Build a ...
