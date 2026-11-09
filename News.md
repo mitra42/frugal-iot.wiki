@@ -2,6 +2,13 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 9 Nov 2026 - Version 2.0.12
+#### Refactor "wireTo"
+Wiring was always a bit complicated, now its a lot easier with syntax like  A.wireTo(B) covering working whether A or B are sensors, actuators, controls or specific inputs & outputs. 
+
+#### Backup and restore
+There is now a process to backup either remote nodes (mostly Raspberry PIs) and production servers. 
+
 ### 7 Nov 2026 - Version 2.0.11
 #### Mapping and Location of devices
 Support a map of devices, and per-device location information. Uses Openstreetmaps with optional layers of imagery from providers (often regional governments). 
