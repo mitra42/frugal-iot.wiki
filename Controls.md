@@ -53,8 +53,24 @@ frugal_iot.controls->add(cb);
 ```
 It can either be wired to inputs or outputs in the app's code, or left to the user to change in the UI.
 ```
-// Wire its output to the LED
-cb->outputs[0]->wireTo(frugal_iot.messages->setPath("ledbuiltin/on"));
+// Wire its input from the SHT's temperature, and its output to the built-in LED
+cb->wireFrom(sht->temperature)->wireTo(frugal_iot.led);
+```
+An input wires **from** something, an output wires **to** something. Called on a whole module
+(`cb->wireFrom(...)`, `cb->wireTo(...)`) they use the module's default input or output. A module
+has a default only where it is obvious: when it has exactly one input (or output), or where one is
+clearly the main one - `Control_Hysteresis` uses `now` and `out`, and `frugal_iot.led` (the
+built-in LED, added automatically) uses `on`. A sensor with several outputs, such as the SHT
+(temperature and humidity), has no default, so name the one you want, as above. Any other input or
+output can be wired directly:
+```
+cb->inputs[2]->wireFrom(sht->humidity);              // input <- a named output
+cb->outputs[0]->wireTo(relay);                       // output -> that actuator's default input
+cb->inputs[0]->wireFrom("dev/project/esp32-123456/sht/temperature"); // input <- a topic, e.g. another node
+```
+Because these calls each return the module, they chain, and can go straight into `add()`:
+```
+frugal_iot.controls->add((new Control_Oled_Single("Control OLED", "%", "Soil moisture"))->wireFrom(soil));
 ```
 Note that the `wired` connections are remembered in the `SPIFFS` file system, and reloaded at boot, and also remembered on the MQTT server.
 
