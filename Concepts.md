@@ -16,7 +16,7 @@ To be covered below:
 * Power
 * [Local Ops - own server on RPi etc](#local-ops---own-server-on-rpi-etc)
 * UX (both its ugliness and composability)
-* Captive Portal
+* [Captive Portal](#captive-portal)
 * [Data Structures on the Client](#data-structures-on-the-client)
 * [Internationalization and Multilingual](#multilingual)
 * [Loops, periodic and infrequent](#loops-periodic-and-infrequent)
@@ -140,6 +140,38 @@ See [Installing on a Raspberry Pi](https://github.com/mitra42/frugal-iot-server/
 * A node subscribing to a topic on another node (e.g. a control wired to a sensor on another node) sends that node a `subscribe`, and the peer then POSTs each new value directly.
 * This runs in parallel with MQTT (or LoRaMesher), not instead of it - messages still go to the broker when it is reachable.
 * Code is in `system/mdns.cpp` in the `frugal-iot` library.
+
+### Captive Portal
+
+Every node runs a WiFi access point with a small web page for setting it up and checking it. It needs no internet, broker or app.
+
+#### How to access it
+
+* The AP is always on, not only when WiFi fails. It is open (no password).
+* Its SSID is the node's name plus the hex part of its `nodeid`, e.g. `Common Ground 12bc34`. A name with no printable ASCII (e.g. all Hindi) falls back to the `nodeid`.
+* Join it from a phone or laptop and the portal should open by itself. If not, browse to any `http://` address and you are redirected to it.
+* A sleeping node's AP is off while it sleeps. It stays awake for 3 minutes after a reset (not a deep-sleep wake), and while someone on the AP has made a request in the last 2 minutes (`SYSTEM_CAPTIVE_STARTUP_MS`, `SYSTEM_CAPTIVE_ACTIVE_MS`).
+
+#### What is on it
+
+* A Restart button, and links to `/status` and `/status?full` - a plain-text dump of every value, for pasting into a message. `*` marks a value saved on the node.
+* WiFi and MQTT connection status, and a dropdown of networks with a password field to join one.
+* Language, then the node's project, name and description.
+* Each module's lines - e.g. sensor readings, power `cycle` and `wake`, tare or calibrate, and setting the clock if `System_Time` is added.
+
+#### How data gets on it
+
+* A module adds itself by overriding `captiveLines()`, using `frugal_iot.captive->addString()`, `addNumber()`, `addBool()`, `addButton()`, or `valueSpan()` for a read-only value.
+* `Sensor::captiveLines()` already shows each output, so most sensors need nothing.
+* The page is built once, then values refresh in place by polling `/values/<moduleid>`. A module opts in with `captiveRefreshMs()` and `captiveValues()`; sensors refresh once a cycle by default.
+* Refreshing does not keep the node awake; while it sleeps the values grey out.
+
+#### How changes get to the node
+
+* A change is POSTed as `<moduleid>/<leaf>`, queued as `set/<moduleid>/<leaf>`, and handled like a `set` from MQTT - so it is saved to the file system the same way.
+* "Set WiFi" queues `set/wifi/<ssid>` with the password, then switches to that network once the password is saved.
+
+See [Live values in the captive portal](https://github.com/mitra42/frugal-iot/blob/main/CLAUDE.md#live-values-in-the-captive-portal-valuesid) and [The status page](https://github.com/mitra42/frugal-iot/blob/main/CLAUDE.md#the-status-page-status) in the library's `CLAUDE.md`. Code is in [`src/system/captive.cpp`](https://github.com/mitra42/frugal-iot/blob/main/src/system/captive.cpp).
 
 ### Loops, periodic and infrequent 
 
