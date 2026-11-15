@@ -48,4 +48,4 @@ Since these files are auto-generated, they will mostly not be tested on Arduino.
 
 The exact definitions loaded from `platform.h` are determined by the board you select. 
 
-A few of the examples have multiple versions for the same board. This will probably NOT work with the automatically generated `platform.h` and will require some debugging. 
+A few of the examples have multiple versions for the same board. The Arduino IDE only knows boards, so the first of them is what you get by picking the board; the others are selected by defining the macro named in the example's README (the `[env:]` name in capitals) for the whole build - on ESP32 as `-DNAME` in a `build_opt.h` beside the `.ino`, on ESP8266 as `#define NAME` at the top of the `.ino.globals.h` file. 

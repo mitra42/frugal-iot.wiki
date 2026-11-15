@@ -163,6 +163,28 @@ but we can also override other values such as its color, its range etc. Note tha
 
 If you have written your own control, feel free to submit a PR to add your control definition (or [open an issue](https://github.com/mitra42/frugal-iot-server/issues/new/choose) if you don't know how to submit a PR.
 
+## Posting readings to a web server - Control_HttpPost
+
+`Control_HttpPost` sends the current value of each of its inputs to a URL as an HTTP POST. It is
+the general mechanism for "my readings have to reach some server of my own" - a logging script, a
+local hub with no MQTT, a Google Sheet (`Control_Gsheets` is a subclass of it).
+```
+Control_HttpPost* cp = new Control_HttpPost("hub", "My hub", "http://192.168.4.1/ingest", true);
+frugal_iot.controls->add(cp);
+cp->track("moisture", soil);                              // an input wired from a sensor's default output
+cp->track("temperature", frugal_iot.messages->path("sht/temperature")); // or from any topic
+```
+That posts `moisture=42.0&temperature=23.5` (form-urlencoded) once per cycle - the `true`. Leave
+it out and it posts whenever an input changes instead.
+
+The post is made from `loop()`, only while WiFi is connected, and the node is held awake until it
+has been made, up to `CONTROL_HTTPPOST_TIMEOUT_MS` (30 s), after which the post is dropped rather
+than queued. A URL starting `https://` works, without checking the server's certificate.
+
+For a server that wants something other than `name=value&...`, subclass it and override `body()`,
+and `contentType()` if it is not a form. `control/gsheets.cpp` is the shortest example - JSON with
+a timestamp.
+
 ## Controls and buttons (as in examples/sonoff)
 
 Controls and buttons work well together. For example

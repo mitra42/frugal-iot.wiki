@@ -22,7 +22,7 @@ In the top of each `main.cpp` or `xxx.ino` is a line like:
 ```
 This sets a power mode, `cycle_ms`, how often, in Milliseconds, the loop will be run - and a live time, `wake_ms`, how long (Minimum) it will remain awake each loop. 
 
-Experience is showing that not all modes of sleep work with all processors. At the moment we are assuming none of them work on `ESP8266`, 
+Experience is showing that not all modes of sleep work with all processors. On `ESP8266` only `Power_Deep` is implemented - the others run as `Power_Loop` - and it needs D0 (GPIO16) wired to RST, which is how the chip wakes itself. The longest it can sleep in one go is about three and a half hours; a longer cycle wakes early. The ESP8266 keeps nothing through deep sleep but a little RTC memory, so the library saves its timers and its clock there before sleeping and restores them on the wake; the clock drifts a few percent per sleep until NTP corrects it.
 
 The most common power mode is `Power_Loop` which should always have `cycle_ms` == `wake_ms`, it stays away, and just runs the loop each cycle.
 
@@ -46,6 +46,12 @@ A set of functions exist that can manage modules before and after sleep.
 Similarly there will be functions for `prepareFor` and `recoverFrom` for other power modes.
 
 Any module (sensor, actuator, control, system) that cares, should implement these functions. 
+
+A deep sleep is a reboot, so `setup()` runs again on every wake. `System_Power::wokeFromDeepSleep()`
+tells a wake from a power-on or reset, from the chip's own reset reason, and is what makes
+`System_Power::setup()` call `recover()` on a wake. A module can ask it too, in its own `setup()`,
+for anything it should only do on a real power-on. A module can also refuse a sleep by overriding
+`okToSleep()` - `Control_HttpPost` does, while it still has a post to make.
 
 Behavior of these functions is a Work-In-Progress, but I am happy to work on specific requirements as they will help drive how the design looks. 
 

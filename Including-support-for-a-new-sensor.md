@@ -118,7 +118,7 @@ bool Sensor_BH1750::validate(float v) {
 ```
 #### `float Sensor_Xyz::convert(float v)`  .... or `float Sensor_Xyz::convert(int v)` (for analog reads)  or `uint16_t Sensor_Xyz::convert(uint16_t)`
 
-Some sensors return the result you want, others need a scaling, offseting etc function - `Sensor_Analog`, and its subclasses, for example do a transformation and return `(v - offset) * scale`
+Some sensors return the result you want, others need a scaling, offseting etc function - `Sensor_Analog`, and its subclasses, for example do a transformation and return `(v - offset) * scale`. A noisy analog sensor can be told to read several times and report the median: `(new Sensor_Soil(...))->takeMedian(7)`.
 
 Its not always as simple as that .... here are some of the functions typically overridden.
 
