@@ -1,6 +1,26 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
+### 15 Nov 2026 - Version 2.0.13
+#### OpenWRT support
+OpenWRT routers can now support frugal-iot-server, it requires one with 512Mb, some storage (e.g. USB drive or SD card) and a supported processor (e.g. not MIPS). See [frugal-iot-server/issues/41](https://github.com/mitra42/frugal-iot-server/issues/41) for discussion or questions.
+#### HTTP POST
+Added support for a node to send directly to a HTTP POST server.  Note that in general, doing this through the logger is prefered as it significantly reduces client-node bandwidth. 
+#### ESP8266 Deep Sleep
+ESP8266's now support deep sleep, and retain key timers across that sleep.  Note - this only works if you short `D0` to `RST` as the RTC toggles `D0` to wake it up
+#### Added a menu structure to simply support menus across multiple devices
+It consists of three parts.
+* Menu added at the app level, can nest, and included editable numbers and message-sending.
+* A controller that can be hooked to any buttons available (as few as one)
+* One or more displays, with support currently for LCD, Captive Portal and small and big OLEDs; 
+
+You can see how it works in `examples/loadcell`
+#### Median support
+On noisy analog sensors, just add `->takeMedian(5)` after the constructor to take the median of 5 samples. 
+#### Bug fixes and improvements to
+Improvements to:
+* Node: Ultrasonic; WiFi on Supermini; 
+* Server: backups, diagnostics & installation.
 
 ### 9 Nov 2026 - Version 2.0.12
 #### Refactor "wireTo"

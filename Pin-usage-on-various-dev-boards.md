@@ -42,6 +42,8 @@ I2C is SCL=D1/5 SDA=D2/4
 
 Lolin pages for [D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) [D1 Mini Pro (V2 Green)](https://www.wemos.cc/en/latest/d1/d1_mini_pro.html)
 
+Board image for wiring diagrams: [Fritzing's D1 mini breadboard view](https://github.com/fritzing/fritzing-parts/blob/develop/svg/core/breadboard/WeMos-D1-mini-male-headers-above_breadboard.svg) (SVG, every pin labelled as on the board; Mike Causer, CC-BY-SA 3.0)
+
 #### Lolin C3 Pico (and C3 Mini)
 
 .platformio/packages/framework-arduinoespressif32/variants/lolin_c3_mini/pins_arduino.h
@@ -95,6 +97,8 @@ This is a very small, cheap and simple board,
 Note Pinouts online for this are in some cases wrong ... 
 
 [Artronshops pinout](https://dl.artronshop.co.th/ESP32-C3%20SuperMini%20datasheet.pdf) looks correct except need to move SDA away from pin 8.
+
+Board image for wiring diagrams: [ESP32-C3 SuperMini breadboard view](https://github.com/Human-Frontier-Labs-Inc/human-frontier-labs-marketplace/blob/master/plugins/wiring-diagram/skills/wiring-diagram/parts/svg/esp32c3supermini.svg) (SVG of the front, by Peter Van Epp (vanepp) on the Fritzing forum, CC-BY-SA). The front only prints 5V, G, 3.3 and the corner pins 21 and 0 - the GPIO numbers are on the back - so a diagram has to add them beside the pins.
 
 
 #### SONGXIN ESP32-C3 with 72x40 OLED 
