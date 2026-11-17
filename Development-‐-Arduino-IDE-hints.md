@@ -1,4 +1,4 @@
-# Hits for developers using Arduino IDE 
+# Hints for developers using Arduino IDE 
 
 Firstly, of course, you really should be making the move to Platform IO rather than Arduino IDE. Frugal IoT is developed and tested on Platform IO, and, as far as I know, all the contributing developers are using it.  Most of us feel like going back to Arduino IDE would be tying one hand behind our backs! 
 
