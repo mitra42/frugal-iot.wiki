@@ -117,9 +117,9 @@ Sorry this picture is of an SHT! But, looks the same with the ENS160+AHT21
 
 
 ### Programming. 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up. 
+Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up. 
 
-The example to clone for this sensor is examples/ensaht
+The example is [`examples/ensaht`](https://github.com/mitra42/frugal-iot/tree/main/examples/ensaht).
 
 ### Getting help
 

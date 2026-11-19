@@ -2,7 +2,11 @@
 
 <img width="192" height="192" alt="icon-192x192" align="right" src="https://github.com/user-attachments/assets/18caa911-42b1-4592-b4d9-192765f40c7d" />
 
-## High level documentation - read these first 
+## Start here
+* [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) - flash an example onto a board, connect it to WiFi, and see it on the dashboard.
+* [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...) - build a specific device, develop, or administer.
+
+## High level documentation
 * [A theory of change](https://github.com/mitra42/frugal-iot/wiki/A-theory-of-change)
 * [Systems Architecture](https://github.com/mitra42/frugal-iot/wiki/Systems-Architecture-%E2%80%90-top-level)
   * Including pointers to the github repos for each component. 
@@ -24,7 +28,7 @@ See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#build-a-) for
 [Remote LCD display](https://github.com/mitra42/frugal-iot/wiki/Building-a-remote-LCD-display)
 or an off-the-shelf device like a Sonoff.
 
-* [Programming and configuring a device on PlatformIO or ArduinoIDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
+* [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) - flashing and configuring any of these
 
 ### Device Developer - you want to add a sensor, or an actuator or build a custom device
 
@@ -32,11 +36,11 @@ See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#develop-on-de
 
 * [Including support for a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor)
 
-The guide for [Ardunino IDE](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-Arduino-IDE-hints) may be useful, if you don't have access to the recommended PlatformIO.
+The guide for [Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-Arduino-IDE-hints) may be useful, if you don't have access to the recommended PlatformIO.
 
 ### Frugal-IoT Developer - you want to contribute to the project at a core level
 
-See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#develop-on-devices) for how to get setup as a developer, or work on different parts of the system - for example to add a new sensor. 
+See [Getting setup for development](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup) for the library, server, logger and client, and [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#develop-on-the-cloud) for the server side.
 
 And [Debugging](https://github.com/mitra42/frugal-iot/wiki/Debugging)
 

@@ -134,11 +134,11 @@ See the image above, in this particular case the end pipes were a little loose, 
 
 ### Configuration and installation
 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
+Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up.
 
-The example to clone for this sensor is examples/agri
+The example is [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri).
 
-Check the pins in examples/agri/main.cpp and platform.ini match the pins where you have soldered your sensors (especially the I2C)
+Check the pins in its `platformio.ini` match the pins where you have soldered your sensors (especially the I2C)
 
 ## Ways to adapt and expand this ....
 

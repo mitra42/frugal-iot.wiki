@@ -56,15 +56,15 @@ The LCD modules are designed to be bolted behind a face-plate, so I am not sugge
 
 ### Programming
 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up.
+Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up.
 
-The example to use for this display is `examples/lcd_i2c`.
+The example is [`examples/lcd_ht`](https://github.com/mitra42/frugal-iot/tree/main/examples/lcd_ht).
 
-Check the pin definitions in `examples/lcd_i2c/main.cpp` and `platformio.ini` match the pins where you have connected your display.
+Check the pin definitions in its `platformio.ini` match the pins where you have connected your display.
 
 ### Connecting to a sensor
 
-The default `lcd_sht.ino` connects to one of my sensors, but you can connect it to anything. Open up the [dashboard](https://frugaliot.naturalinnovation.org), register if you have not already done so, then look in the `dev` organization and `dev` project and you should find your device. Click the dropdown and it will let you pick a pair of sensors to connect to. 
+The default `lcd_ht.ino` connects to one of my sensors, but you can connect it to anything. Open up the [dashboard](https://frugaliot.naturalinnovation.org), register if you have not already done so, then look in the `dev` organization and `dev` project and you should find your device. Click the dropdown and it will let you pick a pair of sensors to connect to. 
 
 ### Troubleshooting
 

@@ -27,9 +27,9 @@ For any questions or problems see [Issue 108](https://github.com/mitra42/frugal-
 
 ## Programming Sonoff Basic R2
 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up. 
+Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up. 
 
-The example to clone for this sensor is examples/sonoff
+The example is [`examples/sonoff`](https://github.com/mitra42/frugal-iot/tree/main/examples/sonoff).
 
 But ... its not as simple as plugging a cable in. 
 

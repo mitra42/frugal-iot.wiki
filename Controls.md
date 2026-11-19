@@ -76,29 +76,27 @@ Note that the `wired` connections are remembered in the `SPIFFS` file system, an
 
 ## Developing your own Control Class
 
-Lets say you want to build your own climate control system. With a bunch of sensors, and actuators (e.g. relay controlled fans & heaters). Including a number of Control_Hysteresis, and wiring them together, might not be sufficient or might add unwanted complexity. What is typically wanted is the ability to make decisions based on current, and possibly prior, data and then set outputs on this device on other. 
+Lets say you want to build your own climate control system. With a bunch of sensors, and actuators (e.g. relay controlled fans & heaters). Including a number of Control_Hysteresis, and wiring them together, might not be sufficient or might add unwanted complexity. What is typically wanted is the ability to make decisions based on current, and possibly prior, data and then set outputs on this device or others. 
 
-Adding a custom Control class is the way to do this.  
-[`examples/climate`](https://github.com/mitra42/frugal-iot/tree/main/examples/climate)
-gives the basics.
+Adding a custom Control class is the way to do this.
+[`examples/lcd_ht`](https://github.com/mitra42/frugal-iot/tree/main/examples/lcd_ht) gives the basics - a control that takes temperature and humidity and makes a message for an LCD.
 
-In your `main.cpp` or [`climate.ino`](https://github.com/mitra42/frugal-iot/blob/main/examples/climate/climate.ino) you'll see where the custom control is created, and wired to sensors and actuators. 
+In [`lcd_ht.ino`](https://github.com/mitra42/frugal-iot/blob/main/examples/lcd_ht/lcd_ht.ino) you'll see where the custom control is created, and wired to sensors and actuators.
 
-Then in `climate.cpp`(https://github.com/mitra42/frugal-iot/blob/main/examples/climate/control_climate.cpp) you find the `constructor` 
+Then in [`control_lcd_ht.cpp`](https://github.com/mitra42/frugal-iot/blob/main/examples/lcd_ht/control_lcd_ht.cpp) you find the `constructor`
 ```
-Control_Climate::Control_Climate(const char* const id, const char* const name,
-  float temp_setpoint, float temp_hysteresis,
-  float humidity_setpoint, float humidity_hysteresis)
+Control_LCD_HT::Control_LCD_HT()
+: Control("control_lcd_ht", "LCD SHT", std::vector<IN*>{}, std::vector<OUT*>{}),
 ```
-which takes some standardized parameters (id, name) and custom parameters. 
+which passes the standardized parameters (id, name) to `Control`; a constructor can also take custom parameters.
 
-It then creates the inputs  e.g. 
+It then creates the inputs e.g.
 ```
-new INfloat(id, "temperature_now", "Temperature", temp_setpoint, 1, -40, 80, "black", true),
+temperature(new INfloat("control_lcd_ht", "temperature", "Temperature", 0.0f, 1, -40, 85, "#ff0000", true)),
 ```
 and outputs e.g.
 ```
-new OUTbool(id, "temperature_out", "Heating", false, "black", true),
+message(new OUTtext("control_lcd_ht", "message", "Message", "", "#ffffff", true))
 ```
 
 The key function needed is `act()`. 
@@ -174,16 +172,15 @@ frugal_iot.controls->add(cp);
 cp->track("moisture", soil);                              // an input wired from a sensor's default output
 cp->track("temperature", frugal_iot.messages->path("sht/temperature")); // or from any topic
 ```
-That posts `moisture=42.0&temperature=23.5` (form-urlencoded) once per cycle - the `true`. Leave
-it out and it posts whenever an input changes instead.
+With the last paramater `true`, it will post `moisture=42.0&temperature=23.5` (form-urlencoded) once per cycle.
+
+Set to false, or leave that parameter out and it posts whenever an input changes instead.
 
 The post is made from `loop()`, only while WiFi is connected, and the node is held awake until it
-has been made, up to `CONTROL_HTTPPOST_TIMEOUT_MS` (30 s), after which the post is dropped rather
-than queued. A URL starting `https://` works, without checking the server's certificate.
+has been made, up to `CONTROL_HTTPPOST_TIMEOUT_MS` (30 s), after which the post is dropped rather than queued. A URL starting `https://` works, without checking the server's certificate.
 
 For a server that wants something other than `name=value&...`, subclass it and override `body()`,
-and `contentType()` if it is not a form. `control/gsheets.cpp` is the shortest example - JSON with
-a timestamp.
+and `contentType()` if it is not a form. `control/gsheets.cpp` is the shortest example - JSON with a timestamp.
 
 ## Controls and buttons (as in examples/sonoff)
 

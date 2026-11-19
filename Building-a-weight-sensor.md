@@ -46,16 +46,16 @@ Connect the HX711 to the dev board.   With the lengths of wires I had, I needed 
 | DOUT   | 33   | 4    |
 | SCK    | 35   | 3    |
 
-You can use other pin combinations, but if so you'll need to define `SENSOR_LOADCELL_DOUTPIN` and `SENSOR_LOADCELL_SCKPIN` in either `platformio.ini` or `main.cpp`
+You can use other pin combinations, but if so you'll need to define `SENSOR_LOADCELL_DOUTPIN` and `SENSOR_LOADCELL_SCKPIN` in `platformio.ini`
 
 I started off leaving the underside exposed, but the wires are small, fragile and some broke. So I took a piece of perspex, drilled large holes for the feet to stick through. I then cut some roughly 20mm square and 11mm high seperators from some scrap wood, and screwed the perspex through these to the main board. Plywood would have worked as well as Perspex, but I wanted to see the inner workings.   Note - that at 11mm seperation, this meant the perspex was not touching the ground, and all the weight was on the four legs. 
 
 
 ### Programming. 
 
-Follow the instructions at [Programming and Configuring a Device on PlatformIO or Arduino IDE](https://github.com/mitra42/frugal-iot/wiki/Frugal%E2%80%90IoT:-Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE) to set it up. 
+Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up. 
 
-These instruction refer to an example, and you should use `loadcell`
+The example is [`examples/loadcell`](https://github.com/mitra42/frugal-iot/tree/main/examples/loadcell).
 
 ### Calibration 
 

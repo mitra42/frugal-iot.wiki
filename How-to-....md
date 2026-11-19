@@ -10,7 +10,7 @@ Absence of a link typically means the necessary document has not been written ye
   * [Temperature and Humidity Sensor](https://github.com/mitra42/frugal-iot/wiki/Building-a-temperature---humidity-sensor)
   * [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor)
   * [WiFi relay - programming a Sonoff](https://github.com/mitra42/frugal-iot/wiki/Programming-a-Sonoff)
-  * [Flashing any project to a device](https://github.com/mitra42/frugal-iot/wiki/Programming-and-configuring-a-device-on-PlatformIO-or-ArduinoIDE)
+  * [Flashing any project to a device - Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started)
   * [Remote LCD display](https://github.com/mitra42/frugal-iot/wiki/Building-a-remote-LCD-display)
   * [Solar power agriculture sensor - temperature, humidity, soil temperature and moisture.](https://github.com/mitra42/frugal-iot/wiki/Building-an-agriculture-sensor)
   * [Solar powered power bank for a device](https://github.com/mitra42/frugal-iot/wiki/Power-design)
@@ -19,22 +19,22 @@ Absence of a link typically means the necessary document has not been written ye
 
 #### Develop on devices
   * Selecting hardware: [list of supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware)
-  * Developing a new project or example using exiting sensors, actuators, and controls
-  * [Get setup for development](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-on-the-server-logger-and-client) - anything more than flashing a device
+  * [Start your own project from an example](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-a-node-or-the-library) - using existing sensors, actuators, and controls
+  * [Get setup for development](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup) - anything more than flashing a device
   * [Adding a new sensor](https://github.com/mitra42/frugal-iot/wiki/Including-support-for-a-new-sensor) - any kind of input
   * Add a new actuator - any kind of output e.g. a display, or a relay
   * Control - something that: Reads from other components (on its own, or other devices); makes decisions; and writes back.
   * System components - talk to Mitra, or open a Github issue as this gets complicated
-  * Developing on the core library
+  * [Developing on the core library](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#working-on-the-library-too)
 
-#### Develop on the cloud**
-  * Developing on the UX
+#### Develop on the cloud
+  * [Developing on the UX (client)](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-on-the-client)
   * [Developing on the Server or Logger](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-on-the-server-logger-and-client)
 
 #### More esoteric for developers
   * [How to find or refer to one element of the system from others](https://github.com/mitra42/frugal-iot/wiki/Moving-Server,-Broker,-Client,-Logger,-Node-independently-%E2%80%90-how-they-find-each-other)
 
-#### Administer the system**
+#### Administer the system
  * [Add an organization](#how-to-add-an-organization)
  * [Add a project](https://github.com/mitra42/frugal-iot/wiki/How-to-...#adding-a-project)
  * [Move device from one project to another](https://github.com/mitra42/frugal-iot/wiki/How-to-...#moving-a-device-to-a-new-project)

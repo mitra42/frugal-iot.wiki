@@ -58,6 +58,7 @@ The first decision is finding a base class you can look at some of the other `se
 
 * Sensor_Analog - if you are reading an A2D value from a pin
 * Sensor_Float - if you are returning a single float value
+* Sensor_Sampled - if each reading is an integer (a count, a time, mm ...) that is noisy or sometimes fails, so you want the median of several good ones - see below
 * Sensor_HT - if you are adding support for a sensor with just Temperature and Humidity (e.g. SHT, or DHT series) 
 * Sensor_Uint16 - if you are returning a single, unsigned 16-bit value
 
@@ -119,6 +120,10 @@ bool Sensor_BH1750::validate(float v) {
 #### `float Sensor_Xyz::convert(float v)`  .... or `float Sensor_Xyz::convert(int v)` (for analog reads)  or `uint16_t Sensor_Xyz::convert(uint16_t)`
 
 Some sensors return the result you want, others need a scaling, offseting etc function - `Sensor_Analog`, and its subclasses, for example do a transformation and return `(v - offset) * scale`. A noisy analog sensor can be told to read several times and report the median: `(new Sensor_Soil(...))->takeMedian(7)`.
+
+#### `bool Sensor_Xyz::readRaw(int &raw)` - on a `Sensor_Sampled`
+
+Instead of `readFloat()` and `validate()`, a `Sensor_Sampled` (the base of `Sensor_Analog` and `Sensor_Ultrasonic`) takes ONE reading, checks it, and returns false if it is no good - a failed read, a sentinel such as 4095, or out of range. The base class then reads as many times as `takeMedian(wanted, maxReads, gapMs)` asks, drops the bad readings, and converts the median of the good ones. Put range checks here, on each reading: the median of in-range readings is always in range. `Sensor_HCSR04::readRaw()` (one ping) is a short example.
 
 Its not always as simple as that .... here are some of the functions typically overridden.
 
@@ -223,7 +228,7 @@ Add a line that includes your `.h` file e.g.
 #include sensor_xyz.h
 ```
 ## example
-Finally you should build a simple example, look at `examples/sht30` for a template.  
+Finally you should build a simple example, look at `examples/sht` for a template.  
 
 ### example/xyz/xyz.ino
 In most cases you'll just swap out the line that adds an SHT sensor with one that adds your sensor by calling its constructor, and the line that gives your sensor a name. 

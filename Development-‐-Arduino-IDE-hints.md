@@ -18,7 +18,7 @@ These SHOULD be in the `Boards Manager` already, if not then go to (on Mac) `Ard
 
 #### Problems with installing or updating board files.
 
-There is a big on Arduino where it times out in a short time, which will most likely trigger unless you are on a really fast internet connection. For some reason Arduino developers are unkeen to fix this, and the workaround is posted [here](https://forum.arduino.cc/t/downloading-esp32-3-3-5-fails/1420739/6) look for comment #7.  Editing the `arduino-cli.yaml` as suggested worked for me. 
+There is a bug in Arduino where it times out in a short time, which will most likely trigger unless you are on a really fast internet connection. For some reason Arduino developers are unkeen to fix this, and the workaround is posted [here](https://forum.arduino.cc/t/downloading-esp32-3-3-5-fails/1420739/6) look for comment #7.  Editing the `arduino-cli.yaml` as suggested worked for me. 
 
 #### Partitions
 
