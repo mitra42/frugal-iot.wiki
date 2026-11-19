@@ -1,6 +1,17 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
+### 19 Nov 2026 - Version 2.0.14
+#### Clean up
+This is mostly a cleanup release, in particular:
+* ESP8266 - Include files working better
+* Documentation and README's etc aligned and checked
+* Document the issues and solutions with Ultrasonic sensing, especially in a pipe or well
+* Adding a test suite to catch bit-rot
+* Fix the bug where some nodes showed up "Never seen"
+* Clean up around adding new projects from Dashboard's admin card
+* Tweak some of the installation files around edge cases
+
 ### 15 Nov 2026 - Version 2.0.13
 #### OpenWRT support
 OpenWRT routers can now support frugal-iot-server, it requires one with 512Mb, some storage (e.g. USB drive or SD card) and a supported processor (e.g. not MIPS). See [frugal-iot-server/issues/41](https://github.com/mitra42/frugal-iot-server/issues/41) for discussion or questions.
