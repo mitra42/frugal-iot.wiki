@@ -5,6 +5,7 @@
 ## Start here
 * [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) - flash an example onto a board, connect it to WiFi, and see it on the dashboard.
 * [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...) - build a specific device, develop, or administer.
+* [Using AI with Frugal IoT](https://github.com/mitra42/frugal-iot/wiki/Using-AI-with-Frugal-IoT) - ask your own AI assistant about your readings.
 
 ## High level documentation
 * [A theory of change](https://github.com/mitra42/frugal-iot/wiki/A-theory-of-change)

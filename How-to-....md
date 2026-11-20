@@ -17,6 +17,8 @@ Absence of a link typically means the necessary document has not been written ye
 
 #### [Configuring almost anything](https://github.com/mitra42/frugal-iot/wiki/Configuration)
 
+#### [Ask AI about your readings](https://github.com/mitra42/frugal-iot/wiki/Using-AI-with-Frugal-IoT)
+
 #### Develop on devices
   * Selecting hardware: [list of supported hardware](https://github.com/mitra42/frugal-iot/wiki/Supported-Hardware)
   * [Start your own project from an example](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-getting-setup#developing-a-node-or-the-library) - using existing sensors, actuators, and controls
