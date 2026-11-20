@@ -1,6 +1,11 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
+
+### 20 Nov 2026 - Version 2.0.15
+
+#### Support for AI assistants
+This release includes a MCP component, that means it should work in any of the common AI assistants (Claude, ChatGPT etc). see [Using AI with Frugal Iot](https://github.com/mitra42/frugal-iot/wiki/Using-AI-with-Frugal-IoT). You can ask questions such as "compare temperature and humidity readings between different sensors at lotus last week" or "give me a link to a chart of temperature over last month" (Any problems please [open a new issue](https://github.com/mitra42/frugal-iot-server/issues/new))
 ### 19 Nov 2026 - Version 2.0.14
 #### Clean up
 This is mostly a cleanup release, in particular:
