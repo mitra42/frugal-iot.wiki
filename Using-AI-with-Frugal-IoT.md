@@ -24,7 +24,7 @@ The server speaks MCP (Model Context Protocol), so any assistant that can use a 
 
 ### Users: make a token
 
-* Click a project's `⚙` and open the `Claude` card. The card is named after Claude, but its token works for any assistant.
+* Click a project's `⚙` and open the `AI assistants` card.
 * Make a token, named for where it will be used, e.g. `laptop`.
 * Copy it straight away. It is shown once, and the server keeps only a hash.
 * Treat it like a password: anyone who has it can read what you can. If it may have leaked, revoke it on the same card and make another.
@@ -35,7 +35,7 @@ In the instructions below:
 
 ### Connect: Claude Code
 
-Run the command the card shows:
+Run the command the card shows when you make a token:
 
 ```
 claude mcp add --scope user --transport http frugal-iot https://<server>/mcp --header "Authorization: Bearer <token>"
@@ -114,6 +114,7 @@ These connect only through a login flow (OAuth), which the server does not have 
 ### Running a server
 
 * **The server needs no setup:** `/mcp` is part of `frugal-iot-server`.
+* **Behind a reverse proxy, set `baseurl` in `config.d/server.yaml`** to the server's public address, e.g. `https://frugaliot.example.org`. Without it, chart links point at the proxy's `127.0.0.1:8080`.
 * **Configured min and max for each node need frugal-iot-logger 2.0.15 or later.** Older loggers work, but report no limits.
 * **Every tool call is logged** to `logs/mcp/<day>.jsonl`, never served, readable only by the server's user, and deleted after 90 days. Each line records who called, which tool, its arguments, the time taken, what was read and returned, and why a call was refused.
   * `npx --no frugal-iot-mcp-log` summarises the last week: calls by tool and user, refusals by reason, the slowest calls, and calls that read far more than they returned.
