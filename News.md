@@ -2,10 +2,24 @@
 
 A rolling log of news from Frugal IoT. 
 
-### 20 Nov 2026 - Version 2.0.15
+### 20 Nov 2026 - Version 2.0.16
 
 #### Support for AI assistants
 This release includes a MCP component, that means it should work in any of the common AI assistants (Claude, ChatGPT etc). see [Using AI with Frugal Iot](https://github.com/mitra42/frugal-iot/wiki/Using-AI-with-Frugal-IoT). You can ask questions such as "compare temperature and humidity readings between different sensors at lotus last week" or "give me a link to a chart of temperature over last month" (Any problems please [open a new issue](https://github.com/mitra42/frugal-iot-server/issues/new))
+
+### Graph update - daily averages etc. 
+
+There's been a big upgrade in the graphing capabilities, much not in the live graph on the main UX but the stand alone page `dashboard/graph.html` can draw complex graphs. So for example
+[this graph](https://frugaliot.naturalinnovation.org/dashboard/graph.html?device=dev%2Flotus%2Fesp32-ac3d7a%2Fsht%2Ftemperature&device=dev%2Flotus%2Fesp8266-fb94bb%2Fsht%2Ftemperature&from=2026-09-26T00%3A00%3A00%2B08%3A00&bucket=1d&tz=Asia%2FMakassar&title=Daily+temperature+at+Lotus%3A+SHT+roof+and+SHT30+on+desk) compares daily average on two sensors, showing the range that each has had during each day.  Analyzing the URL
+* `https://frugaliot.naturalinnovation.org/dashboard/graph.html`  core URL
+* `?device=dev%2Flotus%2Fesp32-ac3d7a%2Fsht%2Ftemperature` first device to measure
+* `&device=dev%2Flotus%2Fesp8266-fb94bb%2Fsht%2Ftemperature` another device
+* `&from=2026-09-26T00%3A00%3A00%2B08%3A00` date range (`%3A` is `:` and `%2B` is `+`
+* `&bucket=1d` Summarize for each day
+* `&tz=Asia%2FMakassar` and when we say days, we mean based on this timezone
+* `&title=Daily+temperature+at+Lotus%3A+SHT+roof+and+SHT30+on+desk` and title it.
+
+But ... you don't have to build these URLs, if you ask your AI assistant a query it will usually return a graph URL like this. 
 ### 19 Nov 2026 - Version 2.0.14
 #### Clean up
 This is mostly a cleanup release, in particular:
