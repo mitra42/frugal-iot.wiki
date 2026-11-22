@@ -76,6 +76,7 @@ use below, rather than a pin number in board order.
 [Lolin official S2 mini page](https://www.wemos.cc/en/latest/s2/s2_mini.html) and [schematic](https://www.wemos.cc/en/latest/_static/files/sch_s2_mini_v1.0.0.pdf)
 These two sources are not in agreement, so I'm going from the schematic.
 [Letscontrolit](https://www.letscontrolit.com/forum/viewtopic.php?t=9759)
+Fritzing breadboard part by Peter Van Epp (vanepp on the Fritzing forum), in [gpbenton/ESPNow-mqtt/doc](https://github.com/gpbenton/ESPNow-mqtt/tree/main/doc) (repo MIT; the part states no licence of its own). Its connector descriptions give the GPIO numbers; the drawing does not print them.
 [espboards](https://www.espboards.dev/esp32/lolin-s2-mini/). 
 
 #### Tenstar ESP32-C3 Supermini
