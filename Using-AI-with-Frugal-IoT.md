@@ -5,6 +5,7 @@ Connect your own AI assistant to a Frugal IoT server and ask it about your readi
 * "Show me temperature against humidity over the last week."
 * "Which nodes went over their maximum last month, and for how long?"
 * "Is there enough data to forecast tomorrow's humidity?"
+* "Show me a map of yesterday's temperatures across the farm."
 
 The server speaks MCP (Model Context Protocol), so any assistant that can use a remote MCP server can connect. Instructions below cover Claude and ChatGPT/Codex.
 
@@ -91,17 +92,31 @@ These connect only through a login flow (OAuth), which the server does not have 
 
 | Tool | Answers |
 |---|---|
-| `list_scope` | The organizations, projects and nodes you can ask about, and when each node was last heard from |
-| `describe_node` | A node's fields and units, current values, its configured min and max, and which days have readings |
+| `list_scope` | The organizations, projects and nodes you can ask about, when each node was last heard from, and where it is |
+| `describe_node` | A node's fields and units, current values, its configured min and max, which days have readings, and where it is |
 | `get_series` | Readings over a period: every reading, or in buckets of mean, min, max and count |
 | `summarize_field` | One field across many nodes: statistics, and how long each spent above its max or below its min |
 | `graph_link` | A link to a live chart of the same readings on the server |
+| `map_link` | A link to a live map of the same readings: each node a pin, coloured by its value |
 
-### Chart links
+### Chart and map links
 
 * The assistant can draw its own charts. It also gives a link to a live chart on the server (`/dashboard/graph.html`), which you can keep or send on.
-* The link carries no access of its own. It shows only what the person opening it may read, and sends anyone not logged in to the login page first.
+* Ask for a map and it gives a link to `/dashboard/map.html`, for the same readings shown where each node is.
+* Neither link carries access of its own. Each shows only what the person opening it may read, and sends anyone not logged in to the login page first.
 * The devices, `from`, `to`, `bucket`, `tz` and `title` are in the address, and can be edited.
+  * `from` and `to` may be relative, e.g. `from=-7d`, for a link you keep that should always show the latest week.
+  * In a device, write `+` as `%2B`, e.g. `dev/lotus/%2B/sht/temperature`. A bare `+` in an address is read as a space.
+
+### Maps
+
+* **Where a node is:** from its GPS while it has a fix, otherwise the location set for it on the dashboard. A node with neither is listed under the map.
+* **A set location has no history.** A node that was moved and set again is shown at its new place for the whole period.
+* **A GPS node is shown where it was in each bucket:** its pin at the average position, with a shaded box over everywhere it went if it moved more than about 25 m.
+  * The box covers every place the node was in that bucket, and the ground between them. A node tested in two places, then switched off, shows a box spanning both, though it never crossed the middle.
+* **It opens on the whole period.** The slider steps through the buckets, and `Mean`, `Min` and `Max` choose what colours the pins. The colour scale stays the same throughout, so colours can be compared across time.
+  * One node reporting nonsense, such as a failed sensor reading 0, stretches the scale and washes out the colours of the rest.
+* **Click a pin** for its readings in that bucket and a link to its chart.
 
 ### Things to know
 
