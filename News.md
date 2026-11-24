@@ -2,6 +2,15 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 22 Nov - Irrigation hardware 
+
+I've pushed two board designs to the https://github.com/mitra42/frugal-iot-irrigation repo.    The first is a rework of the original irrigation board with Mosfets instead of relays, which should give better reliability, at a lower cost. Estimated cost is USD21 at 10x, or USD12 at 100x (plus shipping + tax from China, unless you can find a local source). 
+
+The intention is to pair it with an off the shelf MPPT charger, for a total cost of around USD50 which, (so about a 1/4 of the total cost of the OSSPIT board for essentially the same functionality) 
+
+I want to stress this has NOT been tested on a real board yet, there may, and probably will, be bugs with the first version.
+
+
 ### 20 Nov 2026 - Version 2.0.16
 
 #### Support for AI assistants

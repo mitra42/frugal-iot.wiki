@@ -4,55 +4,26 @@ Power management is one of the key aspects of successful IoT design, along with 
 
 There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
 
-#### Status (April 2026)
-This is a still a work in progress - but I have built prototypes for several scenarios, and am happy enough with the version for the commonist case - a 5V solar panel, charging a single Lithium call, of various types, to replicate it in all new units. 
+#### Status (22 Nov)
+This is a still a work in progress, but I've built a number of the common setup described below - 5V Solar panel; Lithium cell (18650, or salvaged from a vape); charge board; booster and they perform well. 
 
-Tarun at GDT built a similar device based on an earlier version of this see [IoT-GDT/wiki](https://github.com/Tarun455/IoT-GDT/wiki/Hardware-Setup) and issues he is facing at
-[IOT-GDT#5](https://github.com/Tarun455/IoT-GDT/issues/5) and [IOT-GDT#9](https://github.com/Tarun455/IoT-GDT/issues/9)
-
-Also see active issues [#23 for software](https://github.com/mitra42/frugal-iot/issues/23) and [#103 for hardware](https://github.com/mitra42/frugal-iot/issues/103)
-
+Please feel free to [open an issue](https://github.com/mitra42/frugal-iot/issues/new) if you run into problems, or this is confusing.
 ## Built in charging
 
 If you can use a board with built in battery support, then this is the simplest - but not always appropriate or cheapest solution. Supported boards that do this include Lolin C3 Pico; the Lilygo TTGO and T3S3 range of boards for LoRa; and the Heltec boards.
 
-Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around [€3-5](https://www.aliexpress.com/item/1005007701773816.html) but shop around as prices change. Also see below, many of these boards do NOT match the specification on the site, though they may still be good valur. 
+Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around [€3-5](https://www.aliexpress.com/item/1005007701773816.html) but shop around as prices change. Also see below, many of these panels do NOT match the specification on the site, though they may still be good value. 
 
-Battery price depends mostly on the size of the battery. are about €2-3 for either an 18650 plus holder; or one of the packaged remote-control batteries. 
+Battery price depends mostly on the size of the battery, are about €2-3 for either an 18650 plus holder; or one of the packaged remote-control batteries. You should also be able to pair reclaimed batteries from vapes with them.  
 
 In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra power supply parts needed for the S2 are about €1 (charger + booster)  So the overall solution (bekow) with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
 
+Our new [WiFi sensor board](https://github.com/mitra42/frugal-iot-hw-sensor), and its companion [LoRa sensor board](https://github.com/mitra42/frugal-iot-hw-lora), both have built in charging, mostly to reduce the skill level needed in partners. Both boards deal with many of the problems with dev boards that take extra circuitry, like switching the sensors off during deep sleep, and having screw terminals instead of requiring soldering.
 ## Powerbank for IoT
 
 The solution offered here is a power-bank optimised for small IoT applications, and the two options below both have a BOM cost of well below €10 including the solar panel. 
 
-#### Goals are:
-
-* An appropriate level of reliability for the situation.
-* Not adding unnecessary costs to simple scenarios.
-* Being able to assemble in-country from easily available parts. 
-* Which means using existing off-the-shelf boards
-* Appropriately weather-proof depending on where it will be used.
-* In particular to avoid shipping batteries more than necessarily - they are heavy, and often get stuck in customs, or subject to import duty, and may have safety regulations for air shipping.
-
-#### Top level design of power-bank
-
-<img width="465" alt="Screenshot 2025-03-22 at 12 02 20 PM" src="https://github.com/user-attachments/assets/6d228a22-10a1-4e63-894c-a4332f8ef7c4" />
-
-The core idea is a power source, a charger, a battery, a boost converter (to 5V) and a dev board. 
-
-Getting the details right turns out to be a lot harder than I expected, so I will include some of the mistakes made so that hopefully if you are designing your own setup then you won’t repeat them. 
-
-Let’s start from an assumption that you are trying to power a simple dev board, with its WiFi radio on, drawing about 150mA. But it might be operational for 30 seconds every 10 minutes, and just ~1mA when in deep sleep, so average power consumption is ~8.5mA, which is 5V*0.0085 * 24 = 1Wh/day 
-
-These numbers will be different (higher) for a LoRa powered node if it is a member of a mesh that is running continuously, and will be lower if you take readings less often (e.g. hourly readings use 1/6 the energy.
-
-#### Why a common powerbank won’t work. 
-
-The most obvious, mistake would be to get a cheap off-the-shelf power bank and charge the board from that.  The problem is that most power-bank’s turn off when the load drops below a about 50mA, a current that looks small, when charging a phone, but is larger than your device draws - especially when in `deep sleep`.
-
-Essentially we need to build a “power bank” that does not have this characteristic, and ideally is affordable and weather resistant. 
-
+See [Building a power bank](Building-a-battery-pack) for sizing, costing, and construction instructions.
 ### Source of power - Solar (raw or USB) or USB  (intermittent or full-time)
 
 #### USB
@@ -141,18 +112,18 @@ Solution 3 is always going to be the cheapest, if you can source the old vapes, 
 
 #### Full Bill of Materials	
 
-| |Power 1|Power 2|Power 3|
-|-|-----------------------|-----------------------------|-------------|
-| |for 5V-USB Solar panels|for 6V Solar (cheaper panels)|for 5V-USB Solar panels|
-|[Pipe ends](https://www.aliexpress.com/item/1005009185005978.html) + Pipe|~1.34|~1.34|~1.34|
-|[Solar panel](https://www.aliexpress.com/item/1005009983374214.html) Note products often do not match spec on Ali|3.07 (price has gone up, shop around)|2.40|3.07|
-|[Battery holder](https://www.aliexpress.com/item/32466174116.html) 18650|0.45|0.45| |
-|Battery 18650 Note capacities vary and many cells do not match label capacity|1.64|1.64| |
-|[Booster](https://www.aliexpress.com/item/1005007013856492.html) - very fussy must be this one|0.45|0.45|0.45|
-|[Charger](https://www.aliexpress.com/item/1005006610500821.html) 5v->Lithium|0.16| |0.16|
-|Charger [CN3065](https://www.aliexpress.com/item/1005006628444685.html) Solar->Lithium or voltage matched CN3791| |1.64| |
-|Cables|~0.20|~0.20|~0.20
-|**Total**|$7.31|$8.12|$5.26|
+|                                                                                                                   | Power 1                               | Power 2                       | Power 3                 |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------------------------- | ----------------------- |
+|                                                                                                                   | for 5V-USB Solar panels               | for 6V Solar (cheaper panels) | for 5V-USB Solar panels |
+| [Pipe ends](https://www.aliexpress.com/item/1005009185005978.html) + Pipe                                         | ~1.34                                 | ~1.34                         | ~1.34                   |
+| [Solar panel](https://www.aliexpress.com/item/1005009983374214.html) Note products often do not match spec on Ali | 3.07 (price has gone up, shop around) | 2.40                          | 3.07                    |
+| [Battery holder](https://www.aliexpress.com/item/32466174116.html) 18650                                          | 0.45                                  | 0.45                          |                         |
+| Battery 18650 Note capacities vary and many cells do not match label capacity                                     | 1.64                                  | 1.64                          |                         |
+| [Booster](https://www.aliexpress.com/item/1005007013856492.html) - very fussy must be this one                    | 0.45                                  | 0.45                          | 0.45                    |
+| [Charger](https://www.aliexpress.com/item/1005006610500821.html) 5v->Lithium                                      | 0.16                                  |                               | 0.16                    |
+| Charger [CN3065](https://www.aliexpress.com/item/1005006628444685.html) Solar->Lithium or voltage matched CN3791  |                                       | 1.64                          |                         |
+| Cables                                                                                                            | ~0.20                                 | ~0.20                         | ~0.20                   |
+| **Total**                                                                                                         | $7.31                                 | $8.12                         | $5.26                   |
 
 #### Battery monitoring
 

@@ -27,6 +27,7 @@ See [How To](https://github.com/mitra42/frugal-iot/wiki/How-to-...#build-a-) for
 [Weight sensor / Scales](https://github.com/mitra42/frugal-iot/wiki/Building-a-weight-sensor);
 [Agriculture sensor](https://github.com/mitra42/frugal-iot/wiki/Building-an-agriculture-sensor)
 [Remote LCD display](https://github.com/mitra42/frugal-iot/wiki/Building-a-remote-LCD-display)
+[Battery pack](Building-a-battery-pack)
 or an off-the-shelf device like a Sonoff.
 
 * [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) - flashing and configuring any of these
