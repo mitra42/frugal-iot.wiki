@@ -147,7 +147,10 @@ Excluding the battery
 | Resistors (100k) *2                                                                        | 0.02                                 |                                                                                                                               |
 | **Total**                                                                                  | **7.60**                             |                                                                                                                               |
 
-If you use a salvaged battery from a vape, as I usually do, there is no more cost. If you prefer to use a 18650 cell, allow about 1.65 for the cell and 0.45c for a [18650 holder](https://www.aliexpress.com/item/32466174116.html) 
+If you want to use a 18650 cell, allow about 1.65 for the cell and 0.45c for a [18650 holder](https://www.aliexpress.com/item/32466174116.html).
+A free alternative is to use a salvaged battery from a vape, as I usually do.
+ 
+<img width="100" alt="Battery pack from vape battery" src="https://github.com/user-attachments/assets/1e00563f-e9bf-4ab4-9f3b-703c3b6a6f25" />
 
 Note all prices are approximate; there may be better sources for the same or equivalent items.
 #### Why those parts
