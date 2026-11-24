@@ -1,7 +1,5 @@
 # Building a battery pack
-
-<!-- TODO: photo of a finished pack in its pipe, with the cables coming out of the notch -->
-<img width="320" alt="Battery pack in a 40mm pipe" src="TODO-photo-of-finished-pack.jpg" />
+<img width="320" alt="Solar panel plus battery pack" src="https://github.com/user-attachments/assets/bc3df67e-b29c-4a1e-a6ff-98cf6155bb51" />
 
 This page describes how to build a small solar charged battery pack, for powering a Frugal-IoT node that is not near mains power. It is the "power-bank for IoT" that the [Agriculture sensor](https://github.com/mitra42/frugal-iot/wiki/Building-an-agriculture-sensor) uses, and it works with almost any dev board, because the board just sees a 5V USB supply.
 
@@ -202,7 +200,8 @@ Put the lot in a piece of 40mm pipe with some foam to hold it in place. Cut a no
 
 I chose a pipe because larger ABS boxes (e.g. electrical junction boxes) cost more, and a box long enough for an 18650 wastes space. It needs sealing if it will be rained on, and it has no easy mounting points, so zip tie it to something.
 
-In many cases I use slightly longer piple and house the dev board in the pipe too, and bring cables out for the sensors, as in the Agriculture sensor.
+In most cases I use slightly longer pipe and house the dev board in the pipe too, as shown in the picture of a temperature/humidity sensor at the top.
+
 ### Testing
 
 Before it goes outside.
