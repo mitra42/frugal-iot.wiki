@@ -46,6 +46,7 @@ Temperature & Humidity | DHT22 | €1.55 | OneWire
 Temperature | DS18B20 | €0.74 | OneWire
 Air Quality (TVOC, eCO2, AQI, Temp, Humidity) | ENS160+AHT21 | [€3.04](https://www.aliexpress.com/item/1005007487109675.html) | I2C
 Soil moisture (capacative) |   | [€0.74](https://www.aliexpress.com/item/1005007353966390.html) | Analog
+Soil moisture & temperature | RS485 probe (DFRobot SEN0600 and similar) |   | Modbus/RS485 | See [RS485 soil probes](#rs485-soil-probes) - check the register order
 Light | BH1750 | [€1.28](https://www.aliexpress.com/item/1005004968867062.html) | I2C
 Battery |   |   | Analog
 Buttons | switches |   | Digital debounced
@@ -68,6 +69,30 @@ So far I've tested and like - for different reasons - the Protected SHT30 or SHT
 | BMP280 | T P | | board | I2C | No | Often on a [board with AHT20](https://www.aliexpress.com/item/1005007702473893.html) |
 | BME280 | THP | | board | I2C | No | Better replacement for AHT20+BMP280 board (untested) |
 | BME680 | THP+gas | | board | I2C | No | Updated BME280 with gas test |
+
+#### RS485 soil probes
+
+Enable with `-D SENSOR_SOILMODBUS_WANT`, and add one `Sensor_SoilModbus` per probe in the sketch (see `examples/all`). A fresh probe answers at slave id 1.
+
+**You have to say which value comes first.** The probe returns two numbers, moisture and temperature, but probes do not agree on the order, and the cheap unlabelled ones cannot be asked which kind they are. So each `Sensor_SoilModbus` takes `Sensor_SoilModbus::MOISTURE_FIRST` or `Sensor_SoilModbus::TEMP_FIRST` after the slave id, and a sketch that leaves it out will not compile:
+
+```cpp
+System_RS485* rs485 = new System_RS485(&Serial1);
+frugal_iot.sensors->add(new Sensor_SoilModbus("soilmodbus", "Soil probe", 1, Sensor_SoilModbus::TEMP_FIRST, rs485, true));
+```
+
+The first cheap probe we tested puts temperature first. If you chose wrong, you will see:
+
+* In air, the moisture reads about the same as the air temperature, and the temperature reads a few degrees.
+* In water, you get `reading failed validation` in the debug output, because 100% moisture is being read as 100°C.
+
+To check, turn on `-D SENSOR_SOILMODBUS_DEBUG` and put the probe in water. The raw value that jumps towards 1000 (100%) is the moisture.
+
+**Several probes on one bus** each need a different slave id. Frugal-IoT can renumber some probes automatically, but the cheap probe we tested has no address register it can write to, so use only one of those per bus.
+
+**Identifying an unknown probe**: `rs485->scan(1);` after `frugal_iot.setup()` prints everything the probe at slave id 1 will say about itself. Take it out again afterwards; it holds up the start for about 20 seconds.
+
+For more detail on the bus, also turn on `-D SYSTEM_MODBUS_DEBUG`. After a failed read the node waits 10 cycles before asking that probe again; the debug output says `not asked, retrying in N cycles` while it waits, and `no reply` only when it really asked.
 
 #### Next up: Not necessarily in this order:
 

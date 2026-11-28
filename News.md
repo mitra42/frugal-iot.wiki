@@ -2,6 +2,15 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 26 Nov - first batch of sensor boards arrive
+
+The first batch of sensor boards arrived, and miraculously they worked straight out the box, or rather some software tweaks to support them, but hardware works fully.  I'll make a few minor improvements for v0.3, in particular so that they work better when used in my favourite enclosure - 40mm pipe.  The screw terminals are a huge win, for setup by teams with less/zero soldering experience, it took 10 minutes to get this setup, and attached to my usual temperature and soil sensors. 
+
+For those who missed it .... this board has a ESP32-C3 with an external antenna, two terminal blocks supporting I2C;  One Wire (digital with pull-up); Analog (e.g. soil); RS485/ModBus; battery charging; it has switched power to the sensors, so its deep-sleep power is very low (TODO re-measure and add number); 
+
+The boards, at quantity 10, cost USD 105.74  ($10.57 each) and I expect the cost at 100x to be around USD $7, shipping was $12 to Australia (the slow way). I'll be happy to help you order directly from JLCPCB or to adapt the files for a closer supplier if you prefer not to order from China.  Either way, you'll be ordering from them, with zero markup, not from me, that's what open-source means ! 
+
+![[IMG_0820.jpeg]]
 ### 22 Nov - Irrigation hardware 
 
 I've pushed two board designs to the https://github.com/mitra42/frugal-iot-irrigation repo.    The first is a rework of the original irrigation board with Mosfets instead of relays, which should give better reliability, at a lower cost. Estimated cost is USD21 at 10x, or USD12 at 100x (plus shipping + tax from China, unless you can find a local source). 
