@@ -2,6 +2,16 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 30 Nov - Version 2.0.18
+
+#### Bug fixes
+* Blinken example: was counting 5 as 5000 seconds, not 5000 ms
+* LED (and probably relays) used to come on briefly after deep sleep
+* DS18B20 (and other OneWire) now also work on pin 0 (the default on `frugal-iot-hw-sensor`)
+#### RS485/Modbus tested on real hardware
+I tested it the modbus on real hardware, using the new frugal-iot-hw-sensor boards. The boards worked well, but the cheap probes I tested on have lots of problems that need working around. In particular the order of temperature / humidity report was reversed from normal, and they don't report their sensor-id, so this cannot be determined automatically. A new `#define` is used to set the order.
+#### Mapping
+Sensors can now be displayed on a map, this is map.html and is going to be the URL likely to be returned by an AI if asked to map out the results.  The map starts with current readings, but has a time slider so you can see how they change.   There is an example on the home page at [frugaliot.naturalinnovation.org](https://frugaliot.naturalinnovation.org)
 ### 26 Nov - first batch of sensor boards arrive
 
 The first batch of sensor boards arrived, and miraculously they worked straight out the box, or rather some software tweaks to support them, but hardware works fully.  I'll make a few minor improvements for v0.3, in particular so that they work better when used in my favourite enclosure - 40mm pipe.  The screw terminals are a huge win, for setup by teams with less/zero soldering experience, it took 10 minutes to get this setup, and attached to my usual temperature and soil sensors. 
@@ -18,8 +28,6 @@ I've pushed two board designs to the https://github.com/mitra42/frugal-iot-irrig
 The intention is to pair it with an off the shelf MPPT charger, for a total cost of around USD50 which, (so about a 1/4 of the total cost of the OSSPIT board for essentially the same functionality) 
 
 I want to stress this has NOT been tested on a real board yet, there may, and probably will, be bugs with the first version.
-
-
 ### 20 Nov 2026 - Version 2.0.16
 
 #### Support for AI assistants

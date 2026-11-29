@@ -1,7 +1,7 @@
 # Using Frugal IoT Hardware
 
-How to use the Frugal IoT sensor boards. Design files, BOMs, schematics and decision logs are in the repos, so this page covers use only. Sections still to be written are marked *(to be written)*.
-
+How to use the Frugal IoT sensor boards. Design files, BOMs, schematics and decision logs are in the repos, so this page covers use only.
+![[IMG_0820 1.jpeg]]
 ### The boards
 
 |                 | V0.2 WiFi                                                                 | V0.3 LoRa                                                             |
@@ -93,15 +93,114 @@ Both the charger and the regulators are linear, so current in = current out. Wor
 * A gateway keeps WiFi and LoRa on together (tens of mA continuously): use USB, or a larger panel and cell.
 * The power budget with LoRa is still an open question - see `DECISIONS.md` (Q3, L11) in the repo.
 
-### Wiring sensors by type *(to be written)*
+### Wiring sensors by type
 
-* OneWire, I2C, analog, digital, RS485.
-* Pin maps are in each repo's `DECISIONS.md` until this is written. See also [Pin usage on dev boards](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards).
+All sensor power comes from `3V3_SW`, which is off in deep sleep, so sensors lose power (and any state) between readings. All signals are 3.3 V: never connect a 5 V signal to a GPIO.
 
-### PlatformIO board definition *(to be written)*
+#### Connectors (V0.2)
 
-* V0.2: env `fiot02`, in `firmware/platformio-env.ini` in the repo.
+Each 10-way connector is two 5-way screw blocks side by side (J2 + J12, J3 + J13). Pin labels are on the back of the board.
 
-### Using with Arduino *(to be written)*
+| Pin | J2 / J12 (sensors) | J3 / J13 (RS485 + spares) |
+| --- | ------------------ | ------------------------- |
+| 1   | GND                | GND                       |
+| 2   | SDA (GPIO6)        | RS485 A                   |
+| 3   | SCL (GPIO7)        | RS485 B                   |
+| 4   | 3V3_SW             | 3V3_SW                    |
+| 5   | GND                | GND                       |
+| 6   | SENS1 (GPIO0)      | GPIO2                     |
+| 7   | 3V3_SW             | 3V3_SW                    |
+| 8   | GND                | GND                       |
+| 9   | SENS2 (GPIO1)      | GPIO4                     |
+| 10  | 3V3_SW             | 3V3_SW                    |
 
-* Defining the board variable.
+* `J5` (unfitted pads): GND, GPIO10, 3V3_SW. GPIO10 is RS485 DE, so it is only free on a board built without RS485.
+* GPIO2 is a strapping pin: a sensor must not pull it low at reset.
+* Other pins the library uses: GPIO3 battery sense (cell / 2), GPIO5 `3V3_SW` enable (LOW = on), GPIO8 status LED (LOW = on), GPIO9 BOOT button, GPIO18/19 USB.
+
+#### Recommended pins (V0.2)
+
+| Type                                           | Connect to                                              | Build flag                                                                                  | Notes                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I2C (SHT, BMP280, ENS160, BH1750...)           | J2 pins 1-4: GND, SDA, SCL, 3V3_SW                      | none - the library defaults to GPIO6/7                                                      | Pull-ups are on the board (on `3V3_SW`). Several sensors can share the bus if their addresses differ.                                                                                                                                                                      |
+| OneWire (DS18B20)                              | SENS1, J2 pin 6, with GND and 3V3_SW from pins 5 and 7  | `-D SENSOR_DS18B20_PIN=0`                                                                   | 4.7k pull-up (R18) fitted. Several probes can share the pin; each is bound to its sensor in the captive portal (`set/<sensorid>/id`).                                                                                                                                      |
+| Analog (resistive or capacitive soil, voltage) | SENS2, J2 pin 9, with GND and 3V3_SW from pins 8 and 10 | `-D SENSOR_SOIL_PIN=1`                                                                      | 100 nF filter (C12) fitted. Keep the input at or below 3.3 V. More analog inputs: GPIO4 (J13 pin 9), or GPIO2 (J13 pin 6) if the sensor can't pull it low at reset.                                                                                                        |
+| Digital in/out (buttons, relays, DHT...)       | SENS1, SENS2, GPIO4, or GPIO2 with care                 | set in the sketch                                                                           | SENS1 has the pull-up fitted, so it suits open-drain/button inputs; SENS2's filter cap slows fast signals.                                                                                                                                                                 |
+| RS485 / Modbus (soil probes, ultrasonic)       | J3 pin 2 = A, pin 3 = B, GND on pin 1                   | `-D SENSOR_SOILMODBUS_WANT` (or another Modbus sensor), which turns on `SYSTEM_MODBUS_WANT` | Transceiver (SP3485) fitted by default; the library sets UART pins and DE. Check the probe's supply voltage: many need 5 V or more, and the board only provides 3.3 V on `3V3_SW`. Wiring to the `+` on the Solar connector will work, but only when powered from the USB. |
+| Serial (TTL UART)                              | J3 pins 2 (RX, GPIO20) / 3 (TX, GPIO21)                 | set in the sketch                                                                           | Only with the RS485 transceiver (U5) left off and JP2/JP3 cut 1-2 and bridged 2-3. The ROM boot log appears on TX at reset.                                                                                                                                                |
+
+See also [Pin usage on dev boards](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards).
+
+#### V0.3 (LoRa)
+
+Same connector layout as V0.2 (J2/J12 sensors, J3/J13 RS485 + spares), different GPIOs:
+
+| Signal                    | V0.2 GPIO | V0.3 GPIO |
+| ------------------------- | --------- | --------- |
+| SDA / SCL (J2 pins 2, 3)  | 6 / 7     | 17 / 18   |
+| SENS1 (J2 pin 6)          | 0         | 4         |
+| SENS2 (J2 pin 9)          | 1         | 5         |
+| J13 pin 6 / pin 9         | 2 / 4     | 1 / 2     |
+| Battery sense             | 3         | 6         |
+| `3V3_SW` enable (LOW = on) | 5        | 15        |
+| Status LED (LOW = on)     | 8         | 21        |
+| RS485 DE                  | 10        | 38        |
+| UART RX / TX (RS485)      | 20 / 21   | 44 / 43   |
+| LoRa NSS, SCK, MOSI, MISO | -         | 8, 9, 10, 11 |
+| LoRa RESET, BUSY, DIO1    | -         | 12, 13, 14 |
+
+* All V0.3 sensor and spare inputs are on ADC1, so analog reads work with WiFi on, and none of them are strapping pins.
+* `J5` is a 2 x 5 block of unfitted holes with six spare GPIOs (36, 39, 41, 42, 47, 48), GND and 3V3_SW.
+* The LoRa radio has its own always-on regulator, not `3V3_SW`.
+* There is no V0.3 board definition in the library yet, so the pins above have to be set by hand. See `DECISIONS.md` (L3, L6, L19) in the repo.
+
+### PlatformIO board definition
+
+* V0.2 is env `fiot02`. It is in `platformio.ini` in frugal-iot-demo and in the library examples `sht`, `blinken` and `agri`.
+* It uses the stock ESP32-C3 board (`esp32-c3-devkitm-1`) with `-D ARDUINO_FIOT02`. The library's `_settings.h` then sets the board's I2C pins, sensor rail, battery sense, status LED and RS485 pins, so the env doesn't need to list them, and no custom variant is needed.
+* An earlier version used a custom variant (`frugal_iot_v02`); that is no longer needed.
+
+Copy this into your `platformio.ini`, below the other envs (it uses the `[common]` section from the examples):
+
+```ini
+; Frugal-IoT sensor board V0.2 - https://github.com/mitra42/frugal-iot-hw-sensor
+[env:fiot02]
+platform = ${common.platform_esp32}
+board = esp32-c3-devkitm-1 ; generic C3, 4 MB = the ESP32-C3-WROOM-02U-N4 module
+board_build.partitions = min_spiffs.csv
+build_flags =
+    ${common.build_flags}
+    '-D SYSTEM_OTA_SUFFIX="fiot02"'
+    -D ARDUINO_FIOT02 ; this board - pins are in the library's _settings.h
+    -D ARDUINO_USB_MODE=1 ; native USB on the USB-C, no USB-UART chip
+    -D ARDUINO_USB_CDC_ON_BOOT=1 ; Serial = USB
+    ; Sensor inputs - only the ones you have connected:
+    ;-D SENSOR_DS18B20_PIN=0 ; SENS1, J2 pin 6, 4.7k pull-up fitted
+    ;-D SENSOR_SOIL_PIN=1 ; SENS2, J2 pin 9, 100nF filter fitted
+    ;-D SENSOR_SOILMODBUS_WANT ; RS485 soil probe on J3 pins 2 (A) / 3 (B)
+```
+
+* Any pin the library sets can be overridden with a `-D` in the env, e.g. `-D SENSOR_BATTERY_NONE` if no cell is fitted.
+* Select `fiot02` in the PlatformIO toolbar. 
+* Debug flags go in `platformio-local.ini`, and the enrolment secret in `platformio-secrets-local.ini` - copy them from the library's `templates/`.
+### Using with Arduino
+
+1. **Tools > Manage Libraries**, install **Frugal-IoT**, and choose **Install All** when it asks about dependencies.
+2. **Tools > Board > Boards Manager**, install **esp32** by Espressif Systems.
+3. Open an example that supports the board - **File > Examples > Frugal-IoT > sht**, **blinken** or **agri** - then **File > Save As** to keep your own copy.
+4. **Tools > Board > esp32 > ESP32C3 Dev Module**.
+5. **Tools > USB CDC On Boot > Enabled**. Without it the Serial Monitor stays empty; the build stops with an error saying so.
+6. **Tools > Partition Scheme > Minimal SPIFFS**.
+7. Upload. If the port doesn't appear, hold BOOT while plugging in the USB-C, then upload again.
+
+#### Defining the board variable
+
+The Arduino IDE doesn't read `platformio.ini`. Instead each example has a generated `platform.h` with one block per board, and the block is chosen by the board picked under **Tools > Board**. Several boards are "ESP32C3 Dev Module", so:
+
+* In `sht` and `blinken`, V0.2 is the only ESP32C3 Dev Module board, so picking it is enough.
+* In `agri`, ESP32C3 Dev Module is shared with another board. Create a file `build_opt.h` beside `agri.ino` containing the single line `-DFIOT02`. This is a compiler flag, not a `#define`.
+
+Writing `#define ARDUINO_FIOT02` in the `.ino` does **not** work: the library's own files don't see it, so they would use the wrong pins. For your own sketch, either:
+
+* copy the `[env:fiot02]` block above into the sketch's `platformio.ini` and re-run the library's `scripts/generate_platform_h.py` to make `platform.h`, or
+* copy the `fiot02` block from an example's `platform.h` into a `platform.h` beside your `.ino`.
