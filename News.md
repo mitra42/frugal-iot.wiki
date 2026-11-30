@@ -12,9 +12,10 @@ A rolling log of news from Frugal IoT.
 I tested it the modbus on real hardware, using the new frugal-iot-hw-sensor boards. The boards worked well, but the cheap probes I tested on have lots of problems that need working around. In particular the order of temperature / humidity report was reversed from normal, and they don't report their sensor-id, so this cannot be determined automatically. A new `#define` is used to set the order.
 #### Mapping
 Sensors can now be displayed on a map, this is map.html and is going to be the URL likely to be returned by an AI if asked to map out the results.  The map starts with current readings, but has a time slider so you can see how they change.   There is an example on the home page at [frugaliot.naturalinnovation.org](https://frugaliot.naturalinnovation.org)
+![[Pasted image 20261130104729.png]]
 ### 26 Nov - first batch of sensor boards arrive
 
-The first batch of sensor boards arrived, and miraculously they worked straight out the box, or rather some software tweaks to support them, but hardware works fully.  I'll make a few minor improvements for v0.3, in particular so that they work better when used in my favourite enclosure - 40mm pipe.  The screw terminals are a huge win, for setup by teams with less/zero soldering experience, it took 10 minutes to get this setup, and attached to my usual temperature and soil sensors. 
+The first batch of sensor boards arrived, and miraculously they worked straight out the box, or rather some software tweaks to support them, but hardware works fully.  I'll make a few minor improvements for v0.3, in particular so that they work better when used in my favourite enclosure - 40mm pipe.  The screw terminals are a huge win, for setup by teams with less/zero soldering experience, it took 10 minutes to get this setup, and attached to my usual temperature and soil sensors and another 5 minutes to cut an offcut of 40mm poly pipe and put together an outdoor agri sensor. 
 
 For those who missed it .... this board has a ESP32-C3 with an external antenna, two terminal blocks supporting I2C;  One Wire (digital with pull-up); Analog (e.g. soil); RS485/ModBus; battery charging; it has switched power to the sensors, so its deep-sleep power is very low (TODO re-measure and add number); 
 
