@@ -127,4 +127,8 @@ This board is similar to the ESP32-C3-Supermini, but not the same - it exposes m
 * **Deep sleep:** again, no C3 pin is deep-sleep-safe. Wake-on-pin is 0..5, so in practice 0,1,3,4 - the same shortlist as the ADC, which is a real squeeze on this board if you want both.
 
 
+#### Frugal IoT boards (sensor and LoRa)
+
+The pinouts and GPIO assignments for our own boards are on [Using Frugal IoT Hardware](Using-Frugal-IoT-Hardware).
+
 #### TODO add more boards

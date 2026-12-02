@@ -88,9 +88,11 @@ The first cheap probe we tested puts temperature first. If you chose wrong, you 
 
 To check, turn on `-D SENSOR_SOILMODBUS_DEBUG` and put the probe in water. The raw value that jumps towards 1000 (100%) is the moisture.
 
-**Several probes on one bus** each need a different slave id. Frugal-IoT can renumber some probes automatically, but the cheap probe we tested has no address register it can write to, so use only one of those per bus.
+**Several probes on one bus** each need a different slave id. Probes all ship as slave id 1, so give each sensor an id from 2 up and let Frugal-IoT renumber them: build with `-D SENSOR_SOILMODBUS_AUTOPROVISION` and plug the probes in one at a time, in the order the sensors are added in the sketch - or plug in one probe and press "Assign to new probe" on that sensor in the node's web page. It works on both kinds we have seen (OSPIT's keep their id at register 0x07D0, the cheap one at 0x0030; Frugal-IoT checks which). If the debug output says the probe is `not answering there yet`, power-cycle it.
 
-**Identifying an unknown probe**: `rs485->scan(1);` after `frugal_iot.setup()` prints everything the probe at slave id 1 will say about itself. Take it out again afterwards; it holds up the start for about 20 seconds.
+**Identifying an unknown probe**: `rs485->scan(1);` after `frugal_iot.setup()` prints everything the probe at slave id 1 will say about itself. For a probe that already has its own id, keep a pointer to its sensor and call `soil->scan();`. Take it out again afterwards; it holds up the start for about 25 seconds.
+
+**Probe not answering at all?** Some probes ship at 4800 baud, and Frugal-IoT talks at 9600 (`SYSTEM_RS485_BAUD`). With `-D SENSOR_SOILMODBUS_AUTOPROVISION` (or the "Assign to new probe" button) Frugal-IoT looks for a new probe at 4800 too and switches it to 9600 itself, for the two kinds we know the settings of. Otherwise, build with `-D SYSTEM_RS485_BAUD=4800`. If you are following someone's `mbpoll` notes, mbpoll counts registers from 1, so its `-r 0x7D1` is register 0x07D0.
 
 For more detail on the bus, also turn on `-D SYSTEM_MODBUS_DEBUG`. After a failed read the node waits 10 cycles before asking that probe again; the debug output says `not asked, retrying in N cycles` while it waits, and `no reply` only when it really asked.
 
