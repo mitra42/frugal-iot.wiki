@@ -2,6 +2,9 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 4 Dec Version 2.0.20
+* Pin Arduino version to 3.3.12 until dealt with some bootloader issues
+* Updated OpenWRT Installer
 ### 3 Dec - Version 2.0.19
 
 #### Graphing improvements
