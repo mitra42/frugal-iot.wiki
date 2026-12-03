@@ -2,6 +2,14 @@
 
 A rolling log of news from Frugal IoT. 
 
+### 3 Dec - Version 2.0.19
+
+#### Graphing improvements
+Some significant graphing improvements from MikeJ's suggestions. Especially handling Days/Weeks/Months, adding min/max/mean to longer periods, color changes,  responsive y-axis, and zoom. 
+#### Rain sensor
+Added support for the simple, cheap rain sensors, they really only tell you if rain is present or not, so don't take the calibration seriously ! 
+#### Modbus scanner
+Added some serious scanning and debugging report for RS485/Modbus as the cheap probes are non-standard, for example storing addresses in odd places, or requiring long delays between commands. 
 ### 30 Nov - Version 2.0.18
 
 #### Bug fixes
