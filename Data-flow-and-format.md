@@ -12,7 +12,7 @@ See [System Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-
 * All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
   - To-do: check for any exceptions and document here. 
 * On the node, the messages are all run through the messages module. 
-* Outgoing messages are queued by the messaging model, which then decides whether it has a connection to Wi-Fi. In which case it's sent via Wi-Fi to the MQTT broker, or, if not, if it has a LoRa connection, it sends by LoRaMesher. In the future, this is where we'll add GSM service. 
+* Outgoing messages are queued by the messaging model, which sends each through the first connected *uplink*, fewest hops first: MQTT over Wi-Fi (0 hops), then LoRaMesher (1 hop, to a gateway). In the future, this is where we'll add GSM service. 
 
 ### Message structure
 
@@ -168,7 +168,7 @@ Incoming `set` messages change the node, the node echos back its current status.
   * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message
   * System_Messages::queueLoopback puts in incoming queue, handled as above, but note since `!isSet` will only be picked up by Controls wired to this topic
 * System_Messages::sendOutgoingQueued -> System_Message::queuedMessage 
-* System_Message::queuedMessage, sends via MQTT/WiFi or LoRaMesher to MQTT Broker
+* System_Message::queuedMessage -> System_Messages::activeUplink -> System_Uplink::publish (MQTT/WiFi, or LoRaMesher) towards the MQTT Broker
 
 #### Broker retentention, and logging
 
@@ -228,24 +228,24 @@ The LoRaMesher pathway works slightly differently. LoRaMesher messages are just 
 
 #### LoRaMesher outgoing
 
-* System_Message::queuedMessage -> System_Loramesher::publish -> buildAndSend -> Loramesher::send
+* System_Message::queuedMessage -> System_Uplink_LoRaMesher::publish -> System_LoraMesher::publish -> buildAndSend (frameEncode) -> Loramesher::send
 * queued and sent inside LoraMesher
 
 #### LoRaMesher upstream gateway
 
 Upstream (node to server) LoRa messages then arrive at a gateway, which packs them into a message structure and puts them in the outgoing message queue to go up to the MQTT server. 
 
-* System_Loramesher::processReceivedPacket -> System_Messages::send
-* see above
+* System_Loramesher::processReceivedPacket (frameDecode) -> System_Router::upstreamFrom, which checks the node may publish that topic (relayPermitted) -> System_Messages::send
+* see above. The loopback remembers which node it came from, so it is passed down to other nodes below that subscribed to it - even with no broker - but never back to the node that sent it.
 
 #### LoraMesher - downstream gateway
 
-Incoming messages from WiFi/MQTT are passed to the LoRa module the same as to any other module. 
-If the LoRa module has recorded a subscription to that topic, then it turns the message into a LoRa string as above and sends it over LoRa.
+Incoming messages - from WiFi/MQTT, or this node's own loopback - are passed to the LoRa module the same as to any other module. 
+The routing is done by its router (`System_Router`, shared with mDNS): if a node below has subscribed to a matching topic (`+` and `#` work), the message is queued for that node, keeping only the newest value per topic, and sent over LoRa as a string as above.
 
-* System_Message::dispatch -> Frugal::dispatchPath -> 
-* System_Loramesher::dispatchPath checks if matches any subscription from node, if so -> relayDownstream -> buildAndSend -> 
-* Loramesher;:send -> queued and sent inside LoraMesher
+* System_Message::dispatch -> Frugal::dispatch -> System_LoraMesher::dispatch -> System_Router::dispatch -> queueDownstream
+* System_LoraMesher::loop -> System_Router::loop -> sendDownstreamQueued -> System_Router_LoRaMesher::sendDown -> buildAndSend -> 
+* Loramesher::send -> queued and sent inside LoraMesher
 
 #### LoRaMesher Downstream at destination Node
 

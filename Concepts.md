@@ -138,6 +138,7 @@ See [Installing on a Raspberry Pi](https://github.com/mitra42/frugal-iot-server/
 * Each node advertises `_frugaliot._tcp` with its `nodeid` as its hostname, and periodically queries for others.
 * A `set/` message for another node is POSTed straight to that node.
 * A node subscribing to a topic on another node (e.g. a control wired to a sensor on another node) sends that node a `subscribe`, and the peer then POSTs each new value directly.
+* A subscription may use `+` and `#` wildcards. A peer is sent only what the node itself publishes (its own readings, and what it relays from LoRa nodes below it) - not messages it received from the broker or from another peer, which normally reached that peer directly.
 * This runs in parallel with MQTT (or LoRaMesher), not instead of it - messages still go to the broker when it is reachable.
 * Code is in `system/mdns.cpp` in the `frugal-iot` library.
 
