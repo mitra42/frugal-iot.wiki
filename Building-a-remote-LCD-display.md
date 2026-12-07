@@ -3,9 +3,6 @@
 <img width="320" height="135" alt="IMG_0558" src="https://github.com/user-attachments/assets/2cf418cf-ab11-4499-ab46-02e373df6811" />
 
 This page describes how to build a remote LCD display using the Frugal-IoT system. The display connects over WiFi/MQTT and can show sensor readings or messages from elsewhere on the network.
-
-<!-- TODO: Add photo of completed display here -->
-
 ### Construction
 
 Total time to build this is probably an hour the first time, or 5-10 minutes per item if building multiple.
@@ -18,13 +15,20 @@ Total time to build this is probably an hour the first time, or 5-10 minutes per
 
 #### Components
 
-Item | Cost | Notes
------|------|------
-LCD 1602 with I2C backpack | [~€1.50](https://www.aliexpress.com/item/1005006100081942.html) | The I2C backpack is essential — it reduces wiring from 16 pins to 4.
-Tenstar C3 Supermini dev board | [~€2.00](https://www.aliexpress.com/item/1005006211660074.html) | Compact ESP32-C3 board; any similar ESP32 board should work.
-Jumper wires (female-female) | [~€1.00](https://www.aliexpress.com/item/1005010249025806.html) | You need 4 wires.
+![[IMG_0838.jpeg|width=300px]]
 
+| Item                                                              | Cost                                                            | Notes                                                                     |
+| ----------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| LCD 1602 with I2C backpack                                        | [~€1.50](https://www.aliexpress.com/item/1005006100081942.html) | The I2C backpack is essential — it reduces wiring from 16 pins to 4.      |
+| Tenstar C3 Supermini dev board                                    | [~€2.00](https://www.aliexpress.com/item/1005006211660074.html) | Compact ESP32-C3 board; any similar ESP32 board should work.              |
+| Jumper wires (female-female) or anything with 2.4mm female header | [~€1.00](https://www.aliexpress.com/item/1005010249025806.html) | You need 4 wires, could be soldered, or anything with 2.4mm female header |
+| Small piece of heat shrink (big enough for the dev board)         | 0                                                               | Protects the dev board from shorts                                        |
+| 1 zip tie                                                         | 0                                                               | Secures dev board to LCD                                                  |
 Note: all prices are approximate; there may be better sources for the same or equivalent items.
+#### Tools
+* Soldering iron - to solder wires to dev board
+* Pliers - to strip wires
+* Hot air gun, or hair dryer, or even the soldering iron, to heat shrink
 
 #### Wiring
 
@@ -77,4 +81,4 @@ Compile with `-D ACTUATOR_LCD_DEBUG` in PlatformIO for additional serial output 
 
 ### Getting help
 
-If you get stuck — please [open an issue on GitHub](https://www.github.com/mitra42/frugal-iot/issues/new). You will need an account, but it's free.
+If you get stuck — please [open an issue on GitHub](https://www.github.com/mitra42/frugal-iot/issues/new). You will need an free account to do so.

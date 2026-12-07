@@ -1,151 +1,148 @@
 # Building an Agriculture Sensor
 
-This document gives you an idea for how you could build a simple agriculture sensor. 
+<img width="320" align="right" alt="Agriculture sensor in a pipe" src="https://github.com/user-attachments/assets/54a4ca77-29ed-4a6a-8099-c5deec1e62ef" />
 
-<img width="462" height="640" alt="IMG_0314" src="https://github.com/user-attachments/assets/54a4ca77-29ed-4a6a-8099-c5deec1e62ef" />
+A solar powered sensor for soil temperature and moisture, and air temperature and humidity. It uses WiFi, so it suits a garden or anywhere else near infrastructure.
 
-The sensor measures soil temperature & moisture; and ambient temperature & humidity; it should be trivial to add a light sensor. 
+There are two versions:
 
-This version is appropriate for running in a garden, or somewhere else close to infrastructure because it depends on WiFi, though it would also be possible to build using LoRa dev boards for more dispersed use cases (Mitra will help if you choose to try this). 
+* **SuperMini** - an ESP32-C3 SuperMini dev board with screw terminals added, powered by the Frugal-IoT [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack).
+* **Sensor board** - the [Frugal-IoT sensor board V0.2](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware), which has the charger, screw terminals and DS18B20 pull-up built in, so needs no soldering.
 
-Power is presumed to come from a small solar panel, though a simpler version could be powered from a USB power source.
+The code is [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri).
 
-I have built four versions of this sensor so far, and will include photos of them, the sensor Graam Disha built as part of the Varta project is essentially the same.  The design is easy to adapt to different dev boards, enclosures etc.
+### Prerequisites
 
-## Construction of the sensor
+#### Tools
 
-The construction involves the following steps.
+* PlatformIO or Arduino IDE, see [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started).
+* Multimeter - to check battery polarity and voltages.
+* Small screwdriver for the screw terminals.
+* Saw or sharp knife, to cut the pipe and notch the end caps.
+* SuperMini only: soldering iron, and the tools in [Building a battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#prerequisites-tools).
 
-* Sensor selection
-* Board selection
-* Adding sensors to the board
-* Adding a power solution
-* Building into an enclosure
+#### Components
 
-### Sensor selection
+| Item | SuperMini | Sensor board | Notes |
+|---|---|---|---|
+| SHT30 or SHT40 in 1 m tube | [€2.53](https://www.aliexpress.com/item/1005009355182576.html) | same | Air temperature and humidity, I2C. |
+| DS18B20 on 1 m cord | [€0.73](https://www.aliexpress.com/item/1005008024174225.html) | same | Soil temperature, OneWire. |
+| Capacitive soil moisture probe | [€0.74](https://www.aliexpress.com/item/1005007353966390.html) | same | With its 3-wire lead. |
+| Board | [C3 SuperMini €1.47](https://www.aliexpress.com/item/1005007729799179.html) | [sensor board V0.2](https://github.com/mitra42/frugal-iot-hw-sensor) | |
+| Screw terminals | 2.54 mm pitch PCB blocks, 8 ways per side | fitted | |
+| Pull-up resistor | 4.7kΩ | fitted | For the DS18B20. |
+| Power | [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#components), about €5-8 with panel | LiPo cell with JST-PH plug, and a 5V or USB solar panel | |
+| 40mm pipe and end caps | ~€0.50 | same | Offcuts, and caps from a plumbing supplier. |
 
-I use the following sensors in both designs. 
+Prices are approximate, shop around.
 
-Prices include shipping (to Australia) and are at 10x quantity where this is cheaper; note that prices change frequently, and it is worth shopping around for similar products.
+### Sensors
 
-Sensing | Sensor | Connection | Housing | Cost |
---------|--------|------------|---------|------|
-Temperature and Humidity | SHT30 or SHT40 in 1M tube | I2C | One metre cord+tube | [€2.53](https://www.aliexpress.com/item/1005009355182576.html)
-Soil Temperature | DS18B20 | OneWire | One metre cord+tube | [€0.73](https://www.aliexpress.com/item/1005008024174225.html) |
-Soil Moisture | Capacitive | Analog | 100mm blade | [€0.69](https://www.aliexpress.com/item/1005008024174225.html) | For reasonably consistent shallow soil
+* **SHT30 / SHT40:** the difference doesn't matter here, so buy on price. Get the version in a tube - it is hard to make a housing that is weatherproof and still lets humidity in.
+* **DS18B20:** get the sealed version on a cord; it goes straight into the soil.
+* **Soil moisture:** capacitive, as resistive probes corrode. They work in reasonably consistent soil, not in compost.
+* Check the wire colours on the SHT and DS18B20 cables - they are not standard.
+* A light sensor is easy to add on I2C.
 
-See below about possibly adding a light sensor
+### Building it - SuperMini
 
-#### Temperature and Humidity
+#### Screw terminals
 
-The differences between SHT40 and SHT30 are not significant in this application, so you can go on price. There are cheaper sensors, either bare, or in different housing, but I strongly recommend this version as its hard to come up with a housing that allows humidity testing, and is reasonably weather proof. 
+Solder 2.54 mm screw terminal blocks into both rows of pins, so every connection is a screw terminal. That, and the DS18B20 pull-up, is the only soldering on the board.
 
-Prices have almost doubled recently, shop around
+* Two wires share the `G` terminal: the battery pack's GND and the DS18B20's GND.
+![[Pasted image 20261207193529.png]]
+#### Power
 
-#### Soil Temperature
+This version needs the [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack) - build and size it following that page. It connects on three terminals.
 
-You need a fully waterproof housing, as this will be inserted directly into the soil. These DS18B20 sensors are available from many suppliers, again - I recommend the sealed version on a cord. 
+| Battery pack | SuperMini |
+|---|---|
+| Booster 5V out | 5V |
+| Booster GND out | G |
+| Battery sense (between the two 100k resistors) | 4 |
 
-#### Soil Moisture
+Check the booster output is 5V with the multimeter before connecting it.
 
-It is a little tricky to measure soil moisture, resistive sensors are available, but have a reputation of corroding rapidly.   I've used these capacitive sensors, but not yet for long enough to be sure of their longevity. Resistive sensors certainly last longer if only powered up when taking readings, and this may be the same for capacitive. 
+#### Sensors
 
-They work much better in some soils/materials than others, for example trying to use them in a compost pile (or BSF pile) was a complete failure. 
+| Sensor | Wire | SuperMini |
+|---|---|---|
+| SHT | GND | 7 |
+| | VCC | 10 |
+| | SDA | 20 |
+| | SCL | 21 |
+| DS18B20 | VCC | 5 |
+| | DATA | 6 |
+| | GND | G |
+| Soil probe | GND | 3 |
+| | VCC | 1 |
+| | AOUT | 0 |
 
-### Selection of a development board
+![Wiring the sensors and battery pack to an ESP32-C3 SuperMini](wiring_agri_supermini.png)
 
-The sensors above require: an I2C port, or two digital pins; one digital pin for OneWire to the DS18B20; one analog pin for the soil moisture. In addition you'll need one analog pin for the battery sensor. 
+* The DS18B20 needs a 4.7kΩ resistor between VCC and DATA. Add it inline in the lead, the red line is VCC, yellow is DATA:
 
-Because it will be solar powered it needs to use Deep Sleep, this works much better on ESP32 (any version) than on ESP8266 (any version).
+  ![DS18B20 pullup resistor](https://github.com/user-attachments/assets/79e14680-129d-4a21-a5ec-6a50a68cdf9d)
 
-The requirement for two analog pins means you can't use the ESP8266 which only has one analog.
+* The sensors are powered from pins, so they are off between readings.
+* The GPIO numbers are printed on the back of the SuperMini.
+* Don't use 2, 8 or 9 - see [Pin usage](https://github.com/mitra42/frugal-iot/wiki/Pin-usage-on-various-dev-boards#tenstar-esp32-c3-supermini).
 
-For better power response, it is better to power the sensors from digital pins, so that they can be powered down between readings. This requires at least one more digital pin, but connecting both positive and ground to pins dramatically simplifies the wiring. So a board with 6 more pins (for a total of 2 analog and 9 digital) is ideal. 
+These match `[env:supermini]` in `examples/agri/platformio.ini`.
 
-Power choice also determines board choice.  
+### Building it - sensor board V0.2
 
-An onboard battery works well, as power requirements are low since it will be in deep sleep most of the time. The only ESP32 board I know of (other than LoRa boards) is the C3 Pico for about [€5.50 each + €5](https://www.aliexpress.com/item/1005006753379252.html) so €6 at 10x.
+The sensors go on J2 / J12, the cell on J4 and the panel on J6. No battery pack is needed.
 
-Alternatively an external power bank - designed for IoT use, (not an off the shelf one for charging phones), will work. See [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design). Note that the power-bank design may actually be less expensive since it makes it possible to use almost any dev board. The prototype below uses the Lolin S2 [€1.50-€2](https://www.aliexpress.com/item/1005006863750804.html). One of the prototypes was built using the minimalist [C3 SuperMini](https://www.aliexpress.com/item/1005006599545782.html) which also worked fine.
+| Sensor | Wire | Sensor board |
+|---|---|---|
+| SHT | GND | J2 pin 1 - GND |
+| | SDA | J2 pin 2 - SDA (GPIO6) |
+| | SCL | J2 pin 3 - SCL (GPIO7) |
+| | VCC | J2 pin 4 - 3V3_SW |
+| DS18B20 | GND | J2 pin 5 - GND |
+| | DATA | J2 pin 6 - SENS1 (GPIO0) |
+| | VCC | J2 pin 7 - 3V3_SW |
+| Soil probe | GND | J12 pin 8 - GND |
+| | AOUT | J12 pin 9 - SENS2 (GPIO1) |
+| | VCC | J12 pin 10 - 3V3_SW |
 
+![Wiring the sensors, cell and solar panel to the Frugal-IoT sensor board](wiring_agri_fiot02.png)
 
-### Construction of dev + sensors
+* The DS18B20 pull-up and the I2C pull-ups are on the board.
+* `3V3_SW` is switched off in deep sleep, so the sensors only use power when the board is awake.
+* Check the cell's polarity against the "+" and "-" on the board; JST-PH cells are not wired consistently.
+* Keep the panel's open-circuit voltage at or below 6V, or use a USB solar panel in the USB-C. Never use both at once. See [Using with solar](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware#using-with-solar).
+* Size the cell and panel with [Using Frugal IoT Hardware - Sizing](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware#sizing).
 
+These match `[env:fiot02]` in `examples/agri/platformio.ini`.
 
-![IMG_0237](https://github.com/user-attachments/assets/e9fe37ad-e350-4a88-9cd2-c0343ec47784)
+### Enclosure
 
-Its fairly straightforward to build one of these. 
+<img width="320" align="right" alt="Agriculture sensor prototype" src="https://github.com/user-attachments/assets/ee92183c-e9eb-4e4d-8413-9e9387828c95" />
 
-There are two complications which make the soldering tricky.
-1. The DS18b20 needs an approximate 4.7kΩ resistor between 3.3V and data. Some have this already built in, but most do not. 
-1. The battery sensor needs a voltage divider, typically a pair of 100k resistors.
+* Plumbing pipe with end caps is the cheapest enclosure: easy to get locally, and no shipping.
+* The board, and the battery, go in the pipe; foam stops them rattling.
+* Bring the sensor and panel cables out through notches in the caps, see [Construction tips and tricks](https://github.com/mitra42/frugal-iot/wiki/Construction-tips-and-tricks).
+* Tape loose end caps.
 
-#### DS18b20 pullup resistor
+### Programming
 
-![DS18B20 pullup resistor](https://github.com/user-attachments/assets/79e14680-129d-4a21-a5ec-6a50a68cdf9d)
+Follow [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started), with [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri).
 
-The easiest way to add the pullup is inline while adding a plug on the sensor - the red line is positive, and yellow is data. A 4k7Ω resistor is recommended.
+* PlatformIO environment: `supermini` or `fiot02`.
+* Arduino IDE: see the table in the [example's README](https://github.com/mitra42/frugal-iot/tree/main/examples/agri) for the board and any define needed.
+* With a battery it deep sleeps between readings; the battery voltage is also sent, see [Battery monitoring](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#programming---battery-monitoring).
 
-#### Battery sensor Voltage divider
+### Troubleshooting
 
-![IMG_0079](https://github.com/user-attachments/assets/ba95594f-8995-4d41-8535-c6b034f7218b)
+* **A sensor reads nothing:** check its wires against the tables, then compile with `-D SENSOR_SHT_DEBUG`, `-D SENSOR_DS18B20_DEBUG` or `-D SENSOR_SOIL_DEBUG`.
+* **SuperMini won't connect to WiFi:** counter-intuitive, but try lower power, `-D SYSTEM_WIFI_TX_POWER=WIFI_POWER_8_5dBm`.
+* **Node stops overnight:** battery or panel too small - see [Building a battery pack - Troubleshooting](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#troubleshooting).
 
-For the voltage divider, the best place to put it is on the Input of the booster (not the output, which should always be 5V) because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
+### Ways to adapt and expand
 
-### Four different approaches to prototypes
-
-I went through anumber of designs, and will probably evolve it more, but this is the current version and is replicable enough to recommend others to try!
-
-The previous versions - and what to avoid:
-
-1. Wires soldered direct to a Lolin C3 Pico - multiple wires on the 3v3 and Gnd where hard to debug
-1. Daughter board (proto board) attached by a ribbon, still hard to debug
-1. Powered sensors from digital pins, removed the debug challenges, but sensors plugged onto header pins on board, made it hard to fit in a low profile box. 
-1. Plug/socket on board BUT too much stiffness on each sensor (sensor cable -> heat shrink -> plug -> socket -> wire -> board) so hard to enclose
-1. Sensors direct to board, as in the first, but now powering from digital pins.
-1. As #5, but with strain releaf on adjecent holes.
-
-<img width="640" height="566" alt="IMG_0313" src="https://github.com/user-attachments/assets/ee92183c-e9eb-4e4d-8413-9e9387828c95" />
-
-## Construction of power options
-
-For the first prototype I used a Lolin C3 Pico, so the power is a small (RC aircraft) battery plugged directly into it. Check the polarity on the batteries it is not standardised. If your battery is wired the opposite way around then cables can be switched around, though its a little tricky.
-
-TODO make little video on editing a cable
-
-This prototype used a 5V plug in solar panel.
-
-Prototype 2 used a Lolin S2 mini, which does not have battery charging on board. This used a separate IoT power bank (not the same thing as a power bank for phones), see [Power Design](https://github.com/mitra42/frugal-iot/wiki/Power-design) for instructions to build one. 
-
-Prototype 3 is USB powered, with no onboard battery.
-
-Prototypes 4 and 5 have a power bank similar to Prototype 2, except I salvaged a battery from a Vape, this seems to be working fine.
- 
-<img width="481" height="640" alt="IMG_0261" src="https://github.com/user-attachments/assets/2eb4e37a-8f9a-4ef8-91cb-6fb0a574fad0" />
-
-
-## Enclosure
-
-With an included battery, the most cost effective solution I have found is using plumbing pipe with end caps, they are easily available and avoid the cost of shipping which usually exceeds the cost of any box. 
-
-See the image above, in this particular case the end pipes were a little loose, and we added some tape.
-
-## Programming 
-
-### Configuration and installation
-
-Follow the instructions at [Getting Started](https://github.com/mitra42/frugal-iot/wiki/Getting-Started) to set it up.
-
-The example is [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri).
-
-Check the pins in its `platformio.ini` match the pins where you have soldered your sensors (especially the I2C)
-
-## Ways to adapt and expand this ....
-
-### Controlling irrigation, etc
-
-An obvious use for this sensor is to pair it with a Sonoff and use that to control (mains powered) irrigation or a fan. If your irrigation is 12V then a relay board could be constructed but that will need a separate write up. (TODO)
-
-### Data to Google Sheets
-
-While you can view data on the platform, it can also be sent to a Google Sheets. This works well, though it requires a minor step by Mitra until its integrated into admin. A write up is needed, but please prompt for it if this is something you want. (TODO)
+* **Irrigation:** pair it with a Sonoff to control mains powered irrigation or a fan. 12V irrigation needs a relay board (TODO write up).
+* **Google Sheets:** data can also go to a Google Sheet; this needs a step by Mitra until it is in admin - ask if you want it (TODO write up).
+* **LoRa:** for more dispersed sites, it could be built on a LoRa board - ask Mitra.

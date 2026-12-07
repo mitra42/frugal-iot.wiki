@@ -58,12 +58,17 @@ There are four likely communications modes for nodes.
 
 * WiFi - either to an existing network, or bridged to the cloud via a WiFi/GSM Modem.
 * LoRa - via a LoRa/WiFi or LoRa/GSM gateway
+* ESP-NOW - via a nearby node that has WiFi (or LoRa), using the same radio as WiFi
 * GSM 
 * Offline - data transfer via SD card 
 
 WiFi is build into many dev boards and has been used for early tests. 
 
 LoRa is more reliable, uses less power, and has longer range, we are using LoRaMesher, which allows nodes to relay messages to an affordable LoRa/WiFi gateway,
+
+ESP-NOW lets a node with no WiFi of its own send through a nearby node that does - its *relay* - with no extra hardware, as it uses the same radio. It reaches further than WiFi, and a node finds a relay on its own, on any channel. A relay is any always-awake node built with `SYSTEM_ESPNOW_WANT`; it can serve up to 10 nodes, which can deep-sleep. A relay can itself be below another relay, or be a LoRa node. See the `espnow` example.
+
+A node with more than one way to the broker uses the cheapest, adding up the cost of each link along the way - usually WiFi, then ESP-NOW, then LoRa. If one fails, it moves to the next by itself.
 
 GSM may be appropriate for remote single sensors, but has not been tested yet.
 

@@ -12,7 +12,9 @@ See [System Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-
 * All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
   - To-do: check for any exceptions and document here. 
 * On the node, the messages are all run through the messages module. 
-* Outgoing messages are queued by the messaging model, which sends each through the first connected *uplink*, fewest hops first: MQTT over Wi-Fi (0 hops), then LoRaMesher (1 hop, to a gateway). In the future, this is where we'll add GSM service. 
+* Outgoing messages are queued by the messaging model, which sends each through the active *uplink*: the connected one with the lowest cost to the broker. MQTT over Wi-Fi costs 1; ESP-NOW costs 2 plus its relay's own cost; LoRaMesher costs 10 plus its gateway's own cost. The relay or gateway sends its cost down to the nodes below it whenever it changes, along with its hops and nodeid. To avoid flapping, a cheaper uplink is only switched to once it has stayed cheaper for 30 seconds, and every subscription is sent again on the new one. In the future, this is where we'll add GSM service. 
+* Each node publishes which uplink it is using, and its cost and hops, as `frugal_iot/uplink` (e.g. `ESP-NOW esp32-e04075`), `frugal_iot/cost` and `frugal_iot/hops`, whenever they change. The dashboard shows them as "Uplink" on the node's card.
+* The rules routing follows are numbered in [MESSAGE_ROUTING.md](https://github.com/mitra42/frugal-iot/blob/main/docs/MESSAGE_ROUTING.md) in the library. 
 
 ### Message structure
 
@@ -84,6 +86,10 @@ Where the first character is the QOS, second is Retain and the rest is `topic` `
 For subscriptions: the message `11subscribe:dev/lotus/esp32-1234/sht30/temperature` would be sent. 
 
 The LoRa Mesher packet keeps track of sending and receiving nodes, and gateway maps nodes to subscriptions. 
+
+#### Node to Node via ESP-NOW
+
+ESP-NOW frames carry the same `<qos><retain><topic>:<value>` string as LoRa. A node with no relay finds one by broadcasting a small binary *probe* on each WiFi channel in turn; relays answer with their cost, hops, channel and how many more nodes they can take, and the node picks the cheapest (then the strongest signal). A relay sends the same advert again, as a *route*, whenever its cost changes.
 
 #### Node, or Gateway node to MQTT broker or MQTT broker to logger, or client. 
 
@@ -235,7 +241,7 @@ The LoRaMesher pathway works slightly differently. LoRaMesher messages are just 
 
 Upstream (node to server) LoRa messages then arrive at a gateway, which packs them into a message structure and puts them in the outgoing message queue to go up to the MQTT server. 
 
-* System_Loramesher::processReceivedPacket (frameDecode) -> System_Router::upstreamFrom, which checks the node may publish that topic (relayPermitted) -> System_Messages::send
+* System_Loramesher::processReceivedPacket (frameDecode) -> System_Router::upstreamFrom, which checks the node may publish that topic (relayPermitted: its own, or a node's below it if it is a relay - each node id belongs to the first address that claims it) -> System_Messages::send
 * see above. The loopback remembers which node it came from, so it is passed down to other nodes below that subscribed to it - even with no broker - but never back to the node that sent it.
 
 #### LoraMesher - downstream gateway
@@ -253,6 +259,15 @@ At the receiving node, it's turned back from LoRa to a message again and then is
 
 * System_Loramesher::processReceivedPacket -> System_Messages::queueIncoming
 * see above
+
+#### ESP-NOW
+
+The same shape as LoRaMesher, with a relay in place of the gateway. Frames are received in the WiFi task, which only queues them; they are handled in the node's `loop()`.
+
+* Upstream from a node: System_Message::queuedMessage -> System_Uplink_ESPNow::publish -> System_ESPNow::sendFrame (frameEncode) -> esp_now_send to the relay
+* Upstream at the relay: System_ESPNow::received (queued) -> System_ESPNow::handle (frameDecode) -> System_Router::upstreamFrom -> System_Messages::send
+* Downstream at the relay: System_ESPNow::dispatch -> System_Router::dispatch -> queueDownstream; then System_Router::loop -> System_Router_ESPNow::sendDown -> System_ESPNow::sendFrame
+* Downstream at the node: System_ESPNow::handle, only for frames from its own relay -> System_Messages::queueIncoming
 ### More detail on what happens with incoming messages in the client
 
 The client is a browser page loading `webcomponents.js`. It connects to the MQTT broker over WebSocket and builds up a hierarchy of web components, then keeps them live as messages arrive.
