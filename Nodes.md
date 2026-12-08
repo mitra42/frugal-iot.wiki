@@ -70,6 +70,8 @@ ESP-NOW lets a node with no WiFi of its own send through a nearby node that does
 
 For a little more distance, `SYSTEM_WIFI_LR_WANT` adds Espressif's 802.11 LR, a slower mode of the same WiFi radio (not LoRa, whatever its name in the code). In our tests it reached only about a quarter to a half further than ordinary ESP-NOW, and unreliably at that extra distance, so it is off by default; for real distance use LoRa. With it on, a node sends at LR only to nodes that have it too, so nodes with and without it still work together. Not on the ESP32-C2 or ESP8266.
 
+To find out how far each link reaches where you are, the `network` example is a range test: leave a gateway in place, carry a node away from it, and its display shows which link it is using and how well each one is doing. On a suburban street, ESP-NOW with LR reached about 30 paces from a gateway at a window, and LoRa about 360.
+
 A node with more than one way to the broker uses the cheapest, adding up the cost of each link along the way - usually WiFi, then ESP-NOW, then LoRa. If one fails, it moves to the next by itself.
 
 GSM may be appropriate for remote single sensors, but has not been tested yet.

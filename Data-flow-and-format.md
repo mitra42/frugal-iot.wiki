@@ -171,10 +171,12 @@ Incoming messages from any source are queued and then sent to each module and IN
 Incoming `set` messages change the node, the node echos back its current status.
 
 * System_Messages::send -> sendRemote & queueLoopback
-  * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message
+  * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message. The queue is in priority order: readings and other urgent messages first, then echoes of settings, then descriptions of the node and settings read back at startup - so a reading is never stuck behind them
   * System_Messages::queueLoopback puts in incoming queue, handled as above, but note since `!isSet` will only be picked up by Controls wired to this topic
-* System_Messages::sendOutgoingQueued -> System_Message::queuedMessage 
-* System_Message::queuedMessage -> System_Messages::activeUplink -> System_Uplink::publish (MQTT/WiFi, or LoRaMesher) towards the MQTT Broker
+* System_Messages::sendOutgoingQueued -> System_Messages::activeUplink -> System_Uplink::send (MQTT/WiFi, ESP-NOW or LoRaMesher) towards the MQTT Broker
+  * A message stays the node's until its uplink confirms it. ESP-NOW, LoRaMesher, and MQTT on ESP8266 confirm at once, as they send before returning; on ESP32, MQTT runs in its own task, so the message waits in `System_Messages::inFlight` until the broker has acknowledged it (up to 2 at a time)
+  * If that fails, takes too long, or the node switches to another uplink first, the message goes back on the queue and out on whichever uplink is active - so nothing is stranded when MQTT drops. A newer value of the same topic, queued meanwhile, goes instead
+  * So nothing on the node waits for the broker: on a gateway, the longest pass round `loop()` went from about half a second to under 10 ms
 
 #### Broker retentention, and logging
 
@@ -234,7 +236,7 @@ The LoRaMesher pathway works slightly differently. LoRaMesher messages are just 
 
 #### LoRaMesher outgoing
 
-* System_Message::queuedMessage -> System_Uplink_LoRaMesher::publish -> System_LoraMesher::publish -> buildAndSend (frameEncode) -> Loramesher::send
+* System_Messages::sendOutgoingQueued -> System_Uplink_LoRaMesher::send -> publish -> System_LoraMesher::publish -> buildAndSend (frameEncode) -> Loramesher::send
 * queued and sent inside LoraMesher
 
 #### LoRaMesher upstream gateway
@@ -264,7 +266,7 @@ At the receiving node, it's turned back from LoRa to a message again and then is
 
 The same shape as LoRaMesher, with a relay in place of the gateway. Frames are received in the WiFi task, which only queues them; they are handled in the node's `loop()`.
 
-* Upstream from a node: System_Message::queuedMessage -> System_Uplink_ESPNow::publish -> System_ESPNow::sendFrame (frameEncode) -> esp_now_send to the relay
+* Upstream from a node: System_Messages::sendOutgoingQueued -> System_Uplink_ESPNow::send -> publish -> System_ESPNow::sendFrame (frameEncode) -> esp_now_send to the relay
 * Upstream at the relay: System_ESPNow::received (queued) -> System_ESPNow::handle (frameDecode) -> System_Router::upstreamFrom -> System_Messages::send
 * Downstream at the relay: System_ESPNow::dispatch -> System_Router::dispatch -> queueDownstream; then System_Router::loop -> System_Router_ESPNow::sendDown -> System_ESPNow::sendFrame
 * Downstream at the node: System_ESPNow::handle, only for frames from its own relay -> System_Messages::queueIncoming
