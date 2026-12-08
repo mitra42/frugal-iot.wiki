@@ -68,6 +68,8 @@ LoRa is more reliable, uses less power, and has longer range, we are using LoRaM
 
 ESP-NOW lets a node with no WiFi of its own send through a nearby node that does - its *relay* - with no extra hardware, as it uses the same radio. It reaches further than WiFi, and a node finds a relay on its own, on any channel. A relay is any always-awake node built with `SYSTEM_ESPNOW_WANT`; it can serve up to 10 nodes, which can deep-sleep. A relay can itself be below another relay, or be a LoRa node. See the `espnow` example.
 
+For a little more distance, `SYSTEM_WIFI_LR_WANT` adds Espressif's 802.11 LR, a slower mode of the same WiFi radio (not LoRa, whatever its name in the code). In our tests it reached only about a quarter to a half further than ordinary ESP-NOW, and unreliably at that extra distance, so it is off by default; for real distance use LoRa. With it on, a node sends at LR only to nodes that have it too, so nodes with and without it still work together. Not on the ESP32-C2 or ESP8266.
+
 A node with more than one way to the broker uses the cheapest, adding up the cost of each link along the way - usually WiFi, then ESP-NOW, then LoRa. If one fails, it moves to the next by itself.
 
 GSM may be appropriate for remote single sensors, but has not been tested yet.

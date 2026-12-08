@@ -89,7 +89,7 @@ The LoRa Mesher packet keeps track of sending and receiving nodes, and gateway m
 
 #### Node to Node via ESP-NOW
 
-ESP-NOW frames carry the same `<qos><retain><topic>:<value>` string as LoRa. A node with no relay finds one by broadcasting a small binary *probe* on each WiFi channel in turn; relays answer with their cost, hops, channel and how many more nodes they can take, and the node picks the cheapest (then the strongest signal). A relay sends the same advert again, as a *route*, whenever its cost changes.
+ESP-NOW frames carry the same `<qos><retain><topic>:<value>` string as LoRa. A node with no relay finds one by broadcasting a small binary *probe* on each WiFi channel in turn; relays answer with their cost, hops, channel and how many more nodes they can take, and the node picks the cheapest (then the strongest signal). A relay sends the same advert again, as a *route*, whenever its cost changes. With `SYSTEM_WIFI_LR_WANT` the advert carries a flag saying the sender has 802.11 LR, probes go out twice (ordinary rate, then LR), and frames go at LR to any node known to have it.
 
 #### Node, or Gateway node to MQTT broker or MQTT broker to logger, or client. 
 

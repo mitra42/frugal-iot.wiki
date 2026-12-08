@@ -43,7 +43,7 @@ Arduino doesn't, unlike modern dev environments, have global #defines, which are
 `_settings.h` includes (for Arduino only) `platform.h`
 
 `platform.h` is automatically built by `scripts/generate_platform_h` from `platformio.ini`. This is typically done during the release process, but you can run it manually from within your Sketch directory. 
-It follows `build_unflags` as PlatformIO does, so a `-D` removed from a board's environment there (for example `SYSTEM_ESPNOW_WANT`, which is ESP32 only, on the ESP8266 boards) is left out of that board's section of `platform.h`.
+It follows `build_unflags` as PlatformIO does, so a `-D` removed from a board's environment there (for example `SYSTEM_ESPNOW_WANT`, which is ESP32 only, on the ESP8266 boards) is left out of that board's section of `platform.h` - and so is a commented-out `;-D` it removes, such as `SYSTEM_WIFI_LR_WANT` on ESP8266, which would otherwise appear there as a switch that board cannot use.
 
 Since these files are auto-generated, they will mostly not be tested on Arduino. Feel free to raise a [new issue](https://github.com/mitra42/frugal-iot/issues/new) if you run into problems. 
 
