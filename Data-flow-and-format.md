@@ -69,6 +69,17 @@ We typically use "1" to make sure messages get through, but note there is some d
 
 These messages are encapsulated and stored in different ways but the basic semantics is always the same. 
 
+#### Which path is used when
+
+This is how it works now, except where marked planned. A node has one *uplink* at a time, the cheapest it has (MQTT 1, ESP-NOW 2, LoRa 10, plus whatever the next node's route costs), and can relay for nodes below it. The full table is in the library's [docs/MESSAGE_ROUTING.md](https://github.com/mitra42/frugal-iot/blob/main/docs/MESSAGE_ROUTING.md), "The communication paths".
+
+* **MQTT over WiFi**: straight to the broker, whenever the node's WiFi and the broker are reachable.
+* **ESP-NOW**: an uplink through a nearby relay, for a node with no cheaper way up - tens of metres, and no AP to join, so it suits deep-sleeping nodes. **802.11 LR** (off by default) is the same frames at a slower rate, for a quarter to a half more range.
+* **LoRaMesher**: an uplink through a LoRa gateway - long range, especially when meshed, very low bandwidth.
+* **mDNS** (now): direct messages between peers on the same WiFi, *alongside* the uplink rather than instead of it. Each message a node sends is also posted to every peer that subscribed to it, so a peer gets it at once, and gets it even when the WiFi has no internet; the peer passes it on down to its own nodes below that subscribed. It does not depend on whether the nodes are in ESP-NOW range. It never goes up: nothing received from a peer is sent on to the broker.
+* **mDNS uplink** (coming in Phase 3 - tested, not yet released): a peer as an uplink, for a WiFi with no internet where the peer has its own way out (say LoRa) and the nodes are out of ESP-NOW range. A peer offers its route in its mDNS record, and a node with nothing cheaper goes up through it, at the peer's cost plus 1. The peer relays for it as a LoRa gateway or ESP-NOW relay does: up its own way out, and back down to it what it subscribed to. In the same release mDNS becomes one router like the other links: a node sends its subscriptions to every peer, and a peer sends it what matches - its own readings, and what reaches it over LoRa or ESP-NOW - but nothing it received over the WiFi itself (from the broker, or from another peer), which the node had directly. A `set/` to a peer goes the same way, as the peer subscribed to its own `set/#`. Messages between peers also change from HTTP POSTs to single UDP packets, each acknowledged, which takes a few milliseconds instead of about a fifth of a second - so nodes on this release and on earlier ones do not find each other over mDNS.
+* **GSM** (planned) and **BLE** (only if needed) are later phases.
+
 #### In the SPIFFS memory on the board or in the `<project>/data` directory
 
 * /sht30
@@ -171,7 +182,7 @@ Incoming messages from any source are queued and then sent to each module and IN
 Incoming `set` messages change the node, the node echos back its current status.
 
 * System_Messages::send -> sendRemote & queueLoopback
-  * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message. The queue is in priority order: readings and other urgent messages first, then echoes of settings, then descriptions of the node and settings read back at startup - so a reading is never stuck behind them
+  * System_Messages::sendRemote queues for outgoing, updating any existing outgoing message. The queue is in priority order: readings and other urgent messages first, then echoes of settings, then descriptions of the node and settings read back at startup - so a reading is never stuck behind them. They take turns, though: a description goes after the readings queued before it, so a reading that changes every few seconds cannot hold the descriptions back for ever
   * System_Messages::queueLoopback puts in incoming queue, handled as above, but note since `!isSet` will only be picked up by Controls wired to this topic
 * System_Messages::sendOutgoingQueued -> System_Messages::activeUplink -> System_Uplink::send (MQTT/WiFi, ESP-NOW or LoRaMesher) towards the MQTT Broker
   * A message stays the node's until its uplink confirms it. ESP-NOW, LoRaMesher, and MQTT on ESP8266 confirm at once, as they send before returning; on ESP32, MQTT runs in its own task, so the message waits in `System_Messages::inFlight` until the broker has acknowledged it (up to 2 at a time)
@@ -243,7 +254,7 @@ The LoRaMesher pathway works slightly differently. LoRaMesher messages are just 
 
 Upstream (node to server) LoRa messages then arrive at a gateway, which packs them into a message structure and puts them in the outgoing message queue to go up to the MQTT server. 
 
-* System_Loramesher::processReceivedPacket (frameDecode) -> System_Router::upstreamFrom, which checks the node may publish that topic (relayPermitted: its own, or a node's below it if it is a relay - each node id belongs to the first address that claims it) -> System_Messages::send
+* System_Loramesher::processReceivedPacket (frameDecode) -> System_Router::upstreamFrom, which checks the node may publish that topic (relayPermitted: its own, or a node's below it if it is a relay - each node id belongs to the last address that claimed it, so a node that changes relay moves with it) -> System_Messages::send
 * see above. The loopback remembers which node it came from, so it is passed down to other nodes below that subscribed to it - even with no broker - but never back to the node that sent it.
 
 #### LoraMesher - downstream gateway
