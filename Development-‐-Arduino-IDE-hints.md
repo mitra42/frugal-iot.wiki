@@ -10,6 +10,14 @@ Please note, I'm a Mac user, and do not have access to a Windows or Linux box to
 
 Go the Library Manager, and search for Frugal-IoT, make sure it is installed, and/or Updated. 
 
+#### LoRa boards: LoRaMesher and RadioLib
+
+Installing Frugal-IoT also installs LoRaMesher (2.0.0 or later), which LoRa boards use. LoRaMesher in turn installs RadioLib.
+
+LoRaMesher 2.0.0 needs RadioLib 7.x: it does not compile against RadioLib 8, whose API changed. If a LoRa sketch fails with `'class SX1278' has no member named 'setPacketReceivedAction'`, RadioLib 8 is installed. In the Library Manager, search for RadioLib and pick 7.8.1 from its version list. LoRaMesher releases after 2.0.0 ask for 7.x themselves, so the Library Manager picks the right version.
+
+LoRaMesher runs on ESP32 only.
+
 #### Install the ESP32 and ESP8266 boards. 
 
 Depending on which boards you are using, you need the `ESP32` by `Espressif` and/or `ESP8266` by `ESP8266 community`
@@ -35,6 +43,17 @@ Despite that menu option's name, over-the-air updates still work. Step 1 is what
 Shortcut: if your board's Partition Scheme menu already lists "Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)", select that and skip step 1.
 
 If you never see the error, do nothing — boards with more flash (such as the 8 MB Heltec V3) have room with their default settings.
+
+#### Frugal-IoT LoRa board V0.3
+
+There is no Arduino board definition for it; it uses the generic ESP32-S3 one. In the Tools menu:
+
+* Board: **ESP32S3 Dev Module**
+* USB CDC On Boot: **Enabled** - otherwise nothing appears on the Serial Monitor
+* Flash Size: **4MB (32Mb)**
+* Partition Scheme: **Minimal SPIFFS (1.9MB APP with OTA/128KB SPIFFS)**
+
+The example's `platform.h` adds `ARDUINO_FIOT03` for this board, which sets the board's pins, the radio's included. Tested by compiling `blinken`; it has not been flashed from the Arduino IDE.
 
 #### platform.h
 

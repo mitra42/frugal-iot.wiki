@@ -12,7 +12,7 @@ See [System Architecture](https://github.com/mitra42/frugal-iot/wiki/Frugal-IoT-
 * All communications between modules are via messages. There should not be anywhere that one module reaches into another one for information.
   - To-do: check for any exceptions and document here. 
 * On the node, the messages are all run through the messages module. 
-* Outgoing messages are queued by the messaging model, which sends each through the active *uplink*: the connected one with the lowest cost to the broker. MQTT over Wi-Fi costs 1; ESP-NOW costs 2 plus its relay's own cost; LoRaMesher costs 10 plus its gateway's own cost. The relay or gateway sends its cost down to the nodes below it whenever it changes, along with its hops and nodeid. To avoid flapping, a cheaper uplink is only switched to once it has stayed cheaper for 30 seconds, and every subscription is sent again on the new one. In the future, this is where we'll add GSM service. 
+* Outgoing messages are queued by the messaging model, which sends each through the active *uplink*: the connected one with the lowest cost to the broker. MQTT over Wi-Fi costs 1; ESP-NOW costs 2 plus its relay's own cost; LoRaMesher costs 10 for each LoRa hop to its gateway, plus the gateway's own cost. The relay or gateway sends its cost down to the nodes below it whenever it changes, along with its hops and nodeid. To avoid flapping, a cheaper uplink is only switched to once it has stayed cheaper for 30 seconds, and every subscription is sent again on the new one. In the future, this is where we'll add GSM service. 
 * Each node publishes which uplink it is using, and its cost and hops, as `frugal_iot/uplink` (e.g. `ESP-NOW esp32-e04075`), `frugal_iot/cost` and `frugal_iot/hops`, whenever they change. The dashboard shows them as "Uplink" on the node's card.
 * The rules routing follows are numbered in [MESSAGE_ROUTING.md](https://github.com/mitra42/frugal-iot/blob/main/docs/MESSAGE_ROUTING.md) in the library. 
 
@@ -71,7 +71,7 @@ These messages are encapsulated and stored in different ways but the basic seman
 
 #### Which path is used when
 
-This is how it works now, except where marked planned. A node has one *uplink* at a time, the cheapest it has (MQTT 1, ESP-NOW 2, LoRa 10, plus whatever the next node's route costs), and can relay for nodes below it. The full table is in the library's [docs/MESSAGE_ROUTING.md](https://github.com/mitra42/frugal-iot/blob/main/docs/MESSAGE_ROUTING.md), "The communication paths".
+This is how it works now, except where marked planned. A node has one *uplink* at a time, the cheapest it has (MQTT 1, ESP-NOW 2, LoRa 10 a hop, plus whatever the next node's route costs), and can relay for nodes below it. The full table is in the library's [docs/MESSAGE_ROUTING.md](https://github.com/mitra42/frugal-iot/blob/main/docs/MESSAGE_ROUTING.md), "The communication paths".
 
 * **MQTT over WiFi**: straight to the broker, whenever the node's WiFi and the broker are reachable.
 * **ESP-NOW**: an uplink through a nearby relay, for a node with no cheaper way up - tens of metres, and no AP to join, so it suits deep-sleeping nodes. **802.11 LR** (off by default) is the same frames at a slower rate, for a quarter to a half more range.

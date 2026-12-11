@@ -134,12 +134,12 @@ See [Installing on a Raspberry Pi](https://github.com/mitra42/frugal-iot-server/
 
 #### mDNS directly between nodes
 
-* With `-D SYSTEM_MDNS_WANT` (ESP32 only), nodes on the same LAN talk to each other directly over HTTP, with no broker or server.
-* Each node advertises `_frugaliot._tcp` with its `nodeid` as its hostname, and periodically queries for others.
-* A `set/` message for another node is POSTed straight to that node.
-* A node subscribing to a topic on another node (e.g. a control wired to a sensor on another node) sends that node a `subscribe`, and the peer then POSTs each new value directly.
-* A subscription may use `+` and `#` wildcards. A peer is sent only what the node itself publishes (its own readings, and what it relays from LoRa nodes below it) - not messages it received from the broker or from another peer, which normally reached that peer directly.
-* This runs in parallel with MQTT (or LoRaMesher), not instead of it - messages still go to the broker when it is reachable.
+* With `-D SYSTEM_MDNS_WANT` (ESP32 only), nodes on the same LAN talk to each other directly, with no broker or server, even when the WiFi has no internet.
+* Each node advertises `_frugaliot._udp` with its `nodeid` as its hostname, and periodically queries for others. Messages go between them as UDP datagrams, each acknowledged.
+* A node subscribing to a topic on another node (e.g. a control wired to a sensor on another node) sends that node a `subscribe`, and the peer then sends each new value directly. Wildcards `+` and `#` work.
+* A peer is not sent what it got over the WiFi itself, so nothing goes round in a loop.
+* A peer with its own way out (say a LoRa node) can also be the uplink for nodes that have none.
+* This runs alongside MQTT, LoRaMesher and ESP-NOW, not instead of them. See [Data flow and format](https://github.com/mitra42/frugal-iot/wiki/Data-flow-and-format) and the library's `docs/MESSAGE_ROUTING.md`.
 * Code is in `system/mdns.cpp` in the `frugal-iot` library.
 
 ### Captive Portal

@@ -159,7 +159,7 @@ Same connector layout as V0.2 (J2/J12 sensors, J3/J13 RS485 + spares), different
 * V0.2 is env `fiot02`. It is in `platformio.ini` in frugal-iot-demo and in the library examples `sht`, `blinken` and `agri`.
 * It uses the stock ESP32-C3 board (`esp32-c3-devkitm-1`) with `-D ARDUINO_FIOT02`. The library's `_settings.h` then sets the board's I2C pins, sensor rail, battery sense, status LED and RS485 pins, so the env doesn't need to list them, and no custom variant is needed.
 * An earlier version used a custom variant (`frugal_iot_v02`); that is no longer needed.
-* V0.3 is env `fiot03`, in `platformio.ini` in frugal-iot-demo and the library example `blinken`. It uses the stock ESP32-S3 board (`esp32-s3-devkitc-1`, set to the module's 4 MB) with `-D ARDUINO_FIOT03`, which sets the pins above, the radio's included, and turns on LoRaMesher. Tested on the first board with the `blinken` example as a LoRa node.
+* V0.3 is env `fiot03`, in `platformio.ini` in frugal-iot-demo and the library example `blinken`. It uses the stock ESP32-S3 board (`esp32-s3-devkitc-1`, set to the module's 4 MB) with `-D ARDUINO_FIOT03`, which sets the pins above, the radio's included, and turns on LoRaMesher. Tested on the first board with the `blinken` example as a LoRa node. For the Arduino IDE settings see [Arduino IDE hints](https://github.com/mitra42/frugal-iot/wiki/Development-%E2%80%90-Arduino-IDE-hints#frugal-iot-lora-board-v03).
 
 Copy this into your `platformio.ini`, below the other envs (it uses the `[common]` section from the examples):
 
