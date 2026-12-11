@@ -76,9 +76,59 @@ This is how it works now, except where marked planned. A node has one *uplink* a
 * **MQTT over WiFi**: straight to the broker, whenever the node's WiFi and the broker are reachable.
 * **ESP-NOW**: an uplink through a nearby relay, for a node with no cheaper way up - tens of metres, and no AP to join, so it suits deep-sleeping nodes. **802.11 LR** (off by default) is the same frames at a slower rate, for a quarter to a half more range.
 * **LoRaMesher**: an uplink through a LoRa gateway - long range, especially when meshed, very low bandwidth.
-* **mDNS** (now): direct messages between peers on the same WiFi, *alongside* the uplink rather than instead of it. Each message a node sends is also posted to every peer that subscribed to it, so a peer gets it at once, and gets it even when the WiFi has no internet; the peer passes it on down to its own nodes below that subscribed. It does not depend on whether the nodes are in ESP-NOW range. It never goes up: nothing received from a peer is sent on to the broker.
-* **mDNS uplink** (coming in Phase 3 - tested, not yet released): a peer as an uplink, for a WiFi with no internet where the peer has its own way out (say LoRa) and the nodes are out of ESP-NOW range. A peer offers its route in its mDNS record, and a node with nothing cheaper goes up through it, at the peer's cost plus 1. The peer relays for it as a LoRa gateway or ESP-NOW relay does: up its own way out, and back down to it what it subscribed to. In the same release mDNS becomes one router like the other links: a node sends its subscriptions to every peer, and a peer sends it what matches - its own readings, and what reaches it over LoRa or ESP-NOW - but nothing it received over the WiFi itself (from the broker, or from another peer), which the node had directly. A `set/` to a peer goes the same way, as the peer subscribed to its own `set/#`. Messages between peers also change from HTTP POSTs to single UDP packets, each acknowledged, which takes a few milliseconds instead of about a fifth of a second - so nodes on this release and on earlier ones do not find each other over mDNS.
+* **mDNS**: peers on the same WiFi find each other and exchange messages directly, even when the WiFi has no internet. Each peer is sent what it subscribed to, except what it already got over the WiFi itself. A peer with its own way out (say LoRa) can also be the uplink for the others, at its cost plus 1.
 * **GSM** (planned) and **BLE** (only if needed) are later phases.
+
+#### Examples
+
+Solid lines are WiFi, thick ones mDNS between nodes on the same WiFi, dotted ones LoRa or ESP-NOW. Arrows point up, towards the broker; what a node subscribed to comes back down the same way.
+
+**A LoRa mesh with ESP-NOW nodes below it.** The far LoRa node reaches the gateway through the near one, and also relays for ESP-NOW nodes too far from any WiFi. ESP-NOW nodes can relay for each other too, so they reach further than one hop: each goes up through whichever neighbour offers the cheapest route.
+
+```mermaid
+flowchart BT
+  broker(("Broker"))
+  G["LoRa gateway<br/>on WiFi"]
+  L1["LoRa node"]
+  L2["LoRa node<br/>ESP-NOW relay"]
+  E1["ESP-NOW node<br/>and relay"]
+  E2["ESP-NOW node"]
+  E3["ESP-NOW node<br/>deep sleeping"]
+  G -- MQTT --> broker
+  L1 -. LoRa .-> G
+  L2 -. LoRa .-> L1
+  E1 -. ESP-NOW .-> L2
+  E2 -. ESP-NOW .-> L2
+  E3 -. ESP-NOW .-> E1
+```
+
+**A WiFi whose internet is down.** A and B share a WiFi router, but the router has lost its internet. A also has LoRa to a gateway elsewhere, so B goes up through A over mDNS, and A passes B's readings on over LoRa.
+
+```mermaid
+flowchart BT
+  broker(("Broker"))
+  G["LoRa gateway<br/>with its own internet"]
+  R["WiFi router"]
+  A["Node A<br/>LoRa + WiFi"]
+  B["Node B<br/>WiFi only"]
+  G -- MQTT --> broker
+  R -- "✗ internet down" --- broker
+  A --- R
+  B --- R
+  A -. LoRa .-> G
+  B == "mDNS, up through A" ==> A
+  linkStyle 1 stroke:#d00,stroke-width:2px,stroke-dasharray:6
+```
+
+**All four links in one chain** - tested on the bench, December 2026. A battery node with no WiFi goes up over ESP-NOW to a relay, which goes up over mDNS to a LoRa node on the same WiFi (no internet), which goes up over LoRa to the gateway.
+
+```mermaid
+flowchart LR
+  E["ESP-NOW node"] -. ESP-NOW .-> C["Relay<br/>WiFi, no internet"]
+  C == mDNS ==> D["LoRa node<br/>same WiFi"]
+  D -. LoRa .-> A["LoRa gateway"]
+  A -- MQTT --> broker(("Broker"))
+```
 
 #### In the SPIFFS memory on the board or in the `<project>/data` directory
 

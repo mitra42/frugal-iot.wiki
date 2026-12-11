@@ -152,13 +152,14 @@ Same connector layout as V0.2 (J2/J12 sensors, J3/J13 RS485 + spares), different
 * All V0.3 sensor and spare inputs are on ADC1, so analog reads work with WiFi on, and none of them are strapping pins.
 * `J5` is a 2 x 5 block of unfitted holes with six spare GPIOs (36, 39, 41, 42, 47, 48), GND and 3V3_SW.
 * The LoRa radio has its own always-on regulator, not `3V3_SW`.
-* There is no V0.3 board definition in the library yet, so the pins above have to be set by hand. See `DECISIONS.md` (L3, L6, L19) in the repo.
+* The library knows these pins: build with `-D ARDUINO_FIOT03` (env `fiot03`, below), and only the sensor inputs need setting.
 
 ### PlatformIO board definition
 
 * V0.2 is env `fiot02`. It is in `platformio.ini` in frugal-iot-demo and in the library examples `sht`, `blinken` and `agri`.
 * It uses the stock ESP32-C3 board (`esp32-c3-devkitm-1`) with `-D ARDUINO_FIOT02`. The library's `_settings.h` then sets the board's I2C pins, sensor rail, battery sense, status LED and RS485 pins, so the env doesn't need to list them, and no custom variant is needed.
 * An earlier version used a custom variant (`frugal_iot_v02`); that is no longer needed.
+* V0.3 is env `fiot03`, in `platformio.ini` in frugal-iot-demo and the library example `blinken`. It uses the stock ESP32-S3 board (`esp32-s3-devkitc-1`, set to the module's 4 MB) with `-D ARDUINO_FIOT03`, which sets the pins above, the radio's included, and turns on LoRaMesher. Tested on the first board with the `blinken` example as a LoRa node.
 
 Copy this into your `platformio.ini`, below the other envs (it uses the `[common]` section from the examples):
 

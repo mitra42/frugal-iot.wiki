@@ -2,6 +2,32 @@
 
 A rolling log of news from Frugal IoT. 
 
+### On main but not yet in a release - still testing and tweaking
+* Fix bug where a floating battery sensing line could trigger a panic shutdown
+* Agri example now supports Modbus soil sensors
+* Support for Arduino 4.0, compiles and runs in the new environment. (examples still default to 3.3.13) 
+* Dashboard now remembers the last organization and project you were using
+* Graphs handle gaps better.
+#### Mixed networking technology support
+This is a massive refactoring of the networking code. It now supports mixed networks
+
+Technologies supported
+* MQTT over WiFi - as before
+* LoRaMesher now using the new LoRaMesher 2.0.0
+* ESP-NOW - a connectionless way for nodes to send and receive packets.
+* 802.11 LR - slightly longer range (50-100%) but at a lower bandwidth
+* mDNS - now moved to UDP so significantly more efficient - node to node on the same WiFi. 
+
+The key is that these can be mixed and matched , so for example you might have a LoRa node with an ESP-NOW mesh below it. Or a wifi based network might have peers using mDNS to interwork when the uplink is down.  Or switch to use the LoRaMesher connection of one of the nodes.
+
+This is intended to automatically support any combination, i.e. nodes will seek out and find out the best path without configuration, once the appropriate flags (e.g. `SYSTEM_ESPNOW_WANT`) are set. 
+
+The admin page of the Dashboard now has a graph of how they are connected. 
+
+Obviously we can't have thought of every combination, so if you run into problems \
+[raise an issue](https://github.com/frugal-iot/issues/new)! 
+#### Support for new frugal-iot-hw-lora boards
+The new [frugal-iot-hw-lora](https://github.com/mitra42/frugal-iot-hw-lora) boards arrived. The first version has the wrong antenna socket fitted, so we'll need one more revision, but its now supported in the code and will be added as examples are tested. 
 ### 4 Dec Version 2.0.20
 * Pin Arduino version to 3.3.12 until dealt with some bootloader issues
 * Updated OpenWRT Installer
