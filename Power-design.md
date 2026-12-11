@@ -5,25 +5,27 @@ Power management is one of the key aspects of successful IoT design, along with 
 There are two complementary aspects of Power management. This document covers how to supply power, while reducing power usage is documented in [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction)
 
 #### Status (22 Nov)
-This is a still a work in progress, but I've built a number of the common setup described below - 5V Solar panel; Lithium cell (18650, or salvaged from a vape); charge board; booster and they perform well. 
+This is a still a work in progress, but I've built a number of the common power packs described below - 5V Solar panel; Lithium cell (18650, or salvaged from a vape); charge board; booster and they perform well. 
+
+In addition, much of the thinking from here has gone into the design of the power and charging circuits on the [frugal-iot-hw-sensor](https://github.com/mitra42/frugal-iot-hw-sensor) and [frugal-iot-hw-lora](https://github.com/mitra42/frugal-iot-hw-lora) boards
 
 Please feel free to [open an issue](https://github.com/mitra42/frugal-iot/issues/new) if you run into problems, or this is confusing.
 ## Built in charging
 
-If you can use a board with built in battery support, then this is the simplest - but not always appropriate or cheapest solution. Supported boards that do this include Lolin C3 Pico; the Lilygo TTGO and T3S3 range of boards for LoRa; and the Heltec boards.
+If you can use a board with built in battery support, then this is the simplest - but not always appropriate or cheapest solution. Supported boards that do this include Lolin C3 Pico; the Lilygo TTGO and T3S3 range of boards for LoRa; and the Heltec boards and the [frugal-iot-hw-sensor](https://github.com/mitra42/frugal-iot-hw-sensor) and [frugal-iot-hw-lora](https://github.com/mitra42/frugal-iot-hw-lora) boards
 
 Pair one of these boards with a solar panel that has a USB output for example, these are commonly available as they are used for external security cameras. I find them on Ali Express for around [€3-5](https://www.aliexpress.com/item/1005007701773816.html) but shop around as prices change. Also see below, many of these panels do NOT match the specification on the site, though they may still be good value. 
 
 Battery price depends mostly on the size of the battery, are about €2-3 for either an 18650 plus holder; or one of the packaged remote-control batteries. You should also be able to pair reclaimed batteries from vapes with them.  
 
-In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra power supply parts needed for the S2 are about €1 (charger + booster)  So the overall solution (bekow) with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
+In terms of cost, a Lolin C3 Pico is for example ~€7 while an S2 is ~€2.50, for a much better board. The extra power supply parts needed for the S2 are about €1 (charger + booster)  So the overall solution (below) with a power-bank might actually be cheaper since in both cases you need an enclosure to house battery + dev board + wiring. 
 
 Our new [WiFi sensor board](https://github.com/mitra42/frugal-iot-hw-sensor), and its companion [LoRa sensor board](https://github.com/mitra42/frugal-iot-hw-lora), both have built in charging, mostly to reduce the skill level needed in partners. Both boards deal with many of the problems with dev boards that take extra circuitry, like switching the sensors off during deep sleep, and having screw terminals instead of requiring soldering.
 ## Powerbank for IoT
 
-The solution offered here is a power-bank optimised for small IoT applications, and the two options below both have a BOM cost of well below €10 including the solar panel. 
+The solution offered here is a power-bank optimised for small IoT applications, with a BOM cost of well below €10 including the solar panel. 
 
-See [Building a power bank](Building-a-battery-pack) for sizing, costing, and construction instructions.
+This page covers the design choices behind it. See [Building a battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack) for sizing (power calculations), parts, wiring, battery monitoring and construction.
 ### Source of power - Solar (raw or USB) or USB  (intermittent or full-time)
 
 #### USB
@@ -54,6 +56,7 @@ If the panel has a different voltage then there is a CN3791 based [board] that c
 
 There are also CN3163 [boards](https://www.aliexpress.com/item/1005006140602839.html?).  Which are also limited to 6V panels. These claim to be MPPT, though some reviewers doubt this. Its is typically slightly cheaper than the CN3065, but needs soldering rather than plug-in connectors. I have not, yet, tried this board but suspect it works. 
 
+In practice we've moved over to the USB solution for both simplicity and cost reasons. 
 #### USB only solution - also for USB equipped panels.
 
 For situations where the device will be driven only from USB - either from a plugin source, or a regulated solar panel, then a simpler charger is possible.  I have been using this [simple board](https://www.aliexpress.com/item/1005006610500821.html) which is only about €0.16, it works well and I am not aware of why a more expensive board might be needed. 
@@ -100,69 +103,15 @@ Combining these, I have put together three power banks.
 
 I used a short piece of 40mm pipe with push-on caps as the enclosure, because larger ABS boxes (e.g. electrical junction boxes) were pricey, and a box long enough for a 18650 left a lot of wasted space. Offcuts of the pipe should be free, and the ends can be sourced from local plumbing supplies or [online e.g. AliExpress](https://www.aliexpress.com/item/1005009185005978.html)
 
-**Solution 1** consists of an 18650 cell in a battery holder, it is wired directly to the CN3065 and Booster. Cables are brought to the outside for USB, or Solar panel, and to power the dev board. It should alternatively be possible to house the dev board in the pipe, and bring cables out to sensors such as used for the Agri-sensor. 
+**Solution 1** consists of an 18650 cell in a battery holder, wired directly to the CN3065 and Booster. Cables are brought to the outside for USB, or Solar panel, and to power the dev board. Alternatively the dev board can go in the pipe too, with cables out to the sensors, as in the Agri-sensor. 
 
 **Solution 2** is almost the same, but uses the cheap USB charger. 
-
-The costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
 **Solution 3** is the same as Solution 1, except uses an ex-Vape battery.
 
 Solution 3 is always going to be the cheapest, if you can source the old vapes, otherwise, the costs come out close enough that the most affordable solution will depend on which panels you can source. 
 
-#### Full Bill of Materials	
-
-|                                                                                                                   | Power 1                               | Power 2                       | Power 3                 |
-| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------------------------- | ----------------------- |
-|                                                                                                                   | for 5V-USB Solar panels               | for 6V Solar (cheaper panels) | for 5V-USB Solar panels |
-| [Pipe ends](https://www.aliexpress.com/item/1005009185005978.html) + Pipe                                         | ~1.34                                 | ~1.34                         | ~1.34                   |
-| [Solar panel](https://www.aliexpress.com/item/1005009983374214.html) Note products often do not match spec on Ali | 3.07 (price has gone up, shop around) | 2.40                          | 3.07                    |
-| [Battery holder](https://www.aliexpress.com/item/32466174116.html) 18650                                          | 0.45                                  | 0.45                          |                         |
-| Battery 18650 Note capacities vary and many cells do not match label capacity                                     | 1.64                                  | 1.64                          |                         |
-| [Booster](https://www.aliexpress.com/item/1005007013856492.html) - very fussy must be this one                    | 0.45                                  | 0.45                          | 0.45                    |
-| [Charger](https://www.aliexpress.com/item/1005006610500821.html) 5v->Lithium                                      | 0.16                                  |                               | 0.16                    |
-| Charger [CN3065](https://www.aliexpress.com/item/1005006628444685.html) Solar->Lithium or voltage matched CN3791  |                                       | 1.64                          |                         |
-| Cables                                                                                                            | ~0.20                                 | ~0.20                         | ~0.20                   |
-| **Total**                                                                                                         | $7.31                                 | $8.12                         | $5.26                   |
-
-#### Battery monitoring
-
-There is a nasty bug in most chips/dev-boards where they behave badly as the voltage drops (sometimes called “brown out”) and if the power then comes back up the board may not recover without a full (manual) reset. In particular the RTC’s on ESP32’s can become corrupt and lose data.
-
-The solution, in many, but not all, cases is to watch for the battery dropping, and as it gets low, use significantly less power.   There is a function in the `System_Power` which is run before Radios or UART are turned on, which checks voltage, and goes immediately to deep sleep for a programmable period (by default the same as the normal deep-sleep time).  In my experiments this makes the device remain functional (but not sending data) till the battery voltage rises, which is typically when solar starts charging it in the morning. 
-
-If this happens regularly it is an indication that either the battery is too small to drive the device overnight, or the solar panel is too small (or positioned badly) to fully charge it each day. 
- 
-In both prototypes, a lead from the positive side of the battery is brought out.  If you use different boards, check that the voltage across the battery is the same as that between the positive lead of the battery and the negative lead of the booster, which it will be if the Booster uses a common ground.
-
-The board cannot measure 5V, so I always have it measure half this voltage, which requires a voltage divider.
-
-![IMG_0079](https://github.com/user-attachments/assets/ba95594f-8995-4d41-8535-c6b034f7218b)
-
-The best place to put it is on the Input of the booster (not the output, which should always be 5V) and because the soldering on the dev board is already crowded. I used 100kΩ resistors, but I've used 220kΩ on another board. 
-
-This lead goes to a pin that can be `AnalogRead`, and a `configure_battery` is added in `main.cpp`. The Voltage Divider is `2`.
-
-### Wiring 
-
-![IMG_0256](https://github.com/user-attachments/assets/22d1cf82-c94c-43b8-9c90-7eae73290ff5)
-
-![IMG_0068](https://github.com/user-attachments/assets/6d0570d6-b71d-4f7d-8133-0e7a60ba2356)
-
-The wiring is the same for all three prototypes here. The main difference is that Prototype 2 has plugs on the charger, while the rest are just boards to solder to. 
-
-### Construction
-
-![IMG_0069](https://github.com/user-attachments/assets/63e74386-ac6d-4f42-93fa-1382bde287b7)
-
-The best way I have found to build these is to solder the charger, and booster together, and then use a [velcro cable](https://www.aliexpress.com/item/1005007079368553.html) to hold them together securely. This worked for both the battery holder (versions 1 and 2) and the ex-Vape battery. 
-
-I then put them in a piece of 40mm pipe with some foam to hold them in place. 
-![IMG_0070](https://github.com/user-attachments/assets/56d72c83-1fc8-4890-9704-19806c368318)
-
-Cut a notch in the pipe ends and the pipe for the wires to exit. 
-
-![IMG_0071](https://github.com/user-attachments/assets/4149726d-f2e0-4ba1-9a96-528ae8eb63c5)
+Costs, wiring, battery monitoring and construction are in [Building a battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack), which describes Solution 3. Solutions 1 and 2 differ in the battery (an 18650 in a holder, about €2.10), and the variant for 6V panels uses the CN3065 charger (about €1.64 instead of €0.16).
 
 ### Other alternatives
 
@@ -175,25 +124,9 @@ The second one looks better, but we haven’t tried it yet, and at €7.46 compa
 
 ## Power Calculations
 
-Its crucial to know you’ve got enough power, calculating is also a good way to NOT overspend on one part when another is the constraint. 
-Here are a simple set based on a test device running (Power_Deep, 300000,30000) i.e. 30 seconds every 5 minutes. 
-
-We measured power draw at 8mA when averaged over an hour.  
-
-  | Voltage | Current | Power | Time to power | Daily current | Daily Power |  
--- | -- | -- | -- | -- | -- | -- | --
-  |  V | mA | mW | Hrs/Day | mAH/Day | mWH/Day |  
-Node | 5 | 8 | 40 | 12 | 96 | 480 |  
-Panel | 6 | 550 | 3300 | 4 | 2200 | 13200 |  
-Battery | 3.7 |   |   | 12 | 200 | 740 |  
-
-Calculations are done using milliWatts, not milliAmps as it is confusing when, for example a battery is 200mAH but that is at 3.7V, so once converted to 5V, that is 200*3.7/5 = 148 mAH delivered to the device (less, actually since the booster is not 100% efficient).
-
-This example shows that the device needs 480 mWH/day if, for 12 hours a day it is driven by the solar panel, and 12 hours by the battery.
-The solar panel is well above requirements, we could use a MUCH smaller panel. 
-
-The battery, rated at 200mAH will deliver 740mWH/day, this is more than we use BUT there will be inefficiencies so 2x is reasonable.
+Calculating is crucial to know you have enough power, and to avoid overspending on one part when another is the constraint. The method, worked example and a quick lookup table for sizing the battery and solar panel are in [Building a battery pack - Size it first](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#size-it-first).
 
 ## Resources
+* [Building a battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack) - sizing and building the power pack described here.
 * [Power Reduction](https://github.com/mitra42/frugal-iot/wiki/Power-reduction) - the complementary task of reducing the power consumption.
 
