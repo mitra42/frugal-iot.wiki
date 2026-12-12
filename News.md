@@ -2,7 +2,13 @@
 
 A rolling log of news from Frugal IoT. 
 
-### On main but not yet in a release - still testing and tweaking
+### 12 Dec 2026: Version 2.1.2
+* FIx bugs in routing around re-enrollment with more permission; discovery on ESP-NOW or mDNS
+* Fix issue with display of LCD on dashboard
+* Table of OTA updates on dashboard/admin
+
+### 11 Dec 2026: Version 2.1.0
+
 * Fix bug where a floating battery sensing line could trigger a panic shutdown
 * Agri example now supports Modbus soil sensors
 * Support for Arduino 4.0, compiles and runs in the new environment. (examples still default to 3.3.13) 
