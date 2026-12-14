@@ -7,7 +7,7 @@ A solar powered sensor for soil temperature and moisture, and air temperature an
 There are two versions:
 
 * **SuperMini** - an ESP32-C3 SuperMini dev board with screw terminals added, powered by the Frugal-IoT [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack).
-* **Sensor board** - the [Frugal-IoT sensor board V0.2](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware), which has the charger, screw terminals and DS18B20 pull-up built in, so needs no soldering.
+* **Sensor board** - the [Frugal-IoT sensor board V0.4](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware), which has the charger, screw terminals and DS18B20 pull-up built in, so needs no soldering.
 
 The code is [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/examples/agri).
 
@@ -28,10 +28,10 @@ The code is [`examples/agri`](https://github.com/mitra42/frugal-iot/tree/main/ex
 | SHT30 or SHT40 in 1 m tube | [€2.53](https://www.aliexpress.com/item/1005009355182576.html) | same | Air temperature and humidity, I2C. |
 | DS18B20 on 1 m cord | [€0.73](https://www.aliexpress.com/item/1005008024174225.html) | same | Soil temperature, OneWire. |
 | Capacitive soil moisture probe | [€0.74](https://www.aliexpress.com/item/1005007353966390.html) | same | With its 3-wire lead. |
-| Board | [C3 SuperMini €1.47](https://www.aliexpress.com/item/1005007729799179.html) | [sensor board V0.2](https://github.com/mitra42/frugal-iot-hw-sensor) | |
+| Board | [C3 SuperMini €1.47](https://www.aliexpress.com/item/1005007729799179.html) | [sensor board V0.4](https://github.com/mitra42/frugal-iot-hw-sensor) | |
 | Screw terminals | 2.54 mm pitch PCB blocks, 8 ways per side | fitted | |
 | Pull-up resistor | 4.7kΩ | fitted | For the DS18B20. |
-| Power | [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#components), about €5-8 with panel | LiPo cell with JST-PH plug, and a 5V or USB solar panel | |
+| Power | [battery pack](https://github.com/mitra42/frugal-iot/wiki/Building-a-battery-pack#components), about €5-8 with panel | LiPo cell (any leads, it goes on a screw terminal), and a 5V or USB solar panel | |
 | 40mm pipe and end caps | ~€0.50 | same | Offcuts, and caps from a plumbing supplier. |
 
 Prices are approximate, shop around.
@@ -91,7 +91,7 @@ Check the booster output is 5V with the multimeter before connecting it.
 
 These match `[env:supermini]` in `examples/agri/platformio.ini`.
 
-### Building it - sensor board V0.2
+### Building it - sensor board V0.4
 
 The sensors go on J2 / J12, the cell on J4 and the panel on J6. No battery pack is needed.
 
@@ -108,15 +108,15 @@ The sensors go on J2 / J12, the cell on J4 and the panel on J6. No battery pack 
 | | AOUT | J12 pin 9 - SENS2 (GPIO1) |
 | | VCC | J12 pin 10 - 3V3_SW |
 
-![Wiring the sensors, cell and solar panel to the Frugal-IoT sensor board](wiring_agri_fiot02.png)
+![Wiring the sensors, cell and solar panel to the Frugal-IoT sensor board](wiring_agri_fiot04.png)
 
 * The DS18B20 pull-up and the I2C pull-ups are on the board.
 * `3V3_SW` is switched off in deep sleep, so the sensors only use power when the board is awake.
-* Check the cell's polarity against the "+" and "-" on the board; JST-PH cells are not wired consistently.
-* Keep the panel's open-circuit voltage at or below 6V, or use a USB solar panel in the USB-C. Never use both at once. See [Using with solar](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware#using-with-solar).
+* The cell goes on the J4 screw terminal: "+" is the square pad, on the right. Check the cell's leads with the multimeter, their colours are not always right.
+* Use a 5V panel of up to about 1W on J6 (a 5.6V zener on the board clamps it), or a USB solar panel in the USB-C. Never use both at once. See [Using with solar](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware#using-with-solar).
 * Size the cell and panel with [Using Frugal IoT Hardware - Sizing](https://github.com/mitra42/frugal-iot/wiki/Using-Frugal-IoT-Hardware#sizing).
 
-These match `[env:fiot02]` in `examples/agri/platformio.ini`.
+These match `[env:fiot02]` in `examples/agri/platformio.ini`, which is also the environment for V0.4.
 
 ### Enclosure
 
