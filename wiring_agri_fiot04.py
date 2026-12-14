@@ -8,7 +8,7 @@ has the 4.7k pull-up for the DS18B20, SENS2 (J2 pin 9, GPIO1) the 100nF filter f
 V0.4 differences: J4 (cell) is a screw terminal, and on both J4 and J6 (solar) + is pin 1, the square
 pad, on the RIGHT - so the panel is drawn with its + lead on top, and nothing crosses."""
 import glob, os, sys
-sys.path.insert(0, (glob.glob(os.path.expanduser("~/.claude/skills/**/wiring-diagrams/scripts"), recursive=True)
+sys.path.insert(0, (glob.glob(os.path.expanduser("~/.claude/skills/**/wiring-diagrams*/scripts"), recursive=True)
                     + [os.path.expanduser("~/.claude/skills/wiring-diagrams/scripts")])[0])
 from wiring import Diagram
 HERE = os.path.dirname(os.path.abspath(__file__))
