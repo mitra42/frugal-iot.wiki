@@ -1,7 +1,9 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
-
+### 15 Dec 2026: Version 2.1.3
+* Add schema for anemometer (code not quite ready for testing)
+* Minor Bugs: Localized dates in node table; retaining name and description; 
 ### 12 Dec 2026: Version 2.1.2
 * FIx bugs in routing around re-enrollment with more permission; discovery on ESP-NOW or mDNS
 * Fix issue with display of LCD on dashboard
@@ -29,10 +31,12 @@ The key is that these can be mixed and matched , so for example you might have a
 This is intended to automatically support any combination, i.e. nodes will seek out and find out the best path without configuration, once the appropriate flags (e.g. `SYSTEM_ESPNOW_WANT`) are set. 
 
 The admin page of the Dashboard now has a graph of how they are connected. 
-
+![[Pasted image 20261215084755.png]]
 Obviously we can't have thought of every combination, so if you run into problems \
 [raise an issue](https://github.com/frugal-iot/issues/new)! 
 #### Support for new frugal-iot-hw-lora boards
+![[IMG_0868.jpeg]]
+
 The new [frugal-iot-hw-lora](https://github.com/mitra42/frugal-iot-hw-lora) boards arrived. The first version has the wrong antenna socket fitted, so we'll need one more revision, but its now supported in the code and will be added as examples are tested. 
 ### 4 Dec Version 2.0.20
 * Pin Arduino version to 3.3.12 until dealt with some bootloader issues
@@ -40,6 +44,8 @@ The new [frugal-iot-hw-lora](https://github.com/mitra42/frugal-iot-hw-lora) boar
 ### 3 Dec - Version 2.0.19
 
 #### Graphing improvements
+
+![[Pasted image 20261217152533.png]]
 Some significant graphing improvements from MikeJ's suggestions. Especially handling Days/Weeks/Months, adding min/max/mean to longer periods, color changes,  responsive y-axis, and zoom. 
 #### Rain sensor
 Added support for the simple, cheap rain sensors, they really only tell you if rain is present or not, so don't take the calibration seriously ! 
