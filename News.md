@@ -1,6 +1,18 @@
 # Frugal IoT - News
 
 A rolling log of news from Frugal IoT. 
+### 20 Dec 2026: Version 2.1.4
+* Node and project deletion
+* Track device last seen date better
+* Add I2C scans for BME/BMP280 and OLED displays
+#### Notifications
+You can now get notified on certain conditions e.g. `(temperature > 30 & (tank empty | battery flat))` . These tests can be cross-device, and multiple users can be notified.
+
+**Note**: Tested on laptops and PWA.  On iPhone it only works once you've saved the app to your Home Screen (that's an iPhone limitation); Not yet tested on Android.
+#### Pulse counters - anemometer, rain guage
+Added support to the node for pulse counters such as anemometers and rain gauges, 
+
+**Note**: still needs some tweaking around UX and useful results
 ### 15 Dec 2026: Version 2.1.3
 * Add schema for anemometer (code not quite ready for testing)
 * Minor Bugs: Localized dates in node table; retaining name and description; 
