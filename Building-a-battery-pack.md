@@ -226,7 +226,7 @@ Frugal-IoT does this if it can read the battery. In your `platformio.ini` define
 
 and the example calls `frugal_iot.configure_battery(SENSOR_BATTERY_PIN)`, which has to come before the other sensors are added. The divider is the ratio of the two resistors, 2 for a pair of equal ones. Check the pin in the example matches what you soldered.
 
-On each wake, before the radios are turned on, it reads the voltage, and if that is below 3400mV it goes straight back to deep sleep, by default for an hour (`SYSTEM_POWER_LOW_MV` and `SYSTEM_POWER_LOW_MS` in `platformio.ini` if you want to change them). In my experiments this keeps the device alive, but not sending data, until the voltage recovers, typically when the sun starts charging in the morning.
+On each wake, before the radios are turned on, it reads the voltage, and if that is below 3400mV it goes straight back to deep sleep, by default for 15 minutes (`SYSTEM_POWER_LOW_MV` and `SYSTEM_POWER_LOW_MS` in `platformio.ini` if you want to change them). In my experiments this keeps the device alive, but not sending data, until the voltage recovers, typically when the sun starts charging in the morning.
 
 If you see this regularly then the battery is too small to get the node through the night, or the panel is too small, or badly positioned, to charge it each day. Go back to the calculations above. The battery voltage is also sent as a reading, so you can watch it on the Frugal IoT dashboard.
 
