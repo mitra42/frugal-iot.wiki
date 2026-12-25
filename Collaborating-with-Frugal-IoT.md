@@ -31,7 +31,7 @@ The Frugal-IoT system has a user interface that works on browsers (laptop, and m
 
 ## IoT Engineers
 
-There are plenty of places for engineers, of varying skill levels to get involved. 
+There are plenty of places for engineers, of varying skill levels to get involved. See [Volunteering](https://github.com/mitra42/frugal-iot/wiki/Volunteering-with-Frugal-IoT) for where to start.
 
 If you have more skills than us, there are problems we have not yet solved, and you may have tips and ideas we have not yet thought of. 
 

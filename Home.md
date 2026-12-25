@@ -16,6 +16,7 @@
 * [High level view of simple scenarios](https://github.com/mitra42/frugal-iot/wiki/High-level-view-of-simple-scenarios)
 * Updates - all the [News](https://github.com/mitra42/frugal-iot/wiki/News) as it happens.
 * [Collaborating](https://github.com/mitra42/frugal-iot/wiki/Collaborating-with-Frugal-IoT)
+* [Volunteering](https://github.com/mitra42/frugal-iot/wiki/Volunteering-with-Frugal-IoT) - ways to get involved.
 
 ## Are you ... device user/builder, device developer, Frugal-IoT developer
 
